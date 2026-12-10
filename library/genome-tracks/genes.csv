@@ -1,0 +1,31 @@
+genome,start,end,strand,gene,category
+Strain A,446,1546,1,g01,Regulation
+Strain A,1746,3346,1,g02,Transport
+Strain A,3446,4846,1,g03,Transport
+Strain A,5146,6946,-1,g04,Metabolism
+Strain A,7046,8046,-1,g05,Metabolism
+Strain A,8346,9846,1,g06,Metabolism
+Strain A,10046,10746,1,g07,Hypothetical
+Strain A,11046,12646,-1,g08,Regulation
+Strain A,12946,14046,1,g09,Hypothetical
+Strain A,14346,15646,1,g10,Transport
+Strain B,1168,2268,1,g01,Regulation
+Strain B,2468,4068,1,g02,Transport
+Strain B,4168,5568,1,g03,Transport
+Strain B,5868,7668,-1,g04,Metabolism
+Strain B,7768,8768,-1,g05,Metabolism
+Strain B,9068,10568,1,g06,Metabolism
+Strain B,10768,12368,1,mob1,Mobile element
+Strain B,12668,13368,1,g07,Hypothetical
+Strain B,13668,15268,-1,g08,Regulation
+Strain B,15568,16668,1,g09,Hypothetical
+Strain B,16968,18268,1,g10,Transport
+Strain C,204,1304,1,g01,Regulation
+Strain C,1504,3104,1,g02,Transport
+Strain C,3204,4604,1,g03,Transport
+Strain C,4704,5704,-1,g05,Metabolism
+Strain C,6004,7504,1,g06,Metabolism
+Strain C,7704,8404,1,g07,Hypothetical
+Strain C,8704,10304,-1,g08,Regulation
+Strain C,10604,11704,1,g09,Hypothetical
+Strain C,12004,13304,1,g10,Transport

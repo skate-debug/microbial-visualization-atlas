@@ -1,0 +1,26 @@
+from_stage,from,to_stage,to,value
+Habitat,Sediment,Phylum,Actinomycetota,3
+Habitat,Sediment,Phylum,Bacteroidota,8
+Habitat,Sediment,Phylum,Chloroflexota,21
+Habitat,Sediment,Phylum,Other,15
+Habitat,Sediment,Phylum,Pseudomonadota,14
+Habitat,Soil,Phylum,Actinomycetota,22
+Habitat,Soil,Phylum,Bacteroidota,1
+Habitat,Soil,Phylum,Chloroflexota,8
+Habitat,Soil,Phylum,Other,13
+Habitat,Soil,Phylum,Pseudomonadota,8
+Habitat,Water,Phylum,Actinomycetota,5
+Habitat,Water,Phylum,Bacteroidota,12
+Habitat,Water,Phylum,Chloroflexota,4
+Habitat,Water,Phylum,Other,8
+Habitat,Water,Phylum,Pseudomonadota,18
+Phylum,Actinomycetota,Quality,High quality,14
+Phylum,Actinomycetota,Quality,Medium quality,16
+Phylum,Bacteroidota,Quality,High quality,10
+Phylum,Bacteroidota,Quality,Medium quality,11
+Phylum,Chloroflexota,Quality,High quality,12
+Phylum,Chloroflexota,Quality,Medium quality,21
+Phylum,Other,Quality,High quality,16
+Phylum,Other,Quality,Medium quality,20
+Phylum,Pseudomonadota,Quality,High quality,21
+Phylum,Pseudomonadota,Quality,Medium quality,19

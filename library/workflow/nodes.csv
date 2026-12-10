@@ -1,0 +1,12 @@
+id,label,column,row,kind
+samples,Field samples,1,1,data
+metadata,Site metadata,1,3,data
+extract,DNA extraction,2,1,step
+chem,Water chemistry,1,2,data
+sequence,Sequencing,3,1,step
+qc,Read QC,4,1,step
+assembly,Assembly and binning,5,1,step
+legacy,Legacy amplicons,4,2,legacy
+annotation,Annotation,6,1,step
+models,Statistical models,6,3,step
+figures,Figures and tables,7,2,output

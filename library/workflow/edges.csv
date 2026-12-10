@@ -1,0 +1,12 @@
+from,to
+samples,extract
+extract,sequence
+sequence,qc
+qc,assembly
+assembly,annotation
+annotation,figures
+metadata,models
+chem,models
+annotation,models
+models,figures
+legacy,figures
