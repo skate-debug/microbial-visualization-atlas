@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#184d43">
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{title}} · {{name}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{site_url}}assets/social-card.png">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="icon" type="image/svg+xml" href="{{root}}assets/favicon.svg">
+  <link rel="stylesheet" href="{{root}}assets/fonts.css">
+  <link rel="stylesheet" href="{{root}}style.css">
+  <title>{{title}} · {{name}}</title>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#guide">Skip to the guide</a>
+<!--#header-->
+  <main id="guide">
+    <section class="guide-hero section-shell" aria-labelledby="guide-title">
+      <div class="guide-hero-copy">
+        <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> GUIDE {{number}} / {{verb_upper}}</div>
+        <h1 id="guide-title">{{heading}}</h1>
+        <p class="guide-lead">{{lead}}</p>
+        <div class="hero-actions"><a class="button button-primary" href="{{root}}downloads/skills/{{skill}}.zip" download>Download as an AI skill <span aria-hidden="true">↓</span></a><a class="text-button" href="{{repo_url}}/tree/main/skills/{{skill}}" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <aside class="guide-use" aria-label="How to use this guide">
+        <h2>Two ways to use it</h2>
+        <div><h3>Read it yourself</h3><p>Work through the sections in order, or jump to a reference from the contents. The final checklist can be ticked and copied.</p></div>
+        <div><h3>Give it to an AI assistant</h3><p>Unzip the download into <code>~/.claude/skills/</code> for Claude Code, or the skills folder of any assistant that reads <code>SKILL.md</code> files. Keep the folder whole so its references resolve.</p></div>
+        <nav class="guide-siblings" aria-label="Other guides">{{siblings}}</nav>
+      </aside>
+    </section>
+    <div class="guide-layout section-shell">
+      <nav class="guide-toc" aria-label="On this page">
+        <p class="guide-toc-title">On this page</p>
+        {{toc}}
+      </nav>
+      <article class="prose">
+{{body}}
+        <p class="guide-provenance">This guide is the text of the <code>{{skill}}</code> skill, published unchanged from <a href="{{repo_url}}/tree/main/skills/{{skill}}" target="_blank" rel="noopener noreferrer">its source</a>. It supplies procedure, not evidence: results, references and decisions come from your project.</p>
+      </article>
+    </div>
+  </main>
+<!--#footer-->
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
+  <script src="{{root}}guide.js" defer></script>
+</body>
+</html>

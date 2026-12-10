@@ -1,10 +1,13 @@
 {
-  "name": "microbial-visualization-atlas",
+  "name": "research-visualization-atlas",
   "private": true,
   "type": "module",
   "scripts": {
+    "docs": "python3 scripts/build_docs.py",
     "build": "python3 scripts/build_site.py",
+    "check": "python3 scripts/check_site.py",
     "test": "node tests/catalogue.test.mjs",
+    "templates": "python3 scripts/run_library.py",
     "preview": "python3 -m http.server 4173 --directory dist --bind 127.0.0.1"
   }
 }

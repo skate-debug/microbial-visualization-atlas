@@ -1,4 +1,5 @@
-// Optional macOS helper for the original static social-sharing image.
+// Optional macOS helper for the static social-sharing image.
+// Run: swift scripts/generate_social.swift website/assets/social-card.png
 // Uses offscreen drawing only; no application windows or browser automation.
 import AppKit
 let width = 1200, height = 630
@@ -22,12 +23,12 @@ func stroke(_ points: [NSPoint], _ c: UInt32, _ weight: CGFloat) {
 }
 image.lockFocus()
 color(0xf8f9f5).setFill(); NSRect(x: 0, y: 0, width: width, height: height).fill()
-text("MICROBIAL / VISUALIZATION ATLAS", 65, 540, 15, "HelveticaNeue-Medium", 0x184d43)
-text("Small worlds.", 62, 366, 83, "Georgia", 0x203b34)
-text("Clearer stories.", 62, 273, 83, "Georgia-Italic", 0x184d43)
-text("A field guide to environmental", 66, 215, 21, "HelveticaNeue", 0x74816c)
-text("microbiology visualization.", 66, 182, 21, "HelveticaNeue", 0x74816c)
-text("116 visual recipes     /     16 research themes", 66, 92, 14, "HelveticaNeue", 0x74816c)
+text("RESEARCH / VISUALIZATION ATLAS", 65, 540, 15, "HelveticaNeue-Medium", 0x184d43)
+text("Clear figures.", 62, 366, 83, "Georgia", 0x203b34)
+text("Claims that hold.", 62, 273, 83, "Georgia-Italic", 0x184d43)
+text("Figure formats with Python and R templates,", 66, 215, 21, "HelveticaNeue", 0x74816c)
+text("and guides from research question to claim.", 66, 182, 21, "HelveticaNeue", 0x74816c)
+text("23 formats     /     116 biology recipes     /     3 research guides", 66, 92, 14, "HelveticaNeue", 0x74816c)
 stroke([NSPoint(x: 65, y: 66), NSPoint(x: 1135, y: 66)], 0xdce3d9, 1)
 let palette: [UInt32] = [0x537b62,0x91a481,0xc99a73,0x6e939b,0xb8c6aa]
 let cx: CGFloat = 895, cy: CGFloat = 355

@@ -198,7 +198,7 @@ Verification uses primary articles, their publicly accessible manuscripts and fi
 
 ## Additional methods and design references
 
-These provide original attribution for useful visualization methods. Their journal names are stated explicitly; they are not presented as flagship Nature, Science or Cell papers.
+These provide original attribution for useful visualization methods and the design guidance behind the format library. Their journal names are stated explicitly; they are not presented as flagship Nature, Science or Cell papers. Each entry records how far it was checked: metadata, abstract or full text.
 
 ### M01 · Lex et al. (2014)
 
@@ -263,6 +263,198 @@ These provide original attribution for useful visualization methods. Their journ
 **Design lesson:** Separate shared sample variation from the features contributing to it.
 
 **Checked:** Original method paper; not a Nature, Science or Cell publication.
+
+### M06 · Freedman and Diaconis (1981)
+
+[On the histogram as a density estimator: L2 theory](https://doi.org/10.1007/BF01025868). *Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete*. DOI: 10.1007/BF01025868.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Treats the histogram as a density estimator; the usual source cited for the Freedman–Diaconis bin-width rule.
+
+**Checked:** Crossref metadata checked on 10 December 2026; no abstract available; full text not inspected.
+
+### M07 · Ho et al. (2019)
+
+[Moving beyond P values: data analysis with estimation graphics](https://doi.org/10.1038/s41592-019-0470-3). *Nature Methods*. DOI: 10.1038/s41592-019-0470-3.
+
+**Scope:** Nature Portfolio; visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Argues for estimation graphics, which show effect sizes and their uncertainty, in place of P-value-centred displays.
+
+**Checked:** Crossref metadata checked on 10 December 2026; title-level claim; full text not inspected.
+
+### M08 · Li (2012)
+
+[Volcano plots in analyzing differential expressions with mRNA microarrays](https://doi.org/10.1142/S0219720012310038). *Journal of Bioinformatics and Computational Biology*. DOI: 10.1142/S0219720012310038.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** A volcano plot displays an unstandardized signal such as log fold change against a noise-adjusted signal such as −log10 P.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the abstract.
+
+### M09 · Cleveland and McGill (1984)
+
+[Graphical perception: theory, experimentation, and application to the development of graphical methods](https://doi.org/10.1080/01621459.1984.10478080). *Journal of the American Statistical Association*. DOI: 10.1080/01621459.1984.10478080.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Orders elementary perceptual tasks by how accurately people decode them, and recommends dot charts over bar, divided-bar and pie charts.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the abstract.
+
+### M10 · Friendly (2002)
+
+[Corrgrams: exploratory displays for correlation matrices](https://doi.org/10.1198/000313002533). *The American Statistician*. DOI: 10.1198/000313002533.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Renders each correlation to show its sign and magnitude, and reorders variables so that similar ones sit together.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M11 · Yu et al. (2017)
+
+[ggtree: an R package for visualization and annotation of phylogenetic trees with their covariates and other associated data](https://doi.org/10.1111/2041-210X.12628). *Methods in Ecology and Evolution*. DOI: 10.1111/2041-210X.12628.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Programmable visualization of phylogenetic trees, coloured and annotated with numeric or categorical data for nodes and tips.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the summary.
+
+### M12 · Fruchterman and Reingold (1991)
+
+[Graph drawing by force-directed placement](https://doi.org/10.1002/spe.4380211102). *Software: Practice and Experience*. DOI: 10.1002/spe.4380211102.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Draws undirected graphs with straight edges by analogy with natural forces, aiming for uniform edge lengths.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M13 · Schmidt (2008)
+
+[The Sankey diagram in energy and material flow management: Part I: History](https://doi.org/10.1111/j.1530-9290.2008.00004.x). *Journal of Industrial Ecology*. DOI: 10.1111/j.1530-9290.2008.00004.x.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Traces the Sankey diagram from steam-engine efficiency to energy and material balances of complex systems.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the summary.
+
+### M14 · Kaplan and Meier (1958)
+
+[Nonparametric estimation from incomplete observations](https://doi.org/10.1080/01621459.1958.10501452). *Journal of the American Statistical Association*. DOI: 10.1080/01621459.1958.10501452.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Estimates the proportion of items whose lifetime exceeds each time when some observations end early, assuming those losses are independent of lifetime.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M15 · Šavrič, Patterson and Jenny (2019)
+
+[The Equal Earth map projection](https://doi.org/10.1080/13658816.2018.1504949). *International Journal of Geographical Information Science*. DOI: 10.1080/13658816.2018.1504949.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Projection equations; section not checked.
+
+**Design lesson:** An equal-area pseudocylindrical world projection with simple equations, which keeps the relative size of areas.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the abstract.
+
+### M16 · Jambor et al. (2021)
+
+[Creating clear and informative image-based figures for scientific publications](https://doi.org/10.1371/journal.pbio.3001161). *PLOS Biology*. DOI: 10.1371/journal.pbio.3001161.
+
+**Scope:** Visualization-design guidance.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Common problems in published image figures include missing scale bars, poorly marked insets and colours inaccessible to colour-blind readers.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the abstract.
+
+### M17 · Wilkinson and Friendly (2009)
+
+[The history of the cluster heat map](https://doi.org/10.1198/tas.2009.0033). *The American Statistician*. DOI: 10.1198/tas.2009.0033.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** A cluster heat map orders rows and columns so that similar ones are adjacent, with cluster trees on the margins.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the abstract.
+
+### M18 · Gower (1966)
+
+[Some distance properties of latent root and vector methods used in multivariate analysis](https://doi.org/10.1093/biomet/53.3-4.325). *Biometrika*. DOI: 10.1093/biomet/53.3-4.325.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Derives coordinates on principal axes for samples whose pairwise distances are all known: the basis of principal coordinates analysis.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M19 · Saito and Rehmsmeier (2015)
+
+[The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets](https://doi.org/10.1371/journal.pone.0118432). *PLOS ONE*. DOI: 10.1371/journal.pone.0118432.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** On imbalanced data, a ROC plot can look reassuring while precision is poor; the precision–recall plot shows this.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the title and abstract.
+
+### M20 · Weissgerber et al. (2015)
+
+[Beyond bar and line graphs: time for a new data presentation paradigm](https://doi.org/10.1371/journal.pbio.1002128). *PLOS Biology*. DOI: 10.1371/journal.pbio.1002128.
+
+**Scope:** Visualization-design guidance.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Many different distributions produce the same bar or line graph, so continuous data from small samples should be shown in full.
+
+**Checked:** Crossref metadata checked on 10 December 2026; claim taken from the abstract.
+
+### M21 · Wong (2011)
+
+[Points of view: Color blindness](https://doi.org/10.1038/nmeth.1618). *Nature Methods*. DOI: 10.1038/nmeth.1618.
+
+**Scope:** Nature Portfolio; visualization-design guidance.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Column on making figures readable for people with colour blindness; widely cited for the Okabe–Ito palette that the library templates use.
+
+**Checked:** Crossref metadata checked on 10 December 2026; no abstract available; full text not inspected.
 
 ## Reuse in a GitHub project
 

@@ -1,7 +1,7 @@
 {
-  "title": "Environmental Microbiology Visualization Atlas",
+  "title": "Research Visualization Atlas: biology recipes",
   "reviewed_on": "2026-10-27",
-  "scope": "Curated visualization formats and applied recipes; not an exhaustive systematic literature review or a claim that every format appeared in the cited journals.",
+  "scope": "Curated visualization formats and applied recipes; not an exhaustive systematic literature review or a claim that every format appeared in the cited journals. Each recipe lists the general formats it is built from; their templates are in library/.",
   "evidence_definitions": {
     "direct": "The cited figure or method explicitly uses the encoding. Proposed application and design advice may extend the example.",
     "adaptation": "The source motivates the application or related visual structure; this exact recipe is a proposed adaptation.",
@@ -31,7 +31,10 @@
           "locator": "Fig. 1a"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "point-map"
+      ]
     },
     {
       "id": "GEO02",
@@ -43,7 +46,11 @@
       "interpretation_limit": "Match raster date, spatial resolution and coordinate system to sampling",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "point-map",
+        "contour"
+      ]
     },
     {
       "id": "GEO03",
@@ -60,7 +67,10 @@
           "locator": "Global diversity prediction application"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "contour"
+      ]
     },
     {
       "id": "GEO04",
@@ -77,7 +87,10 @@
           "locator": "Fig. 7 geographic comparisons"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "point-map"
+      ]
     },
     {
       "id": "GEO05",
@@ -94,7 +107,8 @@
           "locator": "Fig. 7 depth gradients"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "GEO06",
@@ -106,7 +120,10 @@
       "interpretation_limit": "Smooth interpolation can imply unsupported structures between sparse samples",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "contour"
+      ]
     },
     {
       "id": "GEO07",
@@ -123,7 +140,10 @@
           "locator": "Fig. 1"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "workflow"
+      ]
     },
     {
       "id": "GEO08",
@@ -140,7 +160,10 @@
           "locator": "Fig. 1 method schematic"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "workflow"
+      ]
     },
     {
       "id": "DIV01",
@@ -157,7 +180,8 @@
           "locator": "Fig. 1b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "DIV02",
@@ -174,7 +198,8 @@
           "locator": "Fig. 4b and Fig. 8b"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "DIV03",
@@ -191,7 +216,10 @@
           "locator": "Method examples"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "raincloud"
+      ]
     },
     {
       "id": "DIV04",
@@ -203,7 +231,8 @@
       "interpretation_limit": "Per-ridge normalization hides differences in sample quantity",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "DIV05",
@@ -220,7 +249,10 @@
           "locator": "Fig. 3a"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "ecdf"
+      ]
     },
     {
       "id": "DIV06",
@@ -237,7 +269,10 @@
           "locator": "Fig. 1b"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "histogram"
+      ]
     },
     {
       "id": "DIV07",
@@ -254,7 +289,8 @@
           "locator": "Fig. 3"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "DIV08",
@@ -275,7 +311,8 @@
           "locator": "Extended Data Fig. 1"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "DIV09",
@@ -287,7 +324,8 @@
       "interpretation_limit": "Richness, Shannon-derived and Simpson-derived measures need compatible estimation",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "COM01",
@@ -304,7 +342,10 @@
           "locator": "Fig. 8a"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "stacked-bars"
+      ]
     },
     {
       "id": "COM02",
@@ -321,7 +362,10 @@
           "locator": "Parallel annotated matrices"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "COM03",
@@ -333,7 +377,8 @@
       "interpretation_limit": "Area must encode magnitude; disclose aggregation and detection thresholds",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "COM04",
@@ -350,7 +395,10 @@
           "locator": "Fig. 3a–b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "COM05",
@@ -362,7 +410,8 @@
       "interpretation_limit": "Other components cannot disappear silently; closure induces dependence",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "COM06",
@@ -374,7 +423,8 @@
       "interpretation_limit": "Area is weak for precise comparisons; parent and child totals must reconcile",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "COM07",
@@ -386,7 +436,8 @@
       "interpretation_limit": "Equal-looking sectors can be hard to compare; distinguish taxonomy from phylogeny",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "COM08",
@@ -403,7 +454,10 @@
           "locator": "Method examples"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "upset"
+      ]
     },
     {
       "id": "COM09",
@@ -420,7 +474,8 @@
           "locator": "Fig. 6a (larger-set Venn; simpler use recommended here)"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "COM10",
@@ -432,7 +487,10 @@
       "interpretation_limit": "This represents membership, not necessarily temporal movement or conserved material",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "sankey"
+      ]
     },
     {
       "id": "ORD01",
@@ -453,7 +511,10 @@
           "locator": "Extended Data Fig. 5i–l NMDS"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "ORD02",
@@ -465,7 +526,10 @@
       "interpretation_limit": "PCA on untransformed relative abundance can be misleading",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "ORD03",
@@ -482,7 +546,10 @@
           "locator": "Extended Data Fig. 5i–l verifies the vector-overlay variant"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "ORD04",
@@ -494,7 +561,10 @@
       "interpretation_limit": "Axis drift across separately fitted ordinations invalidates apparent trajectories",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "ORD05",
@@ -511,7 +581,10 @@
           "locator": "Extended Data Fig. 3b"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "ORD06",
@@ -528,7 +601,10 @@
           "locator": "Fig. 4b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "ORD07",
@@ -545,7 +621,10 @@
           "locator": "Fig. 4b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "EFF01",
@@ -557,7 +636,10 @@
       "interpretation_limit": "State the model and interval type; effect estimates must respect the study design",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "interval-plot"
+      ]
     },
     {
       "id": "EFF02",
@@ -569,7 +651,10 @@
       "interpretation_limit": "A visually extreme point may have unstable low counts; use composition-aware inference where needed",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "volcano"
+      ]
     },
     {
       "id": "EFF03",
@@ -581,7 +666,8 @@
       "interpretation_limit": "State the transformation; pseudocounts can dominate rare-feature effects",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "EFF04",
@@ -593,7 +679,8 @@
       "interpretation_limit": "Pairing cannot be inferred from two unrelated groups",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "EFF05",
@@ -610,7 +697,10 @@
           "locator": "Fig. 1 verifies fitted diversity–latitude curves"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "EFF06",
@@ -622,7 +712,8 @@
       "interpretation_limit": "Interactions need estimable contrasts and sufficient replication",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "EFF07",
@@ -639,7 +730,10 @@
           "locator": "Fig. 2a"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "correlation-matrix"
+      ]
     },
     {
       "id": "EFF08",
@@ -656,7 +750,10 @@
           "locator": "Fig. 5b"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "correlation-matrix"
+      ]
     },
     {
       "id": "TIM01",
@@ -673,7 +770,10 @@
           "locator": "Fig. 2 and Fig. 3a–b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "time-series"
+      ]
     },
     {
       "id": "TIM02",
@@ -690,7 +790,10 @@
           "locator": "Fig. 1 and Fig. 3 temporal structure"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "TIM03",
@@ -702,7 +805,8 @@
       "interpretation_limit": "Interpolation implies continuity; changing relative areas need not reflect biomass changes",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "TIM04",
@@ -714,7 +818,10 @@
       "interpretation_limit": "Sparse sampling does not support smooth migrating fronts without a model",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "contour"
+      ]
     },
     {
       "id": "TIM05",
@@ -726,7 +833,8 @@
       "interpretation_limit": "Autocorrelation, uneven sampling and shared drivers can generate false lead–lag patterns",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "TIM06",
@@ -743,7 +851,8 @@
           "locator": "Wavelet-based analysis; proposed spectrum display"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "TIM07",
@@ -755,7 +864,10 @@
       "interpretation_limit": "Return in one metric does not prove complete ecological recovery",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "time-series"
+      ]
     },
     {
       "id": "PHY01",
@@ -772,7 +884,10 @@
           "locator": "Fig. 1 overview tree; proposed rectangular detail view"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "phylogeny"
+      ]
     },
     {
       "id": "PHY02",
@@ -793,7 +908,10 @@
           "locator": "Fig. 3b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "phylogeny"
+      ]
     },
     {
       "id": "PHY03",
@@ -814,7 +932,11 @@
           "locator": "Extended Data Fig. 7"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "phylogeny",
+        "heatmap"
+      ]
     },
     {
       "id": "PHY04",
@@ -831,7 +953,10 @@
           "locator": "Fig. 2"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "phylogeny"
+      ]
     },
     {
       "id": "PHY05",
@@ -843,7 +968,10 @@
       "interpretation_limit": "Crossings alone do not demonstrate host switching or coevolution",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "phylogeny"
+      ]
     },
     {
       "id": "PHY06",
@@ -855,7 +983,10 @@
       "interpretation_limit": "Reconstructed states and placements are model-dependent, not directly observed ancestors",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "phylogeny"
+      ]
     },
     {
       "id": "GEN01",
@@ -872,7 +1003,10 @@
           "locator": "Extended Data Fig. 7b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "genome-tracks"
+      ]
     },
     {
       "id": "GEN02",
@@ -889,7 +1023,10 @@
           "locator": "Fig. 3e sequence-context comparison"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "genome-tracks"
+      ]
     },
     {
       "id": "GEN03",
@@ -901,7 +1038,8 @@
       "interpretation_limit": "Circular artwork is not evidence that an assembled contig is circular",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "GEN04",
@@ -913,7 +1051,10 @@
       "interpretation_limit": "Missing genes in incomplete MAGs are not reliable biological absences",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "GEN05",
@@ -925,7 +1066,10 @@
       "interpretation_limit": "High identity over a short aligned fraction does not establish whole-genome similarity",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "GEN06",
@@ -942,7 +1086,10 @@
           "locator": "Fig. 4b"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "genome-tracks"
+      ]
     },
     {
       "id": "GEN07",
@@ -959,7 +1106,8 @@
           "locator": "Fig. 2a"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "GEN08",
@@ -971,7 +1119,8 @@
       "interpretation_limit": "Mapping bias, recombination and coverage can mimic biological hotspots",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "GEN09",
@@ -983,7 +1132,8 @@
       "interpretation_limit": "Conservation is not functional validation; uneven sampling affects letter heights",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "VIR01",
@@ -1000,7 +1150,10 @@
           "locator": "Fig. 5 host-link evidence"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "VIR02",
@@ -1017,7 +1170,10 @@
           "locator": "Fig. 3 CRISPR-based host evidence"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "VIR03",
@@ -1029,7 +1185,10 @@
       "interpretation_limit": "Network clusters are not automatically phylogenetic clades or formal taxa",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "VIR04",
@@ -1046,7 +1205,11 @@
           "locator": "Extended Data Fig. 5–7"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "phylogeny",
+        "genome-tracks"
+      ]
     },
     {
       "id": "VIR05",
@@ -1058,7 +1221,10 @@
       "interpretation_limit": "Uncertain boundaries and chimeric assemblies can create false integrations",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "genome-tracks"
+      ]
     },
     {
       "id": "VIR06",
@@ -1075,7 +1241,10 @@
           "locator": "Fig. 5a"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "stacked-bars"
+      ]
     },
     {
       "id": "NET01",
@@ -1096,7 +1265,10 @@
           "locator": "Fig. 4a"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "NET02",
@@ -1108,7 +1280,10 @@
       "interpretation_limit": "Make filtered, untested and zero-valued edges distinguishable",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "NET03",
@@ -1125,7 +1300,8 @@
           "locator": "Fig. 2a"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "NET04",
@@ -1137,7 +1313,10 @@
       "interpretation_limit": "A visually central node is not necessarily an ecological keystone",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "NET05",
@@ -1158,7 +1337,10 @@
           "locator": "Fig. 4a"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "NET06",
@@ -1175,7 +1357,10 @@
           "locator": "Fig. 4b degree-distribution comparisons"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "histogram"
+      ]
     },
     {
       "id": "FUN01",
@@ -1187,7 +1372,10 @@
       "interpretation_limit": "MAG incompleteness and alternative pathway routes complicate absence calls",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "FUN02",
@@ -1199,7 +1387,8 @@
       "interpretation_limit": "The tested background and overlapping terms affect interpretation",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": []
     },
     {
       "id": "FUN03",
@@ -1211,7 +1400,10 @@
       "interpretation_limit": "Links represent shared membership, not biochemical reactions",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "FUN04",
@@ -1232,7 +1424,10 @@
           "locator": "Fig. 3a–b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "workflow"
+      ]
     },
     {
       "id": "FUN05",
@@ -1244,7 +1439,10 @@
       "interpretation_limit": "Gene counts and relative abundance cannot be substituted for material flux",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "sankey"
+      ]
     },
     {
       "id": "FUN06",
@@ -1261,7 +1459,10 @@
           "locator": "Fig. 4 and Extended Data pathway figures"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "workflow"
+      ]
     },
     {
       "id": "FUN07",
@@ -1273,7 +1474,10 @@
       "interpretation_limit": "Mixing lines and source fractions require justified endmembers and models",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "FUN08",
@@ -1290,7 +1494,10 @@
           "locator": "Fig. 6"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "workflow"
+      ]
     },
     {
       "id": "MUL01",
@@ -1307,7 +1514,10 @@
           "locator": "Parallel heatmap examples"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "MUL02",
@@ -1319,7 +1529,10 @@
       "interpretation_limit": "Shared batch effects and compositional closure can generate spurious links",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "correlation-matrix"
+      ]
     },
     {
       "id": "MUL03",
@@ -1336,7 +1549,10 @@
           "locator": "Factor and weight framework"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "MUL04",
@@ -1348,7 +1564,10 @@
       "interpretation_limit": "Multi-mapping and unassigned functions require explicit treatment",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "MUL05",
@@ -1360,7 +1579,10 @@
       "interpretation_limit": "Mixed edge types cannot all be interpreted as direct biological causation",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "node-link"
+      ]
     },
     {
       "id": "IMG01",
@@ -1377,7 +1599,10 @@
           "locator": "Fig. 3a and Fig. 4b–d"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "image-channels"
+      ]
     },
     {
       "id": "IMG02",
@@ -1394,7 +1619,10 @@
           "locator": "Fig. 2b–c"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "image-channels"
+      ]
     },
     {
       "id": "IMG03",
@@ -1411,7 +1639,8 @@
           "locator": "Fig. 2d–e"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "IMG04",
@@ -1428,7 +1657,10 @@
           "locator": "Fig. 3f spatial-network analysis"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "IMG05",
@@ -1449,7 +1681,10 @@
           "locator": "Fig. 4b–d"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "image-channels"
+      ]
     },
     {
       "id": "IMG06",
@@ -1461,7 +1696,10 @@
       "interpretation_limit": "Isotope enrichment and spectral peaks need calibrated biological interpretation",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "image-channels"
+      ]
     },
     {
       "id": "IMG07",
@@ -1478,7 +1716,10 @@
           "locator": "Fig. 1 t-SNE (UMAP is an additional option)"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "ordination"
+      ]
     },
     {
       "id": "IMG08",
@@ -1490,7 +1731,8 @@
       "interpretation_limit": "Motion, drift and changing focus can mimic biological dynamics",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "ML01",
@@ -1507,7 +1749,10 @@
           "locator": "Fig. 6b"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "ML02",
@@ -1524,7 +1769,10 @@
           "locator": "Extended Data Fig. 5d verifies ROC; PR is an additional companion"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "roc-pr"
+      ]
     },
     {
       "id": "ML03",
@@ -1541,7 +1789,10 @@
           "locator": "Extended Data Fig. 5c"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "ML04",
@@ -1553,7 +1804,8 @@
       "interpretation_limit": "Calibration depends on prevalence and binning; discrimination and calibration differ",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "ML05",
@@ -1565,7 +1817,10 @@
       "interpretation_limit": "Spatially structured residuals invalidate claims of uniformly good performance",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "ML06",
@@ -1582,7 +1837,10 @@
           "locator": "Extended Data Fig. 4 verifies variable-importance encoding"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "interval-plot"
+      ]
     },
     {
       "id": "ML07",
@@ -1594,7 +1852,8 @@
       "interpretation_limit": "SHAP attribution is not causality and depends on assumptions about dependent features",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "ML08",
@@ -1606,7 +1865,10 @@
       "interpretation_limit": "Keep tuning outside the test sets; overall performance can hide subgroup failure",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "interval-plot"
+      ]
     },
     {
       "id": "ECO01",
@@ -1618,7 +1880,8 @@
       "interpretation_limit": "Shared fractions are not causal allocations; some adjusted fractions can be negative",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": []
     },
     {
       "id": "ECO02",
@@ -1630,7 +1893,10 @@
       "interpretation_limit": "Departure from one neutral model does not uniquely identify a deterministic mechanism",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "ECO03",
@@ -1642,7 +1908,10 @@
       "interpretation_limit": "The categories depend on the null and phylogenetic assumptions; pairs are not independent",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "ECO04",
@@ -1654,7 +1923,10 @@
       "interpretation_limit": "Inferred process fractions are model classifications, not measured physical fluxes",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "stacked-bars"
+      ]
     },
     {
       "id": "ECO05",
@@ -1671,7 +1943,10 @@
           "locator": "Fig. 2c"
         }
       ],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "workflow"
+      ]
     },
     {
       "id": "ECO06",
@@ -1683,7 +1958,10 @@
       "interpretation_limit": "Unsupported corners of predictor space should remain visibly uncertain or masked",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "contour"
+      ]
     },
     {
       "id": "QC01",
@@ -1695,7 +1973,10 @@
       "interpretation_limit": "Missing, below detection, ineligible and zero must be separate states",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "heatmap"
+      ]
     },
     {
       "id": "QC02",
@@ -1712,7 +1993,10 @@
           "locator": "Fig. 1b quality metrics; proposed bivariate layout"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     },
     {
       "id": "QC03",
@@ -1724,7 +2008,10 @@
       "interpretation_limit": "Alternatives must be scientifically defensible; this is not a search for significance",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "interval-plot"
+      ]
     },
     {
       "id": "QC04",
@@ -1736,7 +2023,10 @@
       "interpretation_limit": "Exchanges must respect site, temporal and repeated-measures structure",
       "evidence_status": "proposal",
       "references": [],
-      "priority": "specialist"
+      "priority": "specialist",
+      "formats": [
+        "histogram"
+      ]
     },
     {
       "id": "QC05",
@@ -1753,7 +2043,10 @@
           "locator": "Fig. 1 species-mixing validation"
         }
       ],
-      "priority": "starter"
+      "priority": "starter",
+      "formats": [
+        "scatter-fit"
+      ]
     }
   ]
 }
