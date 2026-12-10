@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Writing"
+  short_description: "Clear Methods and Results with verified scientific evidence"
+  default_prompt: "Use $scientific-writing to draft or revise this manuscript using verified evidence, purposeful equations, finalized figures and source data, and the required citation style."
