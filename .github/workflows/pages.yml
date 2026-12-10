@@ -1,4 +1,4 @@
-name: Deploy visualization atlas
+name: Deploy the atlas
 
 on:
   push:
@@ -21,11 +21,15 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v6
-      - name: Check JavaScript syntax and catalogue behavior
+      - name: Check JavaScript syntax and library logic
         run: |
           node --check website/app.js
           node --check website/previews.js
+          node --check website/catalogue-core.js
+          node --check website/guide.js
           node tests/catalogue.test.mjs
+      - name: Check generated documents are current
+        run: python3 scripts/build_docs.py --check
       - name: Build and check static site
         run: |
           python3 scripts/build_site.py
