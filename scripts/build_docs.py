@@ -150,7 +150,8 @@ def format_readme(f):
             lines.append(f"- [{r_['authors']} ({r_['year']}). {r_['title']}. *{r_['journal']}*]({r_['url']}). {ref['locator']}.")
     lines += ['', '---', '',
               'The example data are synthetic, generated with a fixed seed by [`scripts/make_library_data.py`](../../scripts/make_library_data.py). '
-              'They show the shape of the input and support no scientific conclusion.'
+              'They show the shape of the input and support no scientific conclusion. '
+              'The templates are available under the [MIT License](../../LICENSE); this text, the example data and the preview under [CC BY 4.0](../../LICENSE-CONTENT.md).'
               + (' Land outlines: [Natural Earth](https://www.naturalearthdata.com/) 1:110m land polygons (public domain), coordinates rounded to 0.01°.' if 'land.geojson' in f['files'] else ''), '']
     return '\n'.join(lines)
 
@@ -192,7 +193,10 @@ def library_readme():
               '## Add a format', '',
               'See [CONTRIBUTING](../CONTRIBUTING.md). In short: add the entry to `data/formats.json`, its example data to `scripts/make_library_data.py`, write `plot.py` and `plot.R`, run the template runner, then `python3 scripts/build_docs.py`.', '',
               '## Credits', '',
-              'Example data are synthetic. Land outlines in `point-map/` are [Natural Earth](https://www.naturalearthdata.com/) 1:110m land polygons (public domain). Method sources are listed in each format folder and in the [journal atlas](../docs/journal-atlas.md).', '']
+              'Example data are synthetic. Land outlines in `point-map/` are [Natural Earth](https://www.naturalearthdata.com/) 1:110m land polygons (public domain). Method sources are listed in each format folder and in the [journal atlas](../docs/journal-atlas.md).', '',
+              '## Licence', '',
+              'The templates are available under the [MIT License](../LICENSE) and carry an SPDX header, so you may copy them into your own analysis code; keep the two-line notice at the top. '
+              'The READMEs, example data and previews are available under [CC BY 4.0](../LICENSE-CONTENT.md): credit Research Visualization Atlas contributors.', '']
     return '\n'.join(lines)
 
 

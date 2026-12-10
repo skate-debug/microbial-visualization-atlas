@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Node-link network: a Research Visualization Atlas template
 #
 # Shows which entities are linked and how they group into modules. Nodes are

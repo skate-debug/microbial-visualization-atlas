@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Multichannel image with scale bar: a Research Visualization Atlas template.
 
 Shows each channel of a two-channel image in greyscale beside a magenta and

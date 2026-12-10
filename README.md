@@ -81,6 +81,8 @@ On every push to `main`, GitHub Actions run the build, checks and tests and depl
 
 See [CONTRIBUTING](CONTRIBUTING.md) for adding formats, recipes, references and guide changes, and the [roadmap](ROADMAP.md) for what comes next.
 
-## Credits
+## Licensing, credits and citation
 
-Fonts are DM Sans and Instrument Serif under the SIL Open Font License, with licence texts included. Map outlines are [Natural Earth](https://www.naturalearthdata.com/) data (public domain). See [asset attribution](website/assets/ATTRIBUTION.md). Method sources for each format are listed in its folder and in the [reading list](docs/journal-atlas.md).
+Code, including the `plot.py` and `plot.R` templates, is available under the [MIT License](LICENSE); each template carries an SPDX header so the notice travels with copies. Original text, data, guides, example data and previews are available under [CC BY 4.0](LICENSE-CONTENT.md), excluding third-party bibliographic material. Credit **Research Visualization Atlas contributors**, and cite the primary paper behind any scientific claim as well as the atlas; [`CITATION.cff`](CITATION.cff) gives the citation.
+
+Fonts are DM Sans and Instrument Serif under the SIL Open Font License, with licence texts included. Map outlines are [Natural Earth](https://www.naturalearthdata.com/) data (public domain). See the [third-party notices](THIRD_PARTY_NOTICES.md). Method sources for each format are listed in its folder and in the [reading list](docs/journal-atlas.md).

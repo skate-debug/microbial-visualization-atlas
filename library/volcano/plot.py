@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Volcano plot: a Research Visualization Atlas template.
 
 Shows effect size against significance for many features tested in one

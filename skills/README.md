@@ -28,7 +28,7 @@ Each skill states house rules, such as APA 7 when no citation style is given, re
 
 ## Provenance
 
-These skills began as one researcher's personal skills, maintained in a separate repository, and were adapted here for use in any STEM field:
+These skills began as one researcher's personal skills, which remain unchanged in [skate-debug/research-skills](https://github.com/skate-debug/research-skills). They were adapted here for use in any STEM field:
 
 - names lost their `personal-` prefix, and cross-references use the new names;
 - "the user" became "the author", and personal requirements became house rules that the author's or journal's instructions override;
@@ -38,3 +38,7 @@ These skills began as one researcher's personal skills, maintained in a separate
 - the visualization skill gained the format index and the library's default palette.
 
 Procedures, checks and decision criteria are otherwise unchanged.
+
+## Licence
+
+The skill text is available under [CC BY 4.0](../LICENSE-CONTENT.md): you may share and adapt it, crediting Research Visualization Atlas contributors. Each zip on the site includes a `NOTICE.md` with these terms.

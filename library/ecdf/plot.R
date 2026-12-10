@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Empirical cumulative distribution (ECDF): a Research Visualization Atlas template
 #
 # Shows, for each group, the fraction of observations at or below every value,

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use the atlas, its templates or its guides, cite the repository, and cite the primary papers behind any scientific claim."
+title: "Research Visualization Atlas"
+type: software
+authors:
+  - name: "Research Visualization Atlas contributors"
+repository-code: "https://github.com/skate-debug/microbial-visualization-atlas"
+url: "https://skate-debug.github.io/microbial-visualization-atlas/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - scientific visualization
+  - figure templates
+  - Python
+  - R
+  - environmental microbiology
+  - research methods
+  - scientific writing
+abstract: >-
+  A library of scientific figure formats with runnable Python and R
+  templates, 116 applied recipes from environmental microbiology, and three
+  guides, also published as AI skills, for assessing a research question,
+  designing figures and writing the paper.

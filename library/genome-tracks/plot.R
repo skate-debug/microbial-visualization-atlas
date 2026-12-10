@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Genome tracks with synteny: a Research Visualization Atlas template
 #
 # Shows genes as arrows on aligned tracks for a few related genomes, coloured by

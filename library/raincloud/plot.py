@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Raincloud plot: a Research Visualization Atlas template.
 
 Shows how a measurement is distributed in each group, with every observation

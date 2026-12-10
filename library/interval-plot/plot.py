@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Interval (forest) plot: a Research Visualization Atlas template.
 
 Shows estimated effects with their intervals against a reference value.

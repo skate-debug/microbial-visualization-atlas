@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Filled contour plot: a Research Visualization Atlas template
 #
 # Shows a quantity defined across two continuous dimensions, here a vertical

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Ordination plot (PCA or PCoA): a Research Visualization Atlas template
 #
 # Shows samples on the first two axes of a principal component analysis (PCA)

@@ -49,3 +49,7 @@ python scripts/run_library.py          # if you touched library/ or scripts/make
 ```
 
 Describe what you checked and how. If something could not be verified, say so; an honest gap is better than an unsupported claim.
+
+## Licence of contributions
+
+By contributing, you agree that your code is released under the [MIT License](LICENSE) and your text, data and images under [CC BY 4.0](LICENSE-CONTENT.md). New templates start with the same two-line SPDX header as the existing ones.

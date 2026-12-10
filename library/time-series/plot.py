@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Time series with events: a Research Visualization Atlas template.
 
 Shows repeated measurements of one quantity for a few series on a shared time

@@ -60,4 +60,4 @@ Biology recipes built on this format: [GEO07 Experimental-design schematic](http
 
 ---
 
-The example data are synthetic, generated with a fixed seed by [`scripts/make_library_data.py`](../../scripts/make_library_data.py). They show the shape of the input and support no scientific conclusion.
+The example data are synthetic, generated with a fixed seed by [`scripts/make_library_data.py`](../../scripts/make_library_data.py). They show the shape of the input and support no scientific conclusion. The templates are available under the [MIT License](../../LICENSE); this text, the example data and the preview under [CC BY 4.0](../../LICENSE-CONTENT.md).

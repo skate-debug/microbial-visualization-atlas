@@ -146,9 +146,16 @@ def guide_page(g, site, values):
     return html
 
 
-def zip_skill(folder, target):
+def zip_skill(folder, target, site):
     target.parent.mkdir(parents=True, exist_ok=True)
+    notice = (f"# {folder.name}\n\nThis skill is part of the {site['name']}: {site['site_url']}\n"
+              f"Source: {site['repo_url']}/tree/main/skills/{folder.name}\n\n"
+              'The text is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): '
+              'https://creativecommons.org/licenses/by/4.0/\nCredit: Research Visualization Atlas contributors.\n')
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
+        info = zipfile.ZipInfo(f'{folder.name}/NOTICE.md', ZIP_TIME)
+        info.compress_type = zipfile.ZIP_DEFLATED
+        z.writestr(info, notice)
         for path in sorted(p for p in folder.rglob('*') if p.is_file() and not p.name.startswith('.')):
             info = zipfile.ZipInfo(f'{folder.name}/{path.relative_to(folder).as_posix()}', ZIP_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
@@ -176,7 +183,7 @@ def build():
     for g in site['guides']:
         (DEST / g['path']).mkdir()
         (DEST / g['path'] / 'index.html').write_text(guide_page(g, site, values), encoding='utf-8')
-        zip_skill(ROOT / 'skills' / g['skill'], DEST / 'downloads/skills' / f"{g['skill']}.zip")
+        zip_skill(ROOT / 'skills' / g['skill'], DEST / 'downloads/skills' / f"{g['skill']}.zip", site)
 
     downloads = DEST / 'downloads'
     for file in (ROOT / 'docs').glob('*.md'):

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Analysis workflow diagram: a Research Visualization Atlas template
 #
 # Shows which inputs and steps each result depends on. Boxes are drawn from a

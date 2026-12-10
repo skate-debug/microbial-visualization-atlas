@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Correlation matrix (correlogram): a Research Visualization Atlas template.
 
 Shows pairwise correlations among continuous variables as a lower triangle on

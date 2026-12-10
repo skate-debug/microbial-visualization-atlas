@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # ROC and precision-recall curves: a Research Visualization Atlas template
 #
 # Shows how well binary classifiers separate two classes across all thresholds.

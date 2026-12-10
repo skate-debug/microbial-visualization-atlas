@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Phylogenetic tree with tip data: a Research Visualization Atlas template.
 
 Shows an inferred tree as a rectangular phylogram with a scale bar, and two

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Stacked spectra: a Research Visualization Atlas template.
 
 Shows a few spectra on one physical axis, offset vertically so their shapes

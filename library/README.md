@@ -180,3 +180,7 @@ See [CONTRIBUTING](../CONTRIBUTING.md). In short: add the entry to `data/formats
 ## Credits
 
 Example data are synthetic. Land outlines in `point-map/` are [Natural Earth](https://www.naturalearthdata.com/) 1:110m land polygons (public domain). Method sources are listed in each format folder and in the [journal atlas](../docs/journal-atlas.md).
+
+## Licence
+
+The templates are available under the [MIT License](../LICENSE) and carry an SPDX header, so you may copy them into your own analysis code; keep the two-line notice at the top. The READMEs, example data and previews are available under [CC BY 4.0](../LICENSE-CONTENT.md): credit Research Visualization Atlas contributors.

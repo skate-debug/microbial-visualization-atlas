@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Stacked proportion bars: a Research Visualization Atlas template.
 
 Shows the composition of each sample as a bar divided into parts that sum to

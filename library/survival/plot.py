@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Kaplan-Meier survival curve: a Research Visualization Atlas template.
 
 Shows the estimated probability of remaining event-free over time for each

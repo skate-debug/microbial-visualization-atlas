@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Clustered heatmap: a Research Visualization Atlas template
 #
 # Shows a features-by-samples table as colour, with rows ordered by

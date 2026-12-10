@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Scatter plot with fitted line: a Research Visualization Atlas template.
 
 Shows how one variable changes with another, with an ordinary least-squares

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # UpSet plot: a Research Visualization Atlas template
 #
 # Shows how items are shared among three or more sets. Each column is one exact

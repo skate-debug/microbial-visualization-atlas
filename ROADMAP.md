@@ -9,6 +9,7 @@ The atlas is becoming one resource for the question, figures and claims of a res
 - The 116 biology recipes linked to the formats they build on (87 recipes so far).
 - Three guides, for assessment, visualization and writing, published on the site and installable as AI skills from one source text.
 - 16 verified method references for the formats, each marked with how far it was checked.
+- Licences: code under MIT, and text, data and images under CC BY 4.0.
 
 ## Next formats
 
@@ -43,8 +44,7 @@ Recipes for other fields, each built from library formats and carrying evidence 
 
 ## Project care
 
-- A licence for code and content, so that others may reuse the templates and text.
-- A decision on the project's name and web address, now that it reaches beyond microbiology.
+- Optionally, renaming the repository to match the project's name; this would move the site's address.
 - Versioned releases with a changelog.
 - Dark mode, and an accessibility review of the previews' alternative text.
 - Optionally, a Simplified Chinese edition, as the Earth and Ocean Evidence Atlas has.

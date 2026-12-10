@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
+#
 # Sampling-site map: a Research Visualization Atlas template
 #
 # Shows where samples were collected on an equal-area Equal Earth world map.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Histogram: a Research Visualization Atlas template.
 
 Shows how one measurement is distributed across its range, with the bin width

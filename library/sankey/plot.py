@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Research Visualization Atlas contributors
 """Sankey diagram: a Research Visualization Atlas template.
 
 Shows how a conserved quantity, or a membership, divides and recombines
