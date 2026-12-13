@@ -53,7 +53,7 @@ Each script writes `output/image-channels.pdf` and a 600-dpi `output/image-chann
 
 ## Related
 
-Formats: [Clustered heatmap](../heatmap/).
+Formats: [Kymograph](../kymograph/), [Clustered heatmap](../heatmap/).
 
 Biology recipes built on this format: [IMG01 Multiplex fluorescence image composite](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=IMG01#library), [IMG02 Segmented cell-identity map](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=IMG02#library), [IMG05 Confocal z-section or three-dimensional volume](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=IMG05#library), [IMG06 Raman or NanoSIMS activity map](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=IMG06#library).
 

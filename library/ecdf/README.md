@@ -52,9 +52,13 @@ Each script writes `output/ecdf.pdf` and a 600-dpi `output/ecdf.png` at 89 × 60
 
 ## Related
 
-Formats: [Histogram](../histogram/), [Raincloud plot](../raincloud/), [Kaplan–Meier survival curve](../survival/).
+Formats: [Histogram](../histogram/), [Quantile–quantile (Q–Q) plot](../qq-plot/), [Raincloud plot](../raincloud/), [Kaplan–Meier survival curve](../survival/).
 
 Biology recipes built on this format: [DIV05 Empirical cumulative distribution function](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=DIV05#library).
+
+## Sources
+
+- [Wilk and Gnanadesikan (1968). Probability plotting methods for the analysis of data. *Biometrika*](https://doi.org/10.1093/biomet/55.1.1). Probability plots built on the ECDF.
 
 ---
 

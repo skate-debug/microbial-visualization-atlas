@@ -87,10 +87,21 @@ def page(template, values, current=''):
     return fill(html, {**values, **marks})
 
 
+# Line icons for the guide cards, drawn stroke by stroke when a card scrolls into view.
+GUIDE_ICONS = {
+    'assess': '<circle cx="13.5" cy="13.5" r="8.5"/><path d="m20 20 7.5 7.5"/><path d="m9.5 13.8 2.8 2.8 5-5.6"/>',
+    'visualize': '<path d="M5 4.5V27h23"/><path d="m9 21 5.5-6.5 4.5 3.5 7.5-10"/><circle cx="26.5" cy="8" r="1.8"/>',
+    'write': '<path d="M5.5 27h10"/><path d="m8.5 20.5 14-14 4 4-14 14-5.5 1.5z"/><path d="m19.5 9.5 4 4"/>',
+}
+
+
 def guide_cards(site):
     cards = []
-    for g in site['guides']:
-        cards.append(f'''        <a class="guide-card" href="./{g['path']}/"><div class="guide-card-top"><span class="guide-card-number">{g['number']}</span><span>{escape(g['verb'])}</span></div><h3>{g['heading']}</h3><p>{escape(g['card'])}</p><span class="guide-card-link">Read the {escape(g['title'].lower())} guide <span aria-hidden="true">→</span></span></a>''')
+    for i, g in enumerate(site['guides']):
+        paths = GUIDE_ICONS.get(g['path'], '').replace('/>', ' pathLength="1"/>')
+        icon = (f'<svg class="guide-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{paths}</svg>'
+                if paths else '')
+        cards.append(f'''        <a class="guide-card" href="./{g['path']}/" data-reveal style="--reveal-delay:{i * 0.09:.2f}s"><div class="guide-card-top"><span class="guide-card-number">{g['number']}</span><span class="guide-card-verb">{icon}{escape(g['verb'])}</span></div><h3>{g['heading']}</h3><p>{escape(g['card'])}</p><span class="guide-card-link">Read the {escape(g['title'].lower())} guide <span aria-hidden="true">→</span></span></a>''')
     return '\n'.join(cards)
 
 

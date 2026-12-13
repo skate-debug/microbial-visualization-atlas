@@ -53,7 +53,7 @@ Each script writes `output/roc-pr.pdf` and a 600-dpi `output/roc-pr.png` at 120 
 
 ## Related
 
-Formats: [Interval (forest) plot](../interval-plot/).
+Formats: [Calibration plot](../calibration/), [Confusion matrix](../confusion-matrix/), [Interval (forest) plot](../interval-plot/).
 
 Biology recipes built on this format: [ML02 ROC and precision–recall curves](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ML02#library).
 

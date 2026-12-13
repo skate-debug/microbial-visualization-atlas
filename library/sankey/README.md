@@ -53,7 +53,7 @@ Each script writes `output/sankey.pdf` and a 600-dpi `output/sankey.png` at 89 Ã
 
 ## Related
 
-Formats: [Stacked proportion bars](../stacked-bars/), [UpSet plot](../upset/).
+Formats: [Chord diagram](../chord/), [Stacked proportion bars](../stacked-bars/), [UpSet plot](../upset/).
 
 Biology recipes built on this format: [COM10 Membership alluvial diagram](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=COM10#library), [FUN05 Measured-flux Sankey diagram](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=FUN05#library).
 

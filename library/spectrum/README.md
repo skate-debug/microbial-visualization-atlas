@@ -54,7 +54,7 @@ Each script writes `output/spectrum.pdf` and a 600-dpi `output/spectrum.png` at 
 
 ## Related
 
-Formats: [Time series with events](../time-series/), [Clustered heatmap](../heatmap/).
+Formats: [Spectrogram](../spectrogram/), [Bode plot](../bode/), [Time series with events](../time-series/).
 
 ---
 

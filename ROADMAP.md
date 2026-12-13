@@ -2,6 +2,13 @@
 
 The atlas is becoming one resource for the question, figures and claims of a research paper, rooted in biology and usable across STEM. This page records what exists and what comes next. Order within each list is a suggestion, not a commitment.
 
+## Edition 03: more formats (December 2026)
+
+- 20 more formats, for 43 in all: box plot with observations, violin, ridgeline, Q–Q plot, Cleveland dot plot, paired slope, Bland–Altman agreement, funnel plot, hexagonal binning, ternary plot, dendrogram, chord diagram, vector field, spectrogram, Bode plot, kymograph, Manhattan plot, parallel coordinates, calibration plot and confusion matrix.
+- 100 of the 116 biology recipes now name the formats they build on.
+- 32 method references for the formats, each marked with how far it was checked.
+- A livelier site: the home page redraws one dataset as five formats, the library opens with one format from each data structure and animates as it filters, the header stays at hand, and guides show reading progress. Every animation can be paused and follows the reduced-motion setting.
+
 ## Edition 02: the foundation (December 2026)
 
 - A format library of 23 formats covering all 17 data structures, each with a Python template, an R template, synthetic example data and a preview drawn by the template.
@@ -15,19 +22,18 @@ The atlas is becoming one resource for the question, figures and claims of a res
 
 Grouped by data structure, these would complete the common forms:
 
-- **Distributions:** box plot with observations, violin, ridgeline, Q–Q plot
-- **Comparisons:** paired slope or dumbbell, Bland–Altman agreement, interaction plot
-- **Relationships:** hexagonal binning, scatterplot matrix
-- **Composition:** ternary plot, treemap
-- **Trees and networks:** dendrogram, adjacency matrix, bipartite network, chord diagram
-- **Time:** time–depth heatmap (Hovmöller), spectrogram or wavelet, calendar heatmap
-- **Space and fields:** raster map with an uncertainty companion, vector field, choropleth
-- **Signals:** chromatogram, frequency response (Bode)
-- **Images:** montage of fields, segmentation overlay, kymograph
-- **Sequences:** Manhattan plot, sequence logo, coverage track
-- **Many variables:** parallel coordinates, embedding with feature overlays
+- **Comparisons:** dumbbell, interaction plot
+- **Relationships:** scatterplot matrix
+- **Composition:** treemap
+- **Trees and networks:** adjacency matrix, bipartite network
+- **Time:** time–depth heatmap (Hovmöller), wavelet power, calendar heatmap
+- **Space and fields:** raster map with an uncertainty companion, choropleth
+- **Signals:** chromatogram
+- **Images:** montage of fields, segmentation overlay
+- **Sequences:** sequence logo, coverage track
+- **Many variables:** embedding with feature overlays
 - **Sets:** two- and three-set Euler diagram
-- **Models:** calibration, confusion matrix, residual diagnostics, partial dependence, learning curve, specification curve
+- **Models:** residual diagnostics, partial dependence, learning curve, specification curve
 - **Diagrams:** path or structural-model diagram
 
 ## Beyond biology

@@ -53,7 +53,12 @@ export function filterFormats(formats,state={},saved=new Set(),structures=[]){
   return terms.every(w=>haystack.includes(w));
  });
  if(state.sort==='az')return filtered.slice().sort((a,b)=>a.name.localeCompare(b.name));
- return filtered;  // library order follows the data structures
+ if(state.structure)return filtered;  // within one structure, the library's own order
+ // Across structures, take one format from each structure in turn, so the first screen shows the range.
+ const rank=new Map(structures.map((s,i)=>[s.id,i])),seen=new Map();
+ return filtered.map(f=>{const round=seen.get(f.structure)||0;seen.set(f.structure,round+1);return{f,round};})
+  .sort((a,b)=>a.round-b.round||(rank.get(a.f.structure)??rank.size)-(rank.get(b.f.structure)??rank.size))
+  .map(x=>x.f);
 }
 
 // Shortlist ------------------------------------------------------------------------

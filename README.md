@@ -6,17 +6,17 @@ A library of scientific figure formats with runnable Python and R templates, and
 
 ![Research Visualization Atlas: clear figures, claims that hold](website/assets/social-card.png)
 
-**23 formats with Python and R templates · 116 biology recipes · 3 research guides · 35 sources**
+**43 formats with Python and R templates · 116 biology recipes · 3 research guides · 46 sources**
 
 ## What is here
 
 | Part | What it gives you | Where |
 | --- | --- | --- |
 | Format library | General figure formats grouped by the structure of the data: distributions, comparisons, relationships, composition, trees, networks, flows, time, maps, fields, spectra, images, genomes, many variables, sets, models and diagrams. Each has a Python template, an R template, synthetic example data and a preview drawn by the template. | [library/](library/README.md) |
-| Biology recipes | 116 applied compositions from environmental microbiology. Each records its question, minimum data, a design tip, its main interpretation limit, an evidence label and references; 87 name the formats they are built from. | [docs/visualization-catalogue.md](docs/visualization-catalogue.md) |
+| Biology recipes | 116 applied compositions from environmental microbiology. Each records its question, minimum data, a design tip, its main interpretation limit, an evidence label and references; 100 name the formats they are built from. | [docs/visualization-catalogue.md](docs/visualization-catalogue.md) |
 | Guides | Academic assessment, research visualization and scientific writing, published on the site as readable guides with tickable final checklists. | [Assess](https://skate-debug.github.io/microbial-visualization-atlas/assess/) · [Visualize](https://skate-debug.github.io/microbial-visualization-atlas/visualize/) · [Write](https://skate-debug.github.io/microbial-visualization-atlas/write/) |
 | AI skills | The same three guides as skill folders for Claude Code and other assistants that read `SKILL.md`. The visualization skill reads a format index generated from this library. | [skills/](skills/README.md) |
-| Reading room | 35 sources: environmental studies with figure locations, and the method papers behind the formats, each marked with how far it was checked. | [docs/journal-atlas.md](docs/journal-atlas.md) |
+| Reading room | 46 sources: environmental studies with figure locations, and the method papers behind the formats, each marked with how far it was checked. | [docs/journal-atlas.md](docs/journal-atlas.md) |
 
 The guides follow one workflow. **Assess** decides which question the data can carry and how new its answer is. **Visualize** chooses encodings from the shape of the data and builds compact, traceable figures. **Write** reports only what the project record or a verified source supports.
 
@@ -62,11 +62,12 @@ python3 scripts/build_docs.py      # regenerate Markdown from data/ (add --check
 python3 scripts/build_site.py      # build dist/ and validate every cross-reference
 python3 scripts/check_site.py      # pages, links, anchors, assets and skill downloads
 node tests/catalogue.test.mjs      # explorer logic, data integrity and exports
+node tests/hero.test.mjs           # the home page specimen's data and layouts
 python scripts/run_library.py      # run every template in Python and R
 python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 ```
 
-`run_library.py` needs numpy, matplotlib, scipy, networkx and biopython, and R with ggplot2, ggrepel, patchwork, igraph, ggraph, pheatmap, jsonlite, png, ape and survival. It checks each export's 600-dpi metadata against its stated size, treats warnings about removed rows or substituted characters as failures, and refreshes the previews. `scripts/make_library_data.py` regenerates the synthetic example data byte for byte.
+`run_library.py` needs numpy, matplotlib, scipy, networkx and biopython, and R with ggplot2, ggrepel, patchwork, igraph, ggraph, pheatmap, jsonlite, png, ape, survival, ragg, hexbin and circlize. It checks each export's 600-dpi metadata against its stated size, treats warnings about removed rows or substituted characters as failures, and refreshes the previews. `scripts/make_library_data.py` regenerates the synthetic example data byte for byte.
 
 On every push to `main`, GitHub Actions run the build, checks and tests and deploy `dist/` to GitHub Pages ([pages.yml](.github/workflows/pages.yml)). A second workflow runs every template in Python and R when the library changes, on `main` and in pull requests ([templates.yml](.github/workflows/templates.yml)).
 

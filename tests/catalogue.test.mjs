@@ -29,7 +29,10 @@ assert.deepEqual(sorted,sorted.slice().sort((a,b)=>a.localeCompare(b)));
 
 // General formats ---------------------------------------------------------------------
 assert.equal(filterFormats(formats,{},new Set(),structures).length,formats.length);
-assert.deepEqual(filterFormats(formats,{structure:'distribution'},new Set(),structures).map(f=>f.id),['raincloud','histogram','ecdf']);
+assert.deepEqual(filterFormats(formats,{structure:'distribution'},new Set(),structures).map(f=>f.id),['histogram','box-points','violin','raincloud','ridgeline','ecdf','qq-plot']);
+const mixed=filterFormats(formats,{},new Set(),structures);
+assert.deepEqual(mixed.slice(0,structures.length).map(f=>f.structure),structures.map(s=>s.id),'library order opens with one format from each structure');
+assert.deepEqual(mixed.filter(f=>f.structure==='distribution').map(f=>f.id),formats.filter(f=>f.structure==='distribution').map(f=>f.id),'library order keeps the order within a structure');
 assert(filterFormats(formats,{field:'physics'},new Set(),structures).some(f=>f.id==='spectrum'));
 assert(!filterFormats(formats,{field:'physics'},new Set(),structures).some(f=>f.id==='phylogeny'),'field filter excludes formats tagged for other fields');
 assert(filterFormats(formats,{field:'physics'},new Set(),structures).some(f=>f.id==='raincloud'),'formats tagged "all" appear in every field');

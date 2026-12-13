@@ -53,7 +53,7 @@ Each script writes `output/contour.pdf` and a 600-dpi `output/contour.png` at 89
 
 ## Related
 
-Formats: [Sampling-site map](../point-map/), [Clustered heatmap](../heatmap/), [Time series with events](../time-series/).
+Formats: [Vector field (phase portrait)](../vector-field/), [Sampling-site map](../point-map/), [Clustered heatmap](../heatmap/).
 
 Biology recipes built on this format: [GEO02 Environmental raster with sampling overlay](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=GEO02#library), [GEO03 Predicted-distribution map with uncertainty companion](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=GEO03#library), [GEO06 Distance–depth section or contour map](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=GEO06#library), [TIM04 Time–depth heatmap or Hovmöller diagram](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=TIM04#library), [ECO06 Niche-response surface](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ECO06#library).
 

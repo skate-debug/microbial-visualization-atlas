@@ -54,7 +54,7 @@ Each script writes `output/node-link.pdf` and a 600-dpi `output/node-link.png` a
 
 ## Related
 
-Formats: [Clustered heatmap](../heatmap/), [Sankey diagram](../sankey/).
+Formats: [Chord diagram](../chord/), [Clustered heatmap](../heatmap/), [Sankey diagram](../sankey/).
 
 Biology recipes built on this format: [VIR01 Virus–host bipartite network](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=VIR01#library), [VIR03 Viral gene-sharing network](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=VIR03#library), [NET01 Module-focused node–link network](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=NET01#library), [NET04 Ego-network or focal subnetwork](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=NET04#library), [NET05 Comparable network small multiples](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=NET05#library), [FUN03 Enrichment similarity network](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=FUN03#library), [MUL05 Taxon–gene–metabolite multipartite graph](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=MUL05#library).
 

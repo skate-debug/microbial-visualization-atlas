@@ -51,7 +51,7 @@ Each script writes `output/histogram.pdf` and a 600-dpi `output/histogram.png` a
 
 ## Related
 
-Formats: [Empirical cumulative distribution (ECDF)](../ecdf/), [Raincloud plot](../raincloud/).
+Formats: [Empirical cumulative distribution (ECDF)](../ecdf/), [Raincloud plot](../raincloud/), [Quantile–quantile (Q–Q) plot](../qq-plot/).
 
 Biology recipes built on this format: [DIV06 Histogram or density overlay](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=DIV06#library), [NET06 Network statistic versus null-model display](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=NET06#library), [QC04 Null or permutation reference distribution](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=QC04#library).
 

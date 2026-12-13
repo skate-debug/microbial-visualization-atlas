@@ -181,7 +181,9 @@
         }
       ],
       "priority": "starter",
-      "formats": []
+      "formats": [
+        "box-points"
+      ]
     },
     {
       "id": "DIV02",
@@ -199,7 +201,9 @@
         }
       ],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "violin"
+      ]
     },
     {
       "id": "DIV03",
@@ -232,7 +236,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "ridgeline"
+      ]
     },
     {
       "id": "DIV05",
@@ -411,7 +417,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "ternary"
+      ]
     },
     {
       "id": "COM06",
@@ -667,7 +675,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "bland-altman"
+      ]
     },
     {
       "id": "EFF04",
@@ -680,7 +690,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "starter",
-      "formats": []
+      "formats": [
+        "paired-slope"
+      ]
     },
     {
       "id": "EFF05",
@@ -852,7 +864,9 @@
         }
       ],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "spectrogram"
+      ]
     },
     {
       "id": "TIM07",
@@ -1107,7 +1121,9 @@
         }
       ],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "hexbin"
+      ]
     },
     {
       "id": "GEN08",
@@ -1120,7 +1136,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "manhattan"
+      ]
     },
     {
       "id": "GEN09",
@@ -1301,7 +1319,9 @@
         }
       ],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "chord"
+      ]
     },
     {
       "id": "NET04",
@@ -1388,7 +1408,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "starter",
-      "formats": []
+      "formats": [
+        "dot-plot"
+      ]
     },
     {
       "id": "FUN03",
@@ -1732,7 +1754,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "kymograph"
+      ]
     },
     {
       "id": "ML01",
@@ -1791,7 +1815,7 @@
       ],
       "priority": "starter",
       "formats": [
-        "heatmap"
+        "confusion-matrix"
       ]
     },
     {
@@ -1805,7 +1829,9 @@
       "evidence_status": "proposal",
       "references": [],
       "priority": "specialist",
-      "formats": []
+      "formats": [
+        "calibration"
+      ]
     },
     {
       "id": "ML05",
@@ -1819,7 +1845,8 @@
       "references": [],
       "priority": "starter",
       "formats": [
-        "scatter-fit"
+        "scatter-fit",
+        "qq-plot"
       ]
     },
     {
@@ -2045,7 +2072,8 @@
       ],
       "priority": "starter",
       "formats": [
-        "scatter-fit"
+        "scatter-fit",
+        "bland-altman"
       ]
     }
   ]

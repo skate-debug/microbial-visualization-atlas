@@ -55,7 +55,7 @@ Each script writes `output/phylogeny.pdf` and a 600-dpi `output/phylogeny.png` a
 
 ## Related
 
-Formats: [Clustered heatmap](../heatmap/), [Genome tracks with synteny](../genome-tracks/).
+Formats: [Dendrogram](../dendrogram/), [Clustered heatmap](../heatmap/), [Genome tracks with synteny](../genome-tracks/).
 
 Biology recipes built on this format: [PHY01 Rectangular annotated phylogram](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=PHY01#library), [PHY02 Circular phylogeny with metadata rings](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=PHY02#library), [PHY03 Phylogeny linked to a heatmap](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=PHY03#library), [PHY04 Collapsed-clade phylogenetic overview](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=PHY04#library), [PHY05 Tanglegram or cophylogeny display](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=PHY05#library), [PHY06 Ancestral-state or evolutionary-placement tree](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=PHY06#library), [VIR04 AMG evidence composite](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=VIR04#library).
 

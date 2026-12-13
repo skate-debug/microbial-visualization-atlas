@@ -2,7 +2,7 @@
 
 # Format library
 
-23 general formats for scientific figures, each with a **Python template**, an **R template**, synthetic **example data** and a **preview** drawn by the Python template. Formats are grouped by the structure of the data they show, so they apply in any field; the biology recipes in the [catalogue](../docs/visualization-catalogue.md) show how they combine in environmental microbiology.
+43 general formats for scientific figures, each with a **Python template**, an **R template**, synthetic **example data** and a **preview** drawn by the Python template. Formats are grouped by the structure of the data they show, so they apply in any field; the biology recipes in the [catalogue](../docs/visualization-catalogue.md) show how they combine in environmental microbiology.
 
 Browse them with previews and filters in the [atlas](https://skate-debug.github.io/microbial-visualization-atlas/#library).
 
@@ -28,9 +28,13 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
-| <img src="raincloud/preview.svg" width="180" alt=""> | [Raincloud plot](raincloud/) | How is a measurement distributed in each group, and where does each observation fall? | [Python](raincloud/plot.py) · [R](raincloud/plot.R) |
 | <img src="histogram/preview.svg" width="180" alt=""> | [Histogram](histogram/) | How is a single measurement distributed across its range? | [Python](histogram/plot.py) · [R](histogram/plot.R) |
+| <img src="box-points/preview.svg" width="180" alt=""> | [Box plot with observations](box-points/) | How do the centre and spread of a measurement compare across groups, with every observation shown? | [Python](box-points/plot.py) · [R](box-points/plot.R) |
+| <img src="violin/preview.svg" width="180" alt=""> | [Violin plot](violin/) | How does the shape of a distribution differ between groups? | [Python](violin/plot.py) · [R](violin/plot.R) |
+| <img src="raincloud/preview.svg" width="180" alt=""> | [Raincloud plot](raincloud/) | How is a measurement distributed in each group, and where does each observation fall? | [Python](raincloud/plot.py) · [R](raincloud/plot.R) |
+| <img src="ridgeline/preview.svg" width="180" alt=""> | [Ridgeline plot](ridgeline/) | How does a distribution shift across many ordered groups, such as months or depths? | [Python](ridgeline/plot.py) · [R](ridgeline/plot.R) |
 | <img src="ecdf/preview.svg" width="180" alt=""> | [Empirical cumulative distribution (ECDF)](ecdf/) | What fraction of observations falls at or below each value, and how do groups differ across the whole range? | [Python](ecdf/plot.py) · [R](ecdf/plot.R) |
+| <img src="qq-plot/preview.svg" width="180" alt=""> | [Quantile–quantile (Q–Q) plot](qq-plot/) | Does a sample follow a reference distribution, and where does it depart from it? | [Python](qq-plot/plot.py) · [R](qq-plot/plot.R) |
 
 ### Comparisons and effects
 
@@ -38,7 +42,11 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
+| <img src="dot-plot/preview.svg" width="180" alt=""> | [Cleveland dot plot](dot-plot/) | How do values compare across many named categories? | [Python](dot-plot/plot.py) · [R](dot-plot/plot.R) |
 | <img src="interval-plot/preview.svg" width="180" alt=""> | [Interval (forest) plot](interval-plot/) | How large is each estimated effect, and how uncertain is it? | [Python](interval-plot/plot.py) · [R](interval-plot/plot.R) |
+| <img src="paired-slope/preview.svg" width="180" alt=""> | [Paired slope plot](paired-slope/) | How does each subject change between two conditions? | [Python](paired-slope/plot.py) · [R](paired-slope/plot.R) |
+| <img src="bland-altman/preview.svg" width="180" alt=""> | [Bland–Altman agreement plot](bland-altman/) | Do two methods agree well enough to be used interchangeably? | [Python](bland-altman/plot.py) · [R](bland-altman/plot.R) |
+| <img src="funnel-plot/preview.svg" width="180" alt=""> | [Funnel plot](funnel-plot/) | Do small studies report different effects from large ones, as publication bias would cause? | [Python](funnel-plot/plot.py) · [R](funnel-plot/plot.R) |
 | <img src="volcano/preview.svg" width="180" alt=""> | [Volcano plot](volcano/) | Which of many features change strongly and reliably between two conditions? | [Python](volcano/plot.py) · [R](volcano/plot.R) |
 
 ### Relationships
@@ -48,6 +56,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="scatter-fit/preview.svg" width="180" alt=""> | [Scatter plot with fitted line](scatter-fit/) | How does one continuous variable change with another, and how well does a model describe it? | [Python](scatter-fit/plot.py) · [R](scatter-fit/plot.R) |
+| <img src="hexbin/preview.svg" width="180" alt=""> | [Hexagonal binning (hexbin)](hexbin/) | How do two variables relate when there are too many points to see? | [Python](hexbin/plot.py) · [R](hexbin/plot.R) |
 | <img src="correlation-matrix/preview.svg" width="180" alt=""> | [Correlation matrix (correlogram)](correlation-matrix/) | Which pairs of variables move together, and in which direction? | [Python](correlation-matrix/plot.py) · [R](correlation-matrix/plot.R) |
 
 ### Composition
@@ -57,6 +66,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="stacked-bars/preview.svg" width="180" alt=""> | [Stacked proportion bars](stacked-bars/) | How does the make-up of each sample differ? | [Python](stacked-bars/plot.py) · [R](stacked-bars/plot.R) |
+| <img src="ternary/preview.svg" width="180" alt=""> | [Ternary plot](ternary/) | How do samples divide among three parts that make up a whole? | [Python](ternary/plot.py) · [R](ternary/plot.R) |
 
 ### Hierarchies and trees
 
@@ -64,6 +74,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
+| <img src="dendrogram/preview.svg" width="180" alt=""> | [Dendrogram](dendrogram/) | Which samples are most alike when many variables are considered together? | [Python](dendrogram/plot.py) · [R](dendrogram/plot.R) |
 | <img src="phylogeny/preview.svg" width="180" alt=""> | [Phylogenetic tree with tip data](phylogeny/) | How are lineages related, and how do their traits map onto the tree? | [Python](phylogeny/plot.py) · [R](phylogeny/plot.R) |
 
 ### Networks
@@ -73,6 +84,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="node-link/preview.svg" width="180" alt=""> | [Node–link network](node-link/) | Which entities are linked, and how do they cluster into modules? | [Python](node-link/plot.py) · [R](node-link/plot.R) |
+| <img src="chord/preview.svg" width="180" alt=""> | [Chord diagram](chord/) | How large are the flows between a few groups, in each direction? | [Python](chord/plot.py) · [R](chord/plot.R) |
 
 ### Flows
 
@@ -106,6 +118,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="contour/preview.svg" width="180" alt=""> | [Filled contour plot](contour/) | How does a quantity vary across two continuous dimensions? | [Python](contour/plot.py) · [R](contour/plot.R) |
+| <img src="vector-field/preview.svg" width="180" alt=""> | [Vector field (phase portrait)](vector-field/) | In which direction, and how fast, does a system move from each point of a plane? | [Python](vector-field/plot.py) · [R](vector-field/plot.R) |
 
 ### Signals and spectra
 
@@ -114,6 +127,8 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="spectrum/preview.svg" width="180" alt=""> | [Stacked spectra](spectrum/) | Which peaks are present, and how do they differ between samples? | [Python](spectrum/plot.py) · [R](spectrum/plot.R) |
+| <img src="spectrogram/preview.svg" width="180" alt=""> | [Spectrogram](spectrogram/) | Which frequencies are present in a signal, and when? | [Python](spectrogram/plot.py) · [R](spectrogram/plot.R) |
+| <img src="bode/preview.svg" width="180" alt=""> | [Bode plot](bode/) | How does a system amplify and delay signals across frequency? | [Python](bode/plot.py) · [R](bode/plot.R) |
 
 ### Images and microscopy
 
@@ -122,6 +137,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="image-channels/preview.svg" width="180" alt=""> | [Multichannel image with scale bar](image-channels/) | Where do two signals sit in a sample, and where do they overlap? | [Python](image-channels/plot.py) · [R](image-channels/plot.R) |
+| <img src="kymograph/preview.svg" width="180" alt=""> | [Kymograph](kymograph/) | How do objects move along a line over time? | [Python](kymograph/plot.py) · [R](kymograph/plot.R) |
 
 ### Sequences and genomes
 
@@ -130,6 +146,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="genome-tracks/preview.svg" width="180" alt=""> | [Genome tracks with synteny](genome-tracks/) | How are genes arranged in related genomes, and what was gained, lost or rearranged? | [Python](genome-tracks/plot.py) · [R](genome-tracks/plot.R) |
+| <img src="manhattan/preview.svg" width="180" alt=""> | [Manhattan plot](manhattan/) | Where along the genome are the strongest associations? | [Python](manhattan/plot.py) · [R](manhattan/plot.R) |
 
 ### Many variables
 
@@ -139,6 +156,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | --- | --- | --- | --- |
 | <img src="heatmap/preview.svg" width="180" alt=""> | [Clustered heatmap](heatmap/) | Which features and samples share patterns across a large table? | [Python](heatmap/plot.py) · [R](heatmap/plot.R) |
 | <img src="ordination/preview.svg" width="180" alt=""> | [Ordination plot (PCA or PCoA)](ordination/) | How do samples group when many variables are summarised in two dimensions? | [Python](ordination/plot.py) · [R](ordination/plot.R) |
+| <img src="parallel-coordinates/preview.svg" width="180" alt=""> | [Parallel coordinates](parallel-coordinates/) | How do many variables vary together across samples and groups? | [Python](parallel-coordinates/plot.py) · [R](parallel-coordinates/plot.R) |
 
 ### Sets and overlaps
 
@@ -155,6 +173,8 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | Preview | Format | Question | Templates |
 | --- | --- | --- | --- |
 | <img src="roc-pr/preview.svg" width="180" alt=""> | [ROC and precision–recall curves](roc-pr/) | How well does a classifier separate two classes across all thresholds? | [Python](roc-pr/plot.py) · [R](roc-pr/plot.R) |
+| <img src="calibration/preview.svg" width="180" alt=""> | [Calibration plot](calibration/) | When a model predicts a 30% chance, does the event happen about 30% of the time? | [Python](calibration/plot.py) · [R](calibration/plot.R) |
+| <img src="confusion-matrix/preview.svg" width="180" alt=""> | [Confusion matrix](confusion-matrix/) | Which classes does a classifier confuse, and how often? | [Python](confusion-matrix/plot.py) · [R](confusion-matrix/plot.R) |
 
 ### Diagrams and workflows
 

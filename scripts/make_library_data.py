@@ -458,9 +458,271 @@ def workflow():
     write_csv('workflow', 'edges.csv', ['from', 'to'], edges)
 
 
+
+# Edition 03 ------------------------------------------------------------------
+
+def box_points():
+    g = rng('box-points')
+    rows = []
+    for station, n, median, spread in [('Inner bay', 12, 6.5, 0.35), ('Mid bay', 18, 3.8, 0.4), ('Outer bay', 9, 2.1, 0.3), ('Offshore', 15, 0.9, 0.45)]:
+        rows += [[station, r(g.lognormvariate(math.log(median), spread), 2)] for _ in range(n)]
+    write_csv('box-points', 'data.csv', ['group', 'value'], rows)
+
+
+def violin():
+    g = rng('violin')
+    rows = [['Low N', r(g.gauss(9.5, 1.6), 2)] for _ in range(60)]
+    rows += [['Medium N', r(g.gammavariate(6, 1.4) + 4, 2)] for _ in range(60)]           # right-skewed
+    rows += [['High N', r(g.gauss(11, 1.2) if i % 2 else g.gauss(16.5, 1.3), 2)] for i in range(60)]  # two modes
+    write_csv('violin', 'data.csv', ['group', 'value'], rows)
+
+
+def ridgeline():
+    g = rng('ridgeline')
+    rows = []
+    for m, name in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']):
+        mean = 16 + 8 * math.sin(2 * math.pi * (m - 3.5) / 12)
+        sd = 1.1 + 0.5 * abs(math.cos(2 * math.pi * m / 12))
+        for _ in range(150):
+            warm_tail = g.expovariate(1.4) if m in (6, 7, 8) else 0.0
+            rows.append([name, r(g.gauss(mean, sd) + warm_tail, 2)])
+    write_csv('ridgeline', 'data.csv', ['group', 'value'], rows)
+
+
+def qq_plot():
+    g = rng('qq-plot')
+    rows = []
+    for _ in range(200):  # Student t with 3 degrees of freedom: heavier tails than a normal distribution
+        chi = sum(g.gauss(0, 1) ** 2 for _ in range(3))
+        rows.append([r(0.8 * g.gauss(0, 1) / math.sqrt(chi / 3), 3)])
+    write_csv('qq-plot', 'data.csv', ['error_um'], rows)
+
+
+def paired_slope():
+    g = rng('paired-slope')
+    rows = []
+    for i in range(1, 19):
+        before = g.lognormvariate(math.log(1.6), 0.3)
+        after = before * (g.lognormvariate(math.log(2.0), 0.3) if i % 6 else g.uniform(0.7, 0.95))  # most rise, a few fall
+        rows += [[f'C{i:02d}', 'Before', r(before, 2)], [f'C{i:02d}', 'After', r(after, 2)]]
+    write_csv('paired-slope', 'data.csv', ['subject', 'condition', 'value'], rows)
+
+
+def bland_altman():
+    g = rng('bland-altman')
+    rows = []
+    for i in range(1, 61):
+        true = g.uniform(2, 40)
+        a = true * 1.04 + 0.3 + g.gauss(0, 0.5 + 0.015 * true)  # a small constant and proportional bias
+        b = true + g.gauss(0, 0.45)
+        rows.append([f'W{i:02d}', r(a, 2), r(b, 2)])
+    write_csv('bland-altman', 'data.csv', ['sample', 'method_a', 'method_b'], rows)
+
+
+def dot_plot():
+    g = rng('dot-plot')
+    rows = [[f'Site {chr(65 + i)}', r(g.lognormvariate(math.log(9), 0.55), 1)] for i in range(16)]
+    write_csv('dot-plot', 'data.csv', ['category', 'value'], rows)
+
+
+def funnel_plot():
+    g = rng('funnel-plot')
+    rows, tries = [], 0
+    while len(rows) < 30:
+        tries += 1
+        n = int(g.lognormvariate(math.log(120), 0.9)) + 20
+        se = 2 / math.sqrt(n)
+        est = g.gauss(-0.25, se)
+        if se > 0.15 and est > -0.2 and g.random() < 0.9:
+            continue  # small studies with weak, null or opposite results go unpublished more often
+        rows.append([f'Study {len(rows) + 1:02d}', r(est, 3), r(se, 3)])
+    write_csv('funnel-plot', 'data.csv', ['study', 'effect', 'se'], rows)
+
+
+def hexbin():
+    g = rng('hexbin')
+    rows = []
+    for _ in range(12000):
+        if g.random() < 0.7:
+            area = g.lognormvariate(math.log(45), 0.25)
+            fluorescence = 120 + 2.2 * area + g.gauss(0, 25)
+        else:
+            area = g.lognormvariate(math.log(80), 0.2)
+            fluorescence = 600 + 3.5 * area + g.gauss(0, 60)
+        rows.append([r(area, 1), max(1, round(fluorescence))])
+    write_csv('hexbin', 'data.csv', ['cell_area_um2', 'fluorescence_au'], rows)
+
+
+def ternary():
+    g = rng('ternary')
+    rows, n = [], 0
+    for group, centre in {'Floodplain': (25, 50, 25), 'Upland': (60, 25, 15), 'Wetland': (15, 40, 45)}.items():
+        for _ in range(15):
+            n += 1
+            parts = [g.gammavariate(c * 0.8, 1) for c in centre]
+            total = sum(parts)
+            sand, silt = round(100 * parts[0] / total, 1), round(100 * parts[1] / total, 1)
+            rows.append([f'S{n:02d}', group, sand, silt, round(100 - sand - silt, 1)])
+    write_csv('ternary', 'data.csv', ['sample', 'group', 'sand', 'silt', 'clay'], rows)
+
+
+def dendrogram():
+    g = rng('dendrogram')
+    rows, n = [], 0
+    for group in ['Soil', 'Sediment', 'Water']:
+        profile = [g.gauss(0, 1.2) for _ in range(12)]
+        for _ in range(8):
+            n += 1
+            rows.append([f'S{n:02d}', group] + [r(v + g.gauss(0, 0.75), 3) for v in profile])
+    write_csv('dendrogram', 'data.csv', ['sample', 'group'] + [f'V{i:02d}' for i in range(1, 13)], rows)
+
+
+def chord():
+    g = rng('chord')
+    patches = ['North', 'East', 'South', 'West', 'Centre', 'Coast']
+    rows = []
+    for a in patches:
+        for b in patches:
+            if a != b and (g.random() < 0.7 or 'Centre' in (a, b)):
+                base = 40 if 'Centre' in (a, b) else 15
+                rows.append([a, b, max(1, int(g.gammavariate(2, base / 2)))])
+    write_csv('chord', 'data.csv', ['from', 'to', 'value'], rows)
+
+
+def vector_field():
+    alpha, beta, delta, gamma = 1.1, 0.4, 0.1, 0.4  # Lotka-Volterra predator and prey
+    rows = []
+    for i in range(24):
+        x = 0.4 + 0.4 * i
+        for j in range(15):
+            y = 0.4 + 0.4 * j
+            rows.append([r(x, 2), r(y, 2), r(alpha * x - beta * x * y, 4), r(delta * x * y - gamma * y, 4)])
+    write_csv('vector-field', 'grid.csv', ['x', 'y', 'u', 'v'], rows)
+
+
+def spectrogram():
+    g = rng('spectrogram')
+    fs, duration, chirp = 4000, 2.0, 0.35
+    rows = []
+    for k in range(int(fs * duration)):
+        t = k / fs
+        x = 0.25 * math.sin(2 * math.pi * 250 * t)  # a steady low hum
+        for start in (0.15, 0.85, 1.45):  # three rising calls, 600 to 1600 Hz
+            if start <= t < start + chirp:
+                tau = t - start
+                phase = 2 * math.pi * (600 * tau + 1000 * tau * tau / (2 * chirp))
+                envelope = math.sin(math.pi * tau / chirp) ** 2
+                x += envelope * (math.sin(phase) + 0.35 * math.sin(2 * phase))
+        rows.append([r(t, 5), r(x + g.gauss(0, 0.08), 4)])
+    write_csv('spectrogram', 'signal.csv', ['time_s', 'amplitude'], rows)
+
+
+def bode():
+    rows = []
+    for k in range(161):
+        f = 10 ** (k * 0.025)  # 1 Hz to 10 kHz
+        w = f / 100  # first-order low-pass filter, cut-off 100 Hz
+        rows.append([f'{f:.4g}', 'Low-pass filter', r(-10 * math.log10(1 + w * w), 3), r(-math.degrees(math.atan(w)), 2)])
+    for k in range(161):
+        f = 10 ** (k * 0.025)
+        q, zeta = f / 1000, 0.1  # second-order resonance at 1 kHz
+        re, im = 1 - q * q, 2 * zeta * q
+        rows.append([f'{f:.4g}', 'Resonant sensor', r(-10 * math.log10(re * re + im * im), 3), r(-math.degrees(math.atan2(im, re)), 2)])
+    write_csv('bode', 'data.csv', ['frequency_hz', 'system', 'magnitude_db', 'phase_deg'], rows)
+
+
+def kymograph():
+    g = rng('kymograph')
+    width, frames = 160, 120
+    tracks = [(12, 1.0, 0, 119, 1.0), (40, 0.55, 10, 119, 0.8), (150, -0.9, 20, 110, 0.9), (95, 0.0, 0, 119, 0.7), (60, 0.8, 50, 119, 0.85)]
+    pixels = []
+    for t in range(frames):
+        row = []
+        for x in range(width):
+            v = 12 + g.gauss(0, 4)
+            for x0, speed, t0, t1, bright in tracks:
+                if t0 <= t <= t1:
+                    v += 200 * bright * math.exp(-((x - (x0 + speed * (t - t0))) / 1.6) ** 2)
+            row += [max(0, min(255, round(v)))] * 3
+        pixels.append(row)
+    write_png(LIBRARY / 'kymograph' / 'kymograph.png', width, frames, pixels)
+    pixel_um, frame_s = 0.1, 0.5
+    rows = []
+    for name, (x0, speed, t0, t1, _) in zip(['Track 1', 'Track 2', 'Track 3'], tracks[:3]):
+        for t in (t0, t1):
+            rows.append([name, r((x0 + speed * (t - t0)) * pixel_um, 2), r(t * frame_s, 1)])
+    write_csv('kymograph', 'tracks.csv', ['track', 'position_um', 'time_s'], rows)
+
+
+def manhattan():
+    g = rng('manhattan')
+    lengths = [250, 240, 200, 190, 180, 170, 160, 145, 140, 135]  # chromosome lengths in Mb
+    peaks = {3: 101.0, 7: 52.0}
+    rows = []
+    for c, length in enumerate(lengths, 1):
+        for _ in range(500):
+            pos = g.uniform(0.5, length - 0.5)
+            p = g.random()
+            if c in peaks and abs(pos - peaks[c]) < 4:
+                p = min(p, 10 ** -(g.uniform(3, 11) * math.exp(-abs(pos - peaks[c]) / 1.5)))
+            rows.append([c, int(pos * 1e6), f'{max(p, 1e-12):.3g}'])
+    rows.sort(key=lambda row: (row[0], row[1]))
+    write_csv('manhattan', 'data.csv', ['chromosome', 'position', 'p_value'], rows)
+
+
+def parallel_coordinates():
+    g = rng('parallel-coordinates')
+    treatments = {'Annealed': (0.30, 0.80, 0.50, 160, 300, 32), 'Normalised': (0.32, 0.90, 0.60, 190, 380, 25),
+                  'Quenched and tempered': (0.38, 1.00, 1.00, 290, 720, 14)}
+    rows, n = [], 0
+    for name, (c, mn, cr, hv, ys, el) in treatments.items():
+        for _ in range(15):
+            n += 1
+            hard = hv * g.uniform(0.9, 1.1)
+            rows.append([f'S{n:02d}', name, r(c * g.uniform(0.85, 1.15), 3), r(mn * g.uniform(0.85, 1.15), 2),
+                         r(cr * g.uniform(0.8, 1.2), 2), round(hard), round(ys * hard / hv * g.uniform(0.95, 1.05)),
+                         r(el * hv / hard * g.uniform(0.9, 1.1), 1)])
+    write_csv('parallel-coordinates', 'data.csv', ['sample', 'treatment', 'carbon_pct', 'manganese_pct', 'chromium_pct',
+                                                   'hardness_hv', 'yield_mpa', 'elongation_pct'], rows)
+
+
+def calibration():
+    g = rng('calibration')
+    rows = []
+    for i in range(1, 2001):
+        logit = g.gauss(-1.2, 1.4)
+        label = 1 if g.random() < 1 / (1 + math.exp(-logit)) else 0
+        a = 1 / (1 + math.exp(-(logit + g.gauss(0, 0.3))))               # close to the true risk
+        b = 1 / (1 + math.exp(-(2.2 * logit + 0.8 + g.gauss(0, 0.3))))   # overconfident and shifted
+        rows.append([f'case_{i:04d}', label, r(a, 4), r(b, 4)])
+    write_csv('calibration', 'data.csv', ['case', 'label', 'model_a', 'model_b'], rows)
+
+
+def confusion_matrix():
+    g = rng('confusion-matrix')
+    classes = ['Water', 'Forest', 'Grassland', 'Cropland', 'Urban']
+    confused = {'Water': [], 'Forest': ['Grassland'], 'Grassland': ['Cropland', 'Forest'], 'Cropland': ['Grassland'], 'Urban': ['Cropland']}
+    accuracy = {'Water': 0.97, 'Forest': 0.88, 'Grassland': 0.72, 'Cropland': 0.8, 'Urban': 0.85}
+    counts = {'Water': 90, 'Forest': 160, 'Grassland': 130, 'Cropland': 150, 'Urban': 70}
+    rows = []
+    for c in classes:
+        for _ in range(counts[c]):
+            if g.random() < accuracy[c] or not confused[c]:
+                predicted = c
+            elif g.random() < 0.8:
+                predicted = g.choice(confused[c])
+            else:
+                predicted = g.choice([x for x in classes if x != c])
+            rows.append([c, predicted])
+    g.shuffle(rows)
+    write_csv('confusion-matrix', 'data.csv', ['true', 'predicted'], rows)
+
+
 GENERATORS = [raincloud, histogram, ecdf, interval_plot, volcano, scatter_fit, correlation_matrix, stacked_bars, phylogeny,
               node_link, sankey, time_series, survival, point_map, contour, spectrum, image_channels, genome_tracks, heatmap,
-              ordination, upset, roc_pr, workflow]
+              ordination, upset, roc_pr, workflow, box_points, violin, ridgeline, qq_plot, paired_slope, bland_altman,
+              dot_plot, funnel_plot, hexbin, ternary, dendrogram, chord, vector_field, spectrogram, bode, kymograph, manhattan,
+              parallel_coordinates, calibration, confusion_matrix]
 
 if __name__ == '__main__':
     for make in GENERATORS:

@@ -28,7 +28,7 @@ text("Clear figures.", 62, 366, 83, "Georgia", 0x203b34)
 text("Claims that hold.", 62, 273, 83, "Georgia-Italic", 0x184d43)
 text("Figure formats with Python and R templates,", 66, 215, 21, "HelveticaNeue", 0x74816c)
 text("and guides from research question to claim.", 66, 182, 21, "HelveticaNeue", 0x74816c)
-text("23 formats     /     116 biology recipes     /     3 research guides", 66, 92, 14, "HelveticaNeue", 0x74816c)
+text("43 formats     /     116 biology recipes     /     3 research guides", 66, 92, 14, "HelveticaNeue", 0x74816c)
 stroke([NSPoint(x: 65, y: 66), NSPoint(x: 1135, y: 66)], 0xdce3d9, 1)
 let palette: [UInt32] = [0x537b62,0x91a481,0xc99a73,0x6e939b,0xb8c6aa]
 let cx: CGFloat = 895, cy: CGFloat = 355

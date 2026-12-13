@@ -54,7 +54,7 @@ Each script writes `output/stacked-bars.pdf` and a 600-dpi `output/stacked-bars.
 
 ## Related
 
-Formats: [Clustered heatmap](../heatmap/), [Sankey diagram](../sankey/).
+Formats: [Ternary plot](../ternary/), [Cleveland dot plot](../dot-plot/), [Clustered heatmap](../heatmap/), [Sankey diagram](../sankey/).
 
 Biology recipes built on this format: [COM01 Ordered stacked abundance bars](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=COM01#library), [VIR06 Host-link evidence composition plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=VIR06#library), [ECO04 Assembly-process contribution display](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ECO04#library).
 

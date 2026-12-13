@@ -53,7 +53,7 @@ Each script writes `output/ordination.pdf` and a 600-dpi `output/ordination.png`
 
 ## Related
 
-Formats: [Clustered heatmap](../heatmap/), [Correlation matrix (correlogram)](../correlation-matrix/).
+Formats: [Parallel coordinates](../parallel-coordinates/), [Dendrogram](../dendrogram/), [Clustered heatmap](../heatmap/).
 
 Biology recipes built on this format: [ORD01 PCoA or NMDS sample ordination](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD01#library), [ORD02 PCA biplot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD02#library), [ORD03 Constrained ordination or environmental-vector overlay](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD03#library), [ORD04 Chronological ordination trajectory](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD04#library), [ORD05 Procrustes comparison](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD05#library), [MUL03 Latent-factor scores and loadings](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=MUL03#library), [IMG07 Single-cell embedding with expression overlays](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=IMG07#library).
 

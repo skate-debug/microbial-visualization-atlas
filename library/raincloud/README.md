@@ -52,7 +52,7 @@ Each script writes `output/raincloud.pdf` and a 600-dpi `output/raincloud.png` a
 
 ## Related
 
-Formats: [Histogram](../histogram/), [Empirical cumulative distribution (ECDF)](../ecdf/), [Interval (forest) plot](../interval-plot/).
+Formats: [Box plot with observations](../box-points/), [Violin plot](../violin/), [Histogram](../histogram/), [Empirical cumulative distribution (ECDF)](../ecdf/).
 
 Biology recipes built on this format: [DIV03 Raincloud plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=DIV03#library).
 

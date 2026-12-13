@@ -1,0 +1,46 @@
+sample,treatment,carbon_pct,manganese_pct,chromium_pct,hardness_hv,yield_mpa,elongation_pct
+S01,Annealed,0.311,0.74,0.45,155,304,35.0
+S02,Annealed,0.315,0.87,0.58,162,317,34.0
+S03,Annealed,0.3,0.87,0.47,146,272,31.9
+S04,Annealed,0.259,0.73,0.46,172,315,31.6
+S05,Annealed,0.305,0.69,0.58,145,266,36.8
+S06,Annealed,0.29,0.84,0.53,153,288,32.5
+S07,Annealed,0.288,0.68,0.58,149,291,36.2
+S08,Annealed,0.311,0.9,0.46,156,288,34.7
+S09,Annealed,0.326,0.86,0.56,145,261,34.1
+S10,Annealed,0.333,0.71,0.57,148,278,36.3
+S11,Annealed,0.301,0.88,0.52,166,310,29.0
+S12,Annealed,0.27,0.8,0.49,169,328,31.7
+S13,Annealed,0.259,0.9,0.52,154,281,33.1
+S14,Annealed,0.297,0.76,0.58,165,310,29.1
+S15,Annealed,0.324,0.78,0.47,174,327,29.7
+S16,Normalised,0.355,0.92,0.63,207,403,23.3
+S17,Normalised,0.346,0.88,0.65,176,351,25.3
+S18,Normalised,0.279,0.97,0.58,187,381,25.1
+S19,Normalised,0.292,0.77,0.53,203,395,24.1
+S20,Normalised,0.298,1.01,0.59,183,370,23.8
+S21,Normalised,0.292,1.01,0.68,191,389,24.0
+S22,Normalised,0.294,0.79,0.69,175,334,26.2
+S23,Normalised,0.357,1.03,0.63,180,352,27.7
+S24,Normalised,0.291,0.92,0.65,177,369,26.7
+S25,Normalised,0.367,1.0,0.54,209,401,24.2
+S26,Normalised,0.356,0.99,0.53,207,397,21.7
+S27,Normalised,0.342,0.95,0.65,202,419,22.3
+S28,Normalised,0.292,0.79,0.68,172,361,25.7
+S29,Normalised,0.302,0.91,0.58,209,426,22.4
+S30,Normalised,0.296,1.01,0.53,208,415,21.5
+S31,Quenched and tempered,0.369,0.92,0.93,265,663,16.5
+S32,Quenched and tempered,0.39,1.03,0.96,271,653,14.7
+S33,Quenched and tempered,0.427,1.12,0.99,282,707,13.7
+S34,Quenched and tempered,0.35,0.88,0.93,281,701,14.5
+S35,Quenched and tempered,0.326,0.97,1.18,301,716,13.2
+S36,Quenched and tempered,0.413,0.93,1.08,292,752,15.1
+S37,Quenched and tempered,0.405,1.11,1.04,274,695,15.2
+S38,Quenched and tempered,0.356,1.14,0.89,288,740,14.1
+S39,Quenched and tempered,0.343,1.12,1.13,276,680,14.2
+S40,Quenched and tempered,0.413,1.05,0.91,284,691,14.0
+S41,Quenched and tempered,0.415,1.0,1.07,305,776,12.5
+S42,Quenched and tempered,0.402,1.07,0.9,276,705,13.5
+S43,Quenched and tempered,0.326,0.91,1.15,304,750,13.6
+S44,Quenched and tempered,0.354,1.14,1.16,303,760,14.3
+S45,Quenched and tempered,0.33,0.98,0.8,291,731,12.8

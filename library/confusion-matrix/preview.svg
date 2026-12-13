@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="252.283465pt" height="240.944882pt" viewBox="0 0 252.283465 240.944882" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 240.944882 
+L 252.283465 240.944882 
+L 252.283465 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 49.340353 237.944642 
+L 236.343034 237.944642 
+L 236.343034 50.941961 
+L 49.340353 50.941961 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pe580fed49e)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAABPMAAATzCAYAAAAXYHeuAAAkk0lEQVR4nO3aQUrVURyGYa8aSBPBVTRs2hoc2BoEQXABbaJGtoWIpi3BqYtwJuQgUSJT6F73EHQOr//n2cD5+A1fzurX43qzBSzKzvZq9gQA4D/5cffHbWFh3px8mT0BGGh75GMAAAAAwL8T8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIjYnT0AGO/veuPssCDXtw+zJwADvfvw3b1hYX5+O549ARjIzzwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAidmcPAMa7uX90dliQw08XsycAA11+fO/eAPCC+ZkHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABFiHgAAAABEiHkAAAAAECHmAQAAAECEmAcAAAAAEWIeAAAAAESIeQAAAAAQIeYBAAAAQISYBwAAAAARYh4AAAAARIh5AAAAABAh5gEAAABAhJgHAAAAABGr30/rzewRwFgHR+dODgty9fV09gRgoP3Xr9wbAF4wP/MAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIWO29PdvMHgGMdXv52ckBAAAgyM88AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAIsQ8AAAAAIgQ8wAAAAAgQswDAAAAgAgxDwAAAAAixDwAAAAAiBDzAAAAACBCzAMAAACACDEPAAAAACLEPAAAAACIEPMAAAAAIELMAwAAAIAIMQ8AAAAAthqeAUSvK/DuAV2RAAAAAElFTkSuQmCC" id="imageb73c446840" transform="scale(1 -1) translate(0 -152.04)" x="49.32" y="-50.984882" width="152.04" height="152.04"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="63.664541" y="46.394073" transform="rotate(-40 63.664541 46.394073)">Water</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="94.071481" y="46.394073" transform="rotate(-40 94.071481 46.394073)">Forest</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="124.478421" y="46.394073" transform="rotate(-40 124.478421 46.394073)">Grassland</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="154.885361" y="46.394073" transform="rotate(-40 154.885361 46.394073)">Cropland</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="185.292301" y="46.394073" transform="rotate(-40 185.292301 46.394073)">Urban</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="220.260282" y="46.394073" transform="rotate(-40 220.260282 46.394073)">Recall</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="142.841693" y="19.727888" transform="rotate(-0 142.841693 19.727888)">Predicted class</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="45.840353" y="68.511519" transform="rotate(-0 45.840353 68.511519)">Water</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="45.840353" y="98.918459" transform="rotate(-0 45.840353 98.918459)">Forest</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9"/>
+     <g id="text_10">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="45.840353" y="129.3254" transform="rotate(-0 45.840353 129.3254)">Grassland</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10"/>
+     <g id="text_11">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="45.840353" y="159.73234" transform="rotate(-0 45.840353 159.73234)">Cropland</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11"/>
+     <g id="text_12">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="45.840353" y="190.13928" transform="rotate(-0 45.840353 190.13928)">Urban</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12"/>
+     <g id="text_13">
+      <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="45.840353" y="225.107261" transform="rotate(-0 45.840353 225.107261)">Precision</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="10.744474" y="144.443301" transform="rotate(-90 10.744474 144.443301)">True class</text>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="64.543823" y="63.874657" transform="rotate(-0 64.543823 63.874657)">90</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="64.543823" y="74.258297" transform="rotate(-0 64.543823 74.258297)">100%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #999999" x="94.950763" y="67.827559" transform="rotate(-0 94.950763 67.827559)">0</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #999999" x="125.357703" y="67.827559" transform="rotate(-0 125.357703 67.827559)">0</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #999999" x="155.764643" y="67.827559" transform="rotate(-0 155.764643 67.827559)">0</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #999999" x="186.171583" y="67.827559" transform="rotate(-0 186.171583 67.827559)">0</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="94.281597" transform="rotate(-0 64.543823 94.281597)">1</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="104.665237" transform="rotate(-0 64.543823 104.665237)">1%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="94.950763" y="94.281597" transform="rotate(-0 94.950763 94.281597)">144</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="94.950763" y="104.665237" transform="rotate(-0 94.950763 104.665237)">90%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="125.357703" y="94.281597" transform="rotate(-0 125.357703 94.281597)">13</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="125.357703" y="104.665237" transform="rotate(-0 125.357703 104.665237)">8%</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="94.281597" transform="rotate(-0 155.764643 94.281597)">1</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="104.665237" transform="rotate(-0 155.764643 104.665237)">1%</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="94.281597" transform="rotate(-0 186.171583 94.281597)">1</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="104.665237" transform="rotate(-0 186.171583 104.665237)">1%</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="124.688537" transform="rotate(-0 64.543823 124.688537)">2</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="135.072177" transform="rotate(-0 64.543823 135.072177)">2%</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.950763" y="124.688537" transform="rotate(-0 94.950763 124.688537)">16</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.950763" y="135.072177" transform="rotate(-0 94.950763 135.072177)">12%</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="125.357703" y="124.688537" transform="rotate(-0 125.357703 124.688537)">95</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="125.357703" y="135.072177" transform="rotate(-0 125.357703 135.072177)">73%</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="124.688537" transform="rotate(-0 155.764643 124.688537)">16</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="135.072177" transform="rotate(-0 155.764643 135.072177)">12%</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="124.688537" transform="rotate(-0 186.171583 124.688537)">1</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="135.072177" transform="rotate(-0 186.171583 135.072177)">1%</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="155.095477" transform="rotate(-0 64.543823 155.095477)">2</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="165.479117" transform="rotate(-0 64.543823 165.479117)">1%</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.950763" y="155.095477" transform="rotate(-0 94.950763 155.095477)">2</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.950763" y="165.479117" transform="rotate(-0 94.950763 165.479117)">1%</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="125.357703" y="155.095477" transform="rotate(-0 125.357703 155.095477)">22</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="125.357703" y="165.479117" transform="rotate(-0 125.357703 165.479117)">15%</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="155.764643" y="155.095477" transform="rotate(-0 155.764643 155.095477)">123</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="155.764643" y="165.479117" transform="rotate(-0 155.764643 165.479117)">82%</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="155.095477" transform="rotate(-0 186.171583 155.095477)">1</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="165.479117" transform="rotate(-0 186.171583 165.479117)">1%</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="185.502417" transform="rotate(-0 64.543823 185.502417)">1</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="195.886057" transform="rotate(-0 64.543823 195.886057)">1%</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #999999" x="94.950763" y="189.45532" transform="rotate(-0 94.950763 189.45532)">0</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #999999" x="125.357703" y="189.45532" transform="rotate(-0 125.357703 189.45532)">0</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="185.502417" transform="rotate(-0 155.764643 185.502417)">8</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="195.886057" transform="rotate(-0 155.764643 195.886057)">11%</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="186.171583" y="185.502417" transform="rotate(-0 186.171583 185.502417)">61</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="186.171583" y="195.886057" transform="rotate(-0 186.171583 195.886057)">87%</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="221.139564" y="67.827559" transform="rotate(-0 221.139564 67.827559)">1.00</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="64.543823" y="224.423301" transform="rotate(-0 64.543823 224.423301)">0.94</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="221.139564" y="98.2345" transform="rotate(-0 221.139564 98.2345)">0.90</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.950763" y="224.423301" transform="rotate(-0 94.950763 224.423301)">0.89</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="221.139564" y="128.64144" transform="rotate(-0 221.139564 128.64144)">0.73</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="125.357703" y="224.423301" transform="rotate(-0 125.357703 224.423301)">0.73</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="221.139564" y="159.04838" transform="rotate(-0 221.139564 159.04838)">0.82</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.764643" y="224.423301" transform="rotate(-0 155.764643 224.423301)">0.83</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="221.139564" y="189.45532" transform="rotate(-0 221.139564 189.45532)">0.87</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="186.171583" y="224.423301" transform="rotate(-0 186.171583 224.423301)">0.95</text>
+   </g>
+   <g id="text_69">
+    <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="221.139564" y="224.423301" transform="rotate(-0 221.139564 224.423301)">0.85</text>
+   </g>
+  </g>
+  <g id="text_70">
+   <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #444444" x="5.045669" y="7.368404" transform="rotate(-0 5.045669 7.368404)">n = 600; shading and percentages: share of the true class; bold: accuracy</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe580fed49e">
+   <rect x="49.340353" y="50.941961" width="187.002681" height="187.002681"/>
+  </clipPath>
+ </defs>
+</svg>

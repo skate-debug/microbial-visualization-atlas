@@ -53,7 +53,7 @@ Each script writes `output/scatter-fit.pdf` and a 600-dpi `output/scatter-fit.pn
 
 ## Related
 
-Formats: [Correlation matrix (correlogram)](../correlation-matrix/), [Interval (forest) plot](../interval-plot/).
+Formats: [Hexagonal binning (hexbin)](../hexbin/), [Bland–Altman agreement plot](../bland-altman/), [Correlation matrix (correlogram)](../correlation-matrix/), [Interval (forest) plot](../interval-plot/).
 
 Biology recipes built on this format: [ORD06 Distance-decay display](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD06#library), [ORD07 Joint scatterplot with marginal distributions](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ORD07#library), [EFF05 Modelled response curve with uncertainty](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=EFF05#library), [FUN07 Isotope or stoichiometric relationship plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=FUN07#library), [ML01 Observed-versus-predicted scatterplot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ML01#library), [ML05 Residual diagnostic panels](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ML05#library), [ECO02 Neutral-model occupancy–abundance plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ECO02#library), [ECO03 Phylogenetic/taxonomic turnover quadrant](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ECO03#library), [QC02 Genome-quality trade-off scatter](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=QC02#library), [QC05 Sequencing or measurement control scatter](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=QC05#library).
 

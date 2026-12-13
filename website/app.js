@@ -1,5 +1,7 @@
 import {previewSVG,setWorld,escapeText as esc} from './previews.js';
 import {COLLECTIONS,CATEGORY_LABELS,EVIDENCE,REPO_URL,prefixOf,filterEntries,filterFormats,loadSaved,persistSaved,recipeMarkdown,formatMarkdown,shortlistMarkdown} from './catalogue-core.js';
+import {mountSpecimen} from './hero.js';
+import {reducedMotion,initHeader,initScrollSpy,initReveal,initCounters,snapshot,playFlip,pulse} from './motion.js';
 
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -94,12 +96,14 @@ function renderCategories(){
   $('#category-list').innerHTML=button('','All research themes',available.length,!state.family)+Object.entries(CATEGORY_LABELS).map(([id,name])=>button(id,name,counts.get(id)||0,state.family===id)).join('');
  }
 }
-function renderGallery(){
+const cardKey=el=>el.dataset.formatId?`format:${el.dataset.formatId}`:el.dataset.recipeId?`recipe:${el.dataset.recipeId}`:'';
+function renderGallery({animate=false}={}){
+ const gallery=$('#gallery'),before=animate?snapshot(gallery,cardKey):null;
  renderControls();
  const formatsView=state.view==='formats';
  const filtered=formatsView?filterFormats(formats,state,saved,structures):filterEntries(entries,state,saved);
  const shown=filtered.slice(0,visibleCount);
- $('#gallery').innerHTML=shown.map(formatsView?formatCardHTML:recipeCardHTML).join('');
+ gallery.innerHTML=shown.map(formatsView?formatCardHTML:recipeCardHTML).join('');
  const noun=formatsView?'formats':'recipes';
  const scope=formatsView?[structureOf(state.structure)?.name,fields.find(f=>f.id===state.field)?.name].filter(Boolean).join(' · '):CATEGORY_LABELS[state.family]||'';
  $('#results-label').textContent=filtered.length?`Showing ${shown.length} of ${filtered.length} ${noun}${scope?' · '+scope:''}`:`0 ${noun} found`;
@@ -113,6 +117,7 @@ function renderGallery(){
  if(state.collection)$('#active-collection').textContent=`${COLLECTIONS[state.collection].title} — ${COLLECTIONS[state.collection].description}`;
  $('#search').value=state.q;
  updateSavedControls();renderCategories();
+ playFlip(gallery,before,cardKey);
 }
 function updateSavedControls(){
  if($('#saved-count'))$('#saved-count').textContent=saved.size;
@@ -123,12 +128,13 @@ function toggleSaved(id){
  if(!entries.some(e=>e.id===id)&&!formats.some(f=>f.id===id))return;
  const wasSaved=saved.has(id);wasSaved?saved.delete(id):saved.add(id);
  const persisted=persistSaved(storage,saved);
- if(state.quick==='saved')renderGallery();else updateSavedControls();
+ if(state.quick==='saved')renderGallery({animate:true});else updateSavedControls();
+ $$(`[data-save="${CSS.escape(id)}"]`).forEach(pulse);
  toast(wasSaved?'Removed from your shortlist.':persisted?'Saved to your shortlist.':'Saved for this tab. Browser storage is unavailable.');
 }
 function changeState(patch,{push=true,scroll=false}={}){
- clearTimeout(searchTimer);state={...state,...patch};visibleCount=12;updateURL({push});renderGallery();
- if(scroll)$('#library').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ clearTimeout(searchTimer);state={...state,...patch};visibleCount=12;updateURL({push});renderGallery({animate:true});
+ if(scroll)$('#library').scrollIntoView({behavior:reducedMotion()?'auto':'smooth'});
 }
 function switchView(view,extra={}){changeState({...defaultState(view),q:state.q,...extra});}
 function resetFilters(){changeState(defaultState(state.view));}
@@ -136,6 +142,7 @@ function referenceLink(ref){const r=references.find(r=>r.id===ref.id);if(!r)retu
 
 function showDialog(){
  if(!dialog.open){dialog.showModal();document.body.classList.add('dialog-open');}
+ else if(!reducedMotion())$('#recipe-content').animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
  dialog.scrollTop=0;$('#close-dialog').focus({preventScroll:true});
 }
 function openRecipe(id,{history=true}={}){
@@ -188,7 +195,7 @@ function renderReferences(){
  $$('[data-references]').forEach(b=>{const on=b.dataset.references===referenceFilter;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
 }
 function renderDecorations(){
- const mounts={'hero-tree':'PHY02','hero-scatter':'ORD01','hero-heatmap':'COM02','collection-community':'ORD01','collection-genomes':'GEN02','collection-connections':'NET01'};
+ const mounts={'collection-community':'ORD01','collection-genomes':'GEN02','collection-connections':'NET01'};
  for(const[id,recipe]of Object.entries(mounts))$('#'+id).innerHTML=previewSVG(recipe,{decorative:true});
 }
 function wireEvents(){
@@ -213,7 +220,7 @@ function wireEvents(){
  $('#sort').addEventListener('change',e=>changeState({sort:e.target.value}));
  $('#field').addEventListener('change',e=>changeState({field:e.target.value}));
  $('#reset-filters').addEventListener('click',resetFilters);
- $('#load-more').addEventListener('click',()=>{visibleCount+=12;renderGallery();});
+ $('#load-more').addEventListener('click',()=>{visibleCount+=12;renderGallery({animate:true});});
  $('#export-shortlist').addEventListener('click',()=>{
   const recipes=entries.filter(e=>saved.has(e.id)),picked=formats.filter(f=>saved.has(f.id));
   download(shortlistMarkdown(recipes,references,picked,formats,structures),'visualization-shortlist.md');
@@ -230,7 +237,10 @@ function wireEvents(){
 }
 function openItem(item,options){if(item.type==='format')openFormat(item.id,options);else openRecipe(item.id,options);}
 async function initialize(){
+ const specimen=$('#specimen');
+ if(specimen)mountSpecimen(specimen,{reducedMotion:reducedMotion()});
  renderDecorations();
+ initHeader();initScrollSpy();initReveal();initCounters();
  try{
   const[catalogue,refs,geography,library]=await Promise.all([readJSON('./data/catalogue.json'),readJSON('./data/references.json'),readJSON('./assets/world-path.json'),readJSON('./data/formats.json')]);
   if(!Array.isArray(catalogue.entries)||!Array.isArray(refs)||!Array.isArray(library.formats))throw new Error('The library data has an unexpected format.');

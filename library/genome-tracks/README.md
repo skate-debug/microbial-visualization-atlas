@@ -53,7 +53,7 @@ Each script writes `output/genome-tracks.pdf` and a 600-dpi `output/genome-track
 
 ## Related
 
-Formats: [Phylogenetic tree with tip data](../phylogeny/), [Clustered heatmap](../heatmap/).
+Formats: [Manhattan plot](../manhattan/), [Phylogenetic tree with tip data](../phylogeny/), [Clustered heatmap](../heatmap/).
 
 Biology recipes built on this format: [GEN01 Linear genome annotation tracks](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=GEN01#library), [GEN02 Synteny ribbon plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=GEN02#library), [GEN06 Biosynthetic gene-cluster architecture](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=GEN06#library), [VIR04 AMG evidence composite](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=VIR04#library), [VIR05 Prophage integration or mobile-element context plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=VIR05#library).
 

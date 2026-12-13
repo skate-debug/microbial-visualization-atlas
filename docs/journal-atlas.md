@@ -456,6 +456,138 @@ These provide original attribution for useful visualization methods and the desi
 
 **Checked:** Crossref metadata checked on 10 December 2026; no abstract available; full text not inspected.
 
+### M22 · McGill, Tukey and Larsen (1978)
+
+[Variations of box plots](https://doi.org/10.1080/00031305.1978.10479236). *The American Statistician*. DOI: 10.1080/00031305.1978.10479236.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Box plots summarise a batch with the extremes, the quartiles and the median; variants add group size and a rough comparison of medians.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M23 · Hintze and Nelson (1998)
+
+[Violin plots: a box plot-density trace synergism](https://doi.org/10.1080/00031305.1998.10480559). *The American Statistician*. DOI: 10.1080/00031305.1998.10480559.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** The violin plot adds local density estimates to the summary statistics of a box plot.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M24 · Wilk and Gnanadesikan (1968)
+
+[Probability plotting methods for the analysis of data](https://doi.org/10.1093/biomet/55.1.1). *Biometrika*. DOI: 10.1093/biomet/55.1.1.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Graphical techniques built on the empirical cumulative distribution and on quantile (Q–Q) and percent (P–P) plots, for assessing and comparing samples.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; the Crossref record repeats a phrase in the title, given here as published; claim taken from the abstract.
+
+### M25 · Bland and Altman (1986)
+
+[Statistical methods for assessing agreement between two methods of clinical measurement](https://doi.org/10.1016/S0140-6736(86)90837-8). *The Lancet*. DOI: 10.1016/S0140-6736(86)90837-8.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Methods for judging whether two measurement methods agree; the usual source cited for the mean–difference plot and limits of agreement.
+
+**Checked:** Crossref metadata checked on 10 December 2026; no abstract available; full text not inspected.
+
+### M26 · Egger et al. (1997)
+
+[Bias in meta-analysis detected by a simple, graphical test](https://doi.org/10.1136/bmj.315.7109.629). *BMJ*. DOI: 10.1136/bmj.315.7109.629.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Funnel plots of effect estimates against study size may reveal bias in meta-analyses; a simple test of funnel asymmetry.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M27 · Carr et al. (1987)
+
+[Scatterplot matrix techniques for large N](https://doi.org/10.1080/01621459.1987.10478445). *Journal of the American Statistical Association*. DOI: 10.1080/01621459.1987.10478445.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** When the number of points is large, overplotting hides structure; point density can be shown by grey scale or symbol area.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M28 · Gu et al. (2014)
+
+[circlize implements and enhances circular visualization in R](https://doi.org/10.1093/bioinformatics/btu393). *Bioinformatics*. DOI: 10.1093/bioinformatics/btu393.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** An R implementation of circular layouts built on low-level graphics functions, used by the chord template.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M29 · Bode (1940)
+
+[Relations between attenuation and phase in feedback amplifier design](https://doi.org/10.1002/j.1538-7305.1940.tb00839.x). *Bell System Technical Journal*. DOI: 10.1002/j.1538-7305.1940.tb00839.x.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Relates the attenuation (gain) and phase characteristics around a feedback loop; the usual source cited for Bode plots.
+
+**Checked:** Crossref metadata checked on 10 December 2026; the opening text, available in place of an abstract, was read; full text not inspected.
+
+### M30 · Turner (2018)
+
+[qqman: an R package for visualizing GWAS results using Q-Q and manhattan plots](https://doi.org/10.21105/joss.00731). *Journal of Open Source Software*. DOI: 10.21105/joss.00731.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** A Manhattan plot shows −log10 P of each association against its chromosomal position; a Q–Q plot compares observed with expected P values.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
+### M31 · Inselberg (1985)
+
+[The plane with parallel coordinates](https://doi.org/10.1007/BF01898350). *The Visual Computer*. DOI: 10.1007/BF01898350.
+
+**Scope:** Visualization-method source.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** The usual source cited for parallel coordinates.
+
+**Checked:** Crossref metadata checked on 10 December 2026; no abstract available; full text not inspected.
+
+### M32 · Van Calster et al. (2019)
+
+[Calibration: the Achilles heel of predictive analytics](https://doi.org/10.1186/s12916-019-1466-7). *BMC Medicine*. DOI: 10.1186/s12916-019-1466-7.
+
+**Scope:** Visualization-method and design guidance.
+
+**Figure locations:** Article-level reference; figure locations not checked.
+
+**Design lesson:** Poorly calibrated risk predictions can mislead decisions; calibration should be assessed at validation, and calibration curves need large samples.
+
+**Checked:** Crossref metadata and OpenAlex abstract checked on 10 December 2026; claim taken from the abstract.
+
 ## Reuse in a GitHub project
 
 Create original examples using your own data or appropriately licensed public data. Keep links and figure locators as design references. If you later include a journal image, record that image’s applicable licence and attribution; article accessibility alone does not identify its reuse terms. Treat figure images, geographic assets, code and data as separately credited materials.

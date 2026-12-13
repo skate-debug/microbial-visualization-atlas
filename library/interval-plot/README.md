@@ -54,7 +54,7 @@ Each script writes `output/interval-plot.pdf` and a 600-dpi `output/interval-plo
 
 ## Related
 
-Formats: [Raincloud plot](../raincloud/), [Volcano plot](../volcano/), [ROC and precision–recall curves](../roc-pr/).
+Formats: [Cleveland dot plot](../dot-plot/), [Paired slope plot](../paired-slope/), [Funnel plot](../funnel-plot/), [Volcano plot](../volcano/).
 
 Biology recipes built on this format: [EFF01 Forest or coefficient interval plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=EFF01#library), [ML06 Permutation-importance interval plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ML06#library), [ML08 Validation-stratum performance plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=ML08#library), [QC03 Multiverse or sensitivity plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=QC03#library).
 

@@ -54,7 +54,7 @@ Each script writes `output/volcano.pdf` and a 600-dpi `output/volcano.png` at 89
 
 ## Related
 
-Formats: [Interval (forest) plot](../interval-plot/), [Scatter plot with fitted line](../scatter-fit/).
+Formats: [Interval (forest) plot](../interval-plot/), [Manhattan plot](../manhattan/), [Scatter plot with fitted line](../scatter-fit/).
 
 Biology recipes built on this format: [EFF02 Volcano plot](https://skate-debug.github.io/microbial-visualization-atlas/?recipe=EFF02#library).
 

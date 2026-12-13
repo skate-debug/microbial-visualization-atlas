@@ -44,7 +44,7 @@ The guide pages are rendered from `skills/<name>/`. Edit the Markdown there, kee
 ```bash
 python3 scripts/build_docs.py --check
 python3 scripts/build_site.py && python3 scripts/check_site.py
-node tests/catalogue.test.mjs
+node tests/catalogue.test.mjs && node tests/hero.test.mjs
 python scripts/run_library.py          # if you touched library/ or scripts/make_library_data.py
 ```
 

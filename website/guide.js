@@ -1,5 +1,11 @@
 // Guide pages: tickable final checklists (kept in this browser, copyable as
-// Markdown) and a contents list that marks the section in view.
+// Markdown), a contents list that marks the section in view, and a bar that
+// shows how far through the guide the reader is.
+import {initHeader, initProgress} from './motion.js';
+
+initHeader();
+initProgress(document.querySelector('.prose'));
+
 (() => {
   const page = location.pathname.replace(/index\.html$/, '');
   let store = null;
