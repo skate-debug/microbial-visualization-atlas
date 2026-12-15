@@ -3,7 +3,7 @@
 """Kymograph: a Research Visualization Atlas template.
 
 Shows intensity along a line through time: each image row is one frame, so a
-moving object draws a track whose slope is its velocity. The left panel is
+track shows displacement across time. Velocity is Δposition / Δtime. The left panel is
 the kymograph alone; the right panel repeats it, at the same display range,
 with the traced tracks drawn over it and their velocities in the legend.
 

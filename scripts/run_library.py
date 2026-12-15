@@ -25,6 +25,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / 'library'
@@ -56,7 +57,7 @@ def check_outputs(fmt, language, folder):
     for ext in expected:
         path = out / f"{fmt['id']}.{ext}"
         if not path.is_file() or path.stat().st_size < 500:
-            raise AssertionError(f'{language}: missing or empty {path.relative_to(ROOT)}')
+            raise AssertionError(f'{language}: missing or empty {path.name}')
     width_mm, height_mm = fmt['size_mm']
     width, height, ppm = png_info(out / f"{fmt['id']}.png")
     dpi = round(ppm * 0.0254) if ppm else None
@@ -77,15 +78,20 @@ def check_outputs(fmt, language, folder):
 def write_preview(fmt, folder):
     svg = (folder / 'output' / f"{fmt['id']}.svg").read_text(encoding='utf-8')
     svg = re.sub(r'\s*<metadata>.*?</metadata>', '', svg, flags=re.S)
-    (folder / 'preview.svg').write_text(svg, encoding='utf-8')
+    (LIBRARY / fmt['id'] / 'preview.svg').write_text(svg, encoding='utf-8')
 
 
 def run(fmt, language, previews, review=None):
-    folder = LIBRARY / fmt['id']
+    """Work in a clean directory, leaving researchers' own output files alone."""
+    with tempfile.TemporaryDirectory(prefix='atlas-template-') as temp:
+        folder = Path(temp)
+        for name in ['plot.py', 'plot.R', *fmt['files']]:
+            shutil.copy2(LIBRARY / fmt['id'] / name, folder / name)
+        return run_in_folder(fmt, language, previews, review, folder)
+
+
+def run_in_folder(fmt, language, previews, review, folder):
     script = folder / ('plot.py' if language == 'python' else 'plot.R')
-    if not script.is_file():
-        raise AssertionError(f'{language}: missing {script.relative_to(ROOT)}')
-    shutil.rmtree(folder / 'output', ignore_errors=True)
     command = [sys.executable, script.name] if language == 'python' else ['Rscript', script.name]
     result = subprocess.run(command, cwd=folder, capture_output=True, text=True, timeout=300)
     if result.returncode:
@@ -100,7 +106,6 @@ def run(fmt, language, previews, review=None):
     if review:
         review.mkdir(parents=True, exist_ok=True)
         shutil.copy2(folder / 'output' / f"{fmt['id']}.png", review / f"{fmt['id']}-{language}.png")
-    shutil.rmtree(folder / 'output', ignore_errors=True)
     return noisy
 
 

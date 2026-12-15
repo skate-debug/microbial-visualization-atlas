@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./atlas.css">
   <title>{{name}} · Figure formats, templates and research guides</title>
 </head>
 <body>
@@ -22,69 +23,90 @@
   <main>
     <section class="hero section-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> A FIELD GUIDE TO RESEARCH FIGURES, ROOTED IN BIOLOGY</div>
+        <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> A FIELD GUIDE TO SCIENTIFIC FIGURES</div>
         <h1 id="hero-title">Clear figures. <br><em>Claims that hold.</em></h1>
-        <p class="hero-description">Figure formats chosen by the shape of your data, each with a Python and an R template you can run today.<br class="desktop-break"> Three guides take you from the research question to the figure to the written claim.</p>
-        <div class="hero-actions"><a href="#library" class="button button-primary">Open the library <span aria-hidden="true">↗</span></a><a class="text-button" href="#guides">From question to claim <span aria-hidden="true">→</span></a></div>
-        <div class="hero-footnote"><span class="small-line" aria-hidden="true"></span> Built from environmental biology · useful across STEM</div>
+        <p class="hero-description">Compare {{formats_count}} ways to show your data, try the Python and R templates, and explore {{recipes_count}} examples from environmental microbiology.</p>
+        <div class="hero-actions"><a href="#planner" class="button button-primary">Plan a figure</a><a class="text-button" href="#library">Browse the library</a></div>
+        <div class="hero-footnote"><span class="small-line" aria-hidden="true"></span> Open source · Synthetic example data</div>
       </div>
       <div class="hero-art">
         <div class="art-grid" aria-hidden="true"></div>
-        <div class="specimen-label">FIELD NOTES <span>{{formats_count}} FORMATS · {{recipes_count}} RECIPES</span></div>
+        <div class="specimen-label">FIELD NOTES <span>CELL LENGTH · SOIL AND WATER</span></div>
         <figure id="specimen" class="specimen" aria-label="One synthetic dataset, redrawn as five formats from the library">
           <img class="specimen-fallback" src="./library/raincloud/preview.svg" alt="A raincloud plot drawn by the library's Python template from synthetic data" width="356" height="260">
         </figure>
       </div>
     </section>
-    <div class="atlas-facts section-shell" aria-label="Atlas overview"><span><strong><span class="sr-only">{{formats_count}}</span><span aria-hidden="true" data-count="{{formats_count}}">{{formats_count}}</span></strong> formats with Python &amp; R templates</span><span><strong><span class="sr-only">{{recipes_count}}</span><span aria-hidden="true" data-count="{{recipes_count}}">{{recipes_count}}</span></strong> biology recipes</span><span><strong><span class="sr-only">3</span><span aria-hidden="true" data-count="3">3</span></strong> research guides</span><span><strong><span class="sr-only">{{references_count}}</span><span aria-hidden="true" data-count="{{references_count}}">{{references_count}}</span></strong> sources</span><span class="facts-end">MADE TO BE CHECKED <span aria-hidden="true">↙</span></span></div>
+    <div class="atlas-facts section-shell" aria-label="Atlas overview"><span><strong><span class="sr-only">{{formats_count}}</span><span aria-hidden="true" data-count="{{formats_count}}">{{formats_count}}</span></strong> formats with Python &amp; R templates</span><span><strong><span class="sr-only">{{recipes_count}}</span><span aria-hidden="true" data-count="{{recipes_count}}">{{recipes_count}}</span></strong> biology recipes</span><span><strong><span class="sr-only">3</span><span aria-hidden="true" data-count="3">3</span></strong> research guides</span><span><strong><span class="sr-only">{{references_count}}</span><span aria-hidden="true" data-count="{{references_count}}">{{references_count}}</span></strong> sources</span><span class="facts-end">OPEN ACCESS</span></div>
 
-    <section id="guides" class="guides-section section-shell" aria-labelledby="guides-title">
-      <div class="section-heading" data-reveal><div><div class="eyebrow">01 / THREE GUIDES, ONE WORKFLOW</div><h2 id="guides-title">From question <em>to claim.</em></h2></div><p>Each guide is a checklist for you <br>and a skill for your AI assistant.</p></div>
-      <div class="guide-grid">
-{{guide_cards}}
+    <section id="planner" class="planner-section section-shell" aria-labelledby="planner-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">FIGURE PLANNER</div><h2 id="planner-title">Which plot <em>fits?</em></h2></div>
+        <p>Choose a goal and compare two formats. Each preview uses its own synthetic example.</p>
       </div>
-      <p class="guides-note" data-reveal>For AI assistants: each guide downloads as a skill folder for Claude Code (<code>~/.claude/skills/</code>) or any assistant that reads <code>SKILL.md</code> files. The visualization skill consults this library's format index before it draws.</p>
+      <div class="planner-layout">
+        <div class="plan-controls">
+          <label>Data structure<select id="plan-structure"></select></label>
+          <label>What should readers see?<select id="plan-goal"></select></label>
+          <label>Compare with<select id="plan-compare"></select></label>
+          <div class="plan-tools">
+            <button type="button" class="button button-primary" id="plan-download">Download plan</button>
+            <button type="button" class="text-button" id="plan-share">Copy link</button>
+          </div>
+          <p>Save both guides and caption checklists as a Markdown file.</p>
+        </div>
+        <p class="sr-only" role="status" id="plan-status"></p>
+        <div id="plan-results"></div>
+      </div>
     </section>
 
     <section id="library" class="atlas-section section-shell" aria-labelledby="library-title">
       <span id="atlas" class="anchor-alias" aria-hidden="true"></span>
-      <div class="section-heading" data-reveal><div><div class="eyebrow">02 / THE LIBRARY</div><h2 id="library-title">Find the right <em>view.</em></h2></div><p>Start from the shape of your data. <br>Take the template. Check every choice.</p></div>
+      <div class="section-heading" data-reveal><div><div class="eyebrow">THE LIBRARY</div><h2 id="library-title">Find the right <em>view.</em></h2></div><p>Browse the templates or explore biology recipes by journal, research theme and evidence.</p></div>
       <div class="view-switch" role="group" aria-label="Library view" data-reveal>
-        <button type="button" data-view="formats" aria-pressed="true" class="is-active"><span class="view-name">Formats</span><span class="view-count">{{formats_count}}</span><small>General forms with Python and R templates</small></button>
-        <button type="button" data-view="recipes" aria-pressed="false"><span class="view-name">Biology recipes</span><span class="view-count">{{recipes_count}}</span><small>Applied compositions with their evidence</small></button>
+        <button type="button" data-view="formats" aria-pressed="true" class="is-active"><span class="view-name">Formats</span><span class="view-count">{{formats_count}}</span><small>Python and R templates</small></button>
+        <button type="button" data-view="recipes" aria-pressed="false"><span class="view-name">Biology recipes</span><span class="view-count">{{recipes_count}}</span><small>Examples and their sources</small></button>
       </div>
       <div class="explorer-toolbar">
         <label class="search-wrap"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search the library</span><input id="search" type="search" placeholder="Try ‘distribution’, ‘spectra’, or ‘phylogeny’…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
-        <button id="export-shortlist" type="button" class="button button-outline" disabled>Export shortlist <span aria-hidden="true">↓</span></button>
+        <button id="export-shortlist" type="button" class="button button-outline" disabled>Export shortlist</button>
       </div>
       <div class="explorer-layout" data-reveal>
-        <aside class="category-sidebar" aria-label="Library categories"><details id="category-details" open><summary><span id="category-heading" class="summary-label">Data structures</span> <span aria-hidden="true">⌄</span></summary><div id="category-list"></div></details><a id="data-download" href="./data/formats.json" download="research-visualization-formats.json" class="data-download">Download all formats <span aria-hidden="true">↘</span><small id="data-download-note">JSON · {{formats_count}} formats</small></a></aside>
+        <aside class="category-sidebar" aria-label="Library categories"><details id="category-details" open><summary><span id="category-heading" class="summary-label">Data structures</span> <span aria-hidden="true">⌄</span></summary><div id="category-list"></div></details><a id="data-download" href="./data/formats.json" download="research-visualization-formats.json" class="data-download">Download all formats<small id="data-download-note">JSON · {{formats_count}} formats</small></a></aside>
         <div class="gallery-content">
-          <div class="gallery-filters"><div id="quick-filters" class="filter-tabs" role="group" aria-label="Quick filters"></div><div class="filter-selects"><label id="field-wrap" class="sort-label"><span class="sr-only">Field</span><select id="field"><option value="">All fields</option></select></label><label class="sort-label"><span class="sr-only">Sort</span><select id="sort"></select></label></div></div>
+          <div class="gallery-filters"><div id="quick-filters" class="filter-tabs" role="group" aria-label="Quick filters"></div><div class="filter-selects"><label id="field-wrap" class="sort-label"><span class="sr-only">Field</span><select id="field"><option value="">All fields</option></select></label><label class="sort-label" id="journal-wrap" hidden><span class="sr-only">Source journal</span><select id="journal"><option value="">All journals</option></select></label><label class="sort-label"><span class="sr-only">Sort</span><select id="sort"></select></label></div></div>
           <div class="result-meta"><p id="results-label" role="status" aria-live="polite">Loading the library…</p><button id="reset-filters" type="button" class="small-button" hidden>Reset filters <span aria-hidden="true">×</span></button></div>
           <div id="active-collection" class="collection-notice" hidden></div>
           <div id="gallery" class="gallery" aria-label="Library items"></div>
-          <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>Nothing in this view.</h3><p id="empty-message">Try a broader search or reset your filters.</p><button class="button button-outline" type="button" data-reset>Show everything <span aria-hidden="true">→</span></button></div>
-          <div class="gallery-bottom"><button id="load-more" type="button" class="button button-outline" hidden>Show more <span aria-hidden="true">↓</span></button><p id="gallery-note">Format previews are drawn by each Python template from synthetic example data.</p></div>
+          <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>Nothing in this view.</h3><p id="empty-message">Try a broader search or reset your filters.</p><button class="button button-outline" type="button" data-reset>Show everything</button></div>
+          <div class="gallery-bottom"><button id="load-more" type="button" class="button button-outline" hidden>Show more</button><p id="gallery-note">Format previews are drawn by each Python template from synthetic example data.</p></div>
         </div>
       </div>
     </section>
 
+    <section id="guides" class="guides-section section-shell" aria-labelledby="guides-title">
+      <div class="section-heading" data-reveal><div><div class="eyebrow">THREE GUIDES, ONE WORKFLOW</div><h2 id="guides-title">From question <em>to claim.</em></h2></div><p>Each guide is a checklist for you <br>and a skill for your AI assistant.</p></div>
+      <div class="guide-grid">
+{{guide_cards}}
+      </div>
+      <p class="guides-note" data-reveal>Each guide downloads as a skill folder for Claude Code (<code>~/.claude/skills/</code>) or any assistant that reads <code>SKILL.md</code> files. The visualization skill consults this library's format index before it draws.</p>
+    </section>
+
     <section id="collections" class="collections-section section-shell" aria-labelledby="collections-title">
-      <div class="section-heading" data-reveal><div><div class="eyebrow">03 / CURATED PATHWAYS IN BIOLOGY</div><h2 id="collections-title">Follow your <em>question.</em></h2></div><p>A few useful places to begin. <br>Complementary views for a fuller story.</p></div>
+      <div class="section-heading" data-reveal><div><div class="eyebrow">CURATED PATHWAYS IN BIOLOGY</div><h2 id="collections-title">Follow your <em>question.</em></h2></div><p>A few useful places to begin. <br>Complementary views for a fuller story.</p></div>
       <div class="collection-grid">
-        <article class="collection-card collection-sage" data-reveal><div class="collection-top"><span>01 / COMMUNITIES</span><span>8 RECIPES</span></div><div class="collection-visual" id="collection-community" aria-hidden="true"></div><h3>Who is there, <br>and where?</h3><p>Explore composition, diversity, and the environmental gradients that shape communities.</p><button type="button" data-collection="communities">Explore community &amp; place <span aria-hidden="true">↗</span></button></article>
-        <article class="collection-card collection-sand" data-reveal style="--reveal-delay:.09s"><div class="collection-top"><span>02 / GENOMES</span><span>8 RECIPES</span></div><div class="collection-visual" id="collection-genomes" aria-hidden="true"></div><h3>Read between <br>the genes.</h3><p>Connect evolutionary relationships, genome organization, and functional potential.</p><button type="button" data-collection="genomes">Explore genomic stories <span aria-hidden="true">↗</span></button></article>
-        <article class="collection-card collection-blue" data-reveal style="--reveal-delay:.18s"><div class="collection-top"><span>03 / CONNECTIONS</span><span>8 RECIPES</span></div><div class="collection-visual" id="collection-connections" aria-hidden="true"></div><h3>See the bigger <br>relationships.</h3><p>Bring together ecological associations, metabolic processes, and changing systems.</p><button type="button" data-collection="connections">Explore connected systems <span aria-hidden="true">↗</span></button></article>
+        <article class="collection-card collection-sage" data-reveal><div class="collection-top"><span>01 / COMMUNITIES</span><span>8 RECIPES</span></div><div class="collection-visual" id="collection-community" aria-hidden="true"></div><h3>Who is there, <br>and where?</h3><p>Explore composition, diversity, and the environmental gradients that shape communities.</p><button type="button" data-collection="communities">Explore community &amp; place</button></article>
+        <article class="collection-card collection-sand" data-reveal style="--reveal-delay:.09s"><div class="collection-top"><span>02 / GENOMES</span><span>8 RECIPES</span></div><div class="collection-visual" id="collection-genomes" aria-hidden="true"></div><h3>Read between <br>the genes.</h3><p>Connect evolutionary relationships, genome organization, and functional potential.</p><button type="button" data-collection="genomes">Explore genomic stories</button></article>
+        <article class="collection-card collection-blue" data-reveal style="--reveal-delay:.18s"><div class="collection-top"><span>03 / CONNECTIONS</span><span>8 RECIPES</span></div><div class="collection-visual" id="collection-connections" aria-hidden="true"></div><h3>See the bigger <br>relationships.</h3><p>Bring together ecological associations, metabolic processes, and changing systems.</p><button type="button" data-collection="connections">Explore connected systems</button></article>
       </div>
     </section>
 
     <section id="reading" class="reading-section section-shell" aria-labelledby="reading-title">
-      <div class="reading-intro" data-reveal><div class="eyebrow">04 / THE READING ROOM</div><h2 id="reading-title">Good figures have <br><em>good foundations.</em></h2><p>Follow the evidence back to the source: environmental studies with figure locations worth exploring, and the method papers behind the formats. Each entry says how far it was checked.</p><div class="reference-tabs" role="group" aria-label="Reference type"><button data-references="all" class="is-active" aria-pressed="true">All {{references_count}}</button><button data-references="R" aria-pressed="false">Study papers</button><button data-references="M" aria-pressed="false">Methods &amp; design</button></div><a href="./downloads/journal-atlas.md" download class="text-button">Download the reading list <span aria-hidden="true">↓</span></a></div>
-      <div class="reference-column" data-reveal style="--reveal-delay:.1s"><div id="reference-list"></div><button type="button" id="more-references" class="small-button">Show all references <span aria-hidden="true">↓</span></button></div>
+      <div class="reading-intro" data-reveal><div class="eyebrow">THE READING ROOM</div><h2 id="reading-title">Good figures have <br><em>good foundations.</em></h2><p>Find the study figures and methods behind the atlas. Open a paper’s notes to see which panels to read, what was checked and which recipes cite it.</p><div class="reference-tabs" role="group" aria-label="Reference type"><button data-references="all" class="is-active" aria-pressed="true">All {{references_count}}</button><button data-references="R" aria-pressed="false">Study papers</button><button data-references="M" aria-pressed="false">Methods &amp; design</button></div><a href="./downloads/journal-atlas.md" download class="text-button">Download the reading list</a></div>
+      <div class="reference-column" data-reveal style="--reveal-delay:.1s"><div id="reference-list"></div><button type="button" id="more-references" class="small-button">Show all references</button></div>
     </section>
 
-    <section id="about" class="about-section" aria-labelledby="about-title"><div class="section-shell about-inner"><div class="about-title" data-reveal><div class="eyebrow">05 / OUR APPROACH</div><h2 id="about-title">Beauty, with an <br><em>evidence trail.</em></h2><p>Every format ships with templates that are run and checked on each change. Every biology recipe says how strong the evidence behind it is.</p><a class="button button-light" href="./downloads/design-and-project-guide.md" download>Read the design guide <span aria-hidden="true">↗</span></a></div><div class="evidence-guide"><article data-reveal><span class="evidence-number"><span class="sr-only">{{formats_count}}</span><span aria-hidden="true" data-count="{{formats_count}}">{{formats_count}}</span></span><div><h3><span class="evidence-mark tested"></span>Tested formats</h3><p>Each template runs in Python and R in the project's checks, and its 600-dpi export is verified against its stated size.</p></div></article><article data-reveal style="--reveal-delay:0.08s"><span class="evidence-number"><span class="sr-only">{{direct_count}}</span><span aria-hidden="true" data-count="{{direct_count}}">{{direct_count}}</span></span><div><h3><span class="evidence-mark direct"></span>Verified examples</h3><p>The encoding appears in a cited figure or original method. Suggested applications may extend the example.</p></div></article><article data-reveal style="--reveal-delay:0.16s"><span class="evidence-number"><span class="sr-only">{{adaptation_count}}</span><span aria-hidden="true" data-count="{{adaptation_count}}">{{adaptation_count}}</span></span><div><h3><span class="evidence-mark adaptation"></span>Thoughtful adaptations</h3><p>Recipes inspired by related published work, with their proposed extensions made explicit.</p></div></article><article data-reveal style="--reveal-delay:0.24s"><span class="evidence-number"><span class="sr-only">{{proposal_count}}</span><span aria-hidden="true" data-count="{{proposal_count}}">{{proposal_count}}</span></span><div><h3><span class="evidence-mark proposal"></span>Further possibilities</h3><p>Additional formats to consider when your data and scientific question support them.</p></div></article></div></div></section>
+    <section id="about" class="about-section" aria-labelledby="about-title"><div class="section-shell about-inner"><div class="about-title" data-reveal><div class="eyebrow">OUR APPROACH</div><h2 id="about-title">Beauty, with an <br><em>evidence trail.</em></h2><p>Every format ships with templates that are run and checked on each change. Every biology recipe says how strong the evidence behind it is.</p><a class="button button-light" href="./downloads/design-and-project-guide.md" download>Read the design guide</a></div><div class="evidence-guide"><article data-reveal><span class="evidence-number"><span class="sr-only">{{formats_count}}</span><span aria-hidden="true" data-count="{{formats_count}}">{{formats_count}}</span></span><div><h3><span class="evidence-mark tested"></span>Tested formats</h3><p>Each template runs in Python and R in the project's checks, and its 600-dpi export is verified against its stated size.</p></div></article><article data-reveal style="--reveal-delay:0.08s"><span class="evidence-number"><span class="sr-only">{{direct_count}}</span><span aria-hidden="true" data-count="{{direct_count}}">{{direct_count}}</span></span><div><h3><span class="evidence-mark direct"></span>Verified examples</h3><p>The encoding appears in a cited figure or original method. Suggested applications may extend the example.</p></div></article><article data-reveal style="--reveal-delay:0.16s"><span class="evidence-number"><span class="sr-only">{{adaptation_count}}</span><span aria-hidden="true" data-count="{{adaptation_count}}">{{adaptation_count}}</span></span><div><h3><span class="evidence-mark adaptation"></span>Thoughtful adaptations</h3><p>Recipes inspired by related published work, with their proposed extensions made explicit.</p></div></article><article data-reveal style="--reveal-delay:0.24s"><span class="evidence-number"><span class="sr-only">{{proposal_count}}</span><span aria-hidden="true" data-count="{{proposal_count}}">{{proposal_count}}</span></span><div><h3><span class="evidence-mark proposal"></span>Further possibilities</h3><p>Additional formats to consider when your data and scientific question support them.</p></div></article></div></div></section>
   </main>
 <!--#footer-->
   <dialog id="recipe-dialog" aria-labelledby="detail-title"><div class="dialog-shell"><button id="close-dialog" type="button" class="dialog-close" aria-label="Close"><span aria-hidden="true">×</span></button><div id="recipe-content"></div></div></dialog>

@@ -6,9 +6,9 @@
 
 **Data structure:** Comparisons and effects · **Common in:** Medicine and health, Life sciences, Earth and environment · [Open in the atlas](https://skate-debug.github.io/microbial-visualization-atlas/?format=funnel-plot#library)
 
-> Do small studies report different effects from large ones, as publication bias would cause?
+> Do effect estimates differ between studies with high and low precision?
 
-Each study's effect against its standard error, with the pooled estimate and the 95% funnel in which unbiased studies would fall.
+Each point shows a study estimate against its standard error. The lines mark the pooled estimate plus or minus 1.96 standard errors under a common-effect model.
 
 ## Use it when
 
@@ -16,7 +16,7 @@ You review ten or more studies of the same effect in a meta-analysis or systemat
 
 ## Avoid it when
 
-There are fewer than about ten studies: asymmetry tests have little power and the shape of the funnel says little.
+Studies have similar precision, or there are too few studies to assess asymmetry reliably.
 
 ## Your data
 
@@ -30,20 +30,33 @@ One row per study.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/funnel-plot.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`data.csv`](data.csv), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib, scipy
-Rscript plot.R     # needs ggplot2
+python -m pip install numpy matplotlib scipy
+python plot.py
 ```
 
-Each script writes `output/funnel-plot.pdf` and a 600-dpi `output/funnel-plot.png` at 89 × 72 mm; the Python script also writes an editable `output/funnel-plot.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("ggplot2"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/funnel-plot.pdf` and a 600-dpi `output/funnel-plot.png` at 89 × 72 mm. The Python script also writes an editable `output/funnel-plot.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 
 - Asymmetry has causes other than publication bias, such as true heterogeneity or differences in study quality. Say so.
-- Plot the standard error on the vertical axis, so that the funnel has straight sides.
-- The funnel assumes one common effect. With large heterogeneity, interpret it with care.
+- The original Egger test can give misleading results for odds ratios and standardised mean differences. Both templates leave it off by default.
+- Interpret the funnel in light of between-study differences. With fewer than ten studies, tests for asymmetry generally have low power.
+
+See the [Cochrane Handbook, section 13.3.4.4](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13#section-13-3-4-4) for guidance on choosing an asymmetry test.
 
 ## Say in the caption
 

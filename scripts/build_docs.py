@@ -124,15 +124,19 @@ def format_readme(f):
              '## Your data', '', f"{f['data']['unit']}.", '',
              '| Column or file | Type | Meaning |', '| --- | --- | --- |']
     lines += [f"| `{c['name']}` | {c['type']} | {cell(c['meaning'])} |" for c in f['data']['columns']]
-    py, r = ', '.join(f['requires']['python']), ', '.join(f['requires']['r'])
+    py = ' '.join(f['requires']['python'])
+    r = ', '.join(json.dumps(p) for p in f['requires']['r'])
     lines += ['', '## Run it', '',
+              f"[Download this folder as a ZIP]({SITE}downloads/formats/{f['id']}.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.", '',
               f"Files here: {', '.join(f'[`{name}`]({name})' for name in f['files'])}, [`plot.py`](plot.py) and [`plot.R`](plot.R).", '',
-              '```bash', f'python plot.py     # needs {py}', f'Rscript plot.R     # needs {r}', '```', '',
-              f"Each script writes `output/{f['id']}.pdf` and a 600-dpi `output/{f['id']}.png` at {size_text(f)}; the Python script also writes an editable `output/{f['id']}.svg`. "
-              'To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. '
-              'The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.', '',
+              '**Python**', '', '```bash', f'python -m pip install {py}', 'python plot.py', '```', '',
+              '**R**', '', '```bash', f"""Rscript -e 'install.packages(c({r}), repos="https://cloud.r-project.org")'""", 'Rscript plot.R', '```', '',
+              f"Each script writes `output/{f['id']}.pdf` and a 600-dpi `output/{f['id']}.png` at {size_text(f)}. The Python script also writes an editable `output/{f['id']}.svg`. "
+              'Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.', '',
               '## Read it carefully', '']
     lines += [f'- {p}' for p in f['pitfalls']]
+    if f['id'] == 'funnel-plot':
+        lines += ['', 'See the [Cochrane Handbook, section 13.3.4.4](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13#section-13-3-4-4) for guidance on choosing an asymmetry test.']
     lines += ['', '## Say in the caption', '']
     lines += [f'- {c}' for c in f['caption']]
     related = [format_by_id[x] for x in f['related']]

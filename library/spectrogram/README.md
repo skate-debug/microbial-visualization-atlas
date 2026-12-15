@@ -29,14 +29,25 @@ One row per sample, evenly spaced in time.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/spectrogram.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`signal.csv`](signal.csv), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib
-Rscript plot.R     # needs ggplot2, patchwork
+python -m pip install numpy matplotlib
+python plot.py
 ```
 
-Each script writes `output/spectrogram.pdf` and a 600-dpi `output/spectrogram.png` at 89 × 80 mm; the Python script also writes an editable `output/spectrogram.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("ggplot2", "patchwork"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/spectrogram.pdf` and a 600-dpi `output/spectrogram.png` at 89 × 80 mm. The Python script also writes an editable `output/spectrogram.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 

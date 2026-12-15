@@ -4,8 +4,8 @@
 # Paired slope plot: a Research Visualization Atlas template
 #
 # Shows how each subject changes between two conditions: one line per subject,
-# coloured by the direction of change, with the mean of the paired differences
-# and its 95% confidence interval drawn as a thick line and stated above.
+# coloured by the direction of change. The thick line joins the two means.
+# The title gives the mean paired change and its 95% confidence interval.
 #
 # Data (data.csv): one row per subject and condition.
 #   subject    category  identifier shared by the two measurements
@@ -35,13 +35,22 @@ theme_set(
 )
 
 # Data ---------------------------------------------------------------------
-d <- read.csv(data_file)
+d <- read.csv(data_file, colClasses = c(subject = "character", condition = "character"))
+d$subject <- trimws(d$subject)
+d$condition <- trimws(d$condition)
+if (anyNA(d$subject) || any(!nzchar(d$subject)) || !setequal(unique(d$condition), conditions))
+  stop("Every row needs a subject and one of the two configured conditions.")
+if (anyDuplicated(d[c("subject", "condition")])) stop("Duplicate measurement for a subject and condition.")
+if (any(!is.finite(d$value))) stop("Each paired measurement must be finite.")
 wide <- reshape(d, idvar = "subject", timevar = "condition", direction = "wide")
 first <- wide[[paste0("value.", conditions[1])]]
 second <- wide[[paste0("value.", conditions[2])]]
 if (anyNA(first) || anyNA(second)) stop("Some subjects lack one of the two conditions.")
+if (length(first) < 2 || length(unique(second - first)) < 2)
+  stop("The paired interval needs at least two pairs with varying differences.")
 test <- t.test(second, first, paired = TRUE)
-change <- ifelse(second >= first, "Increase", "Decrease")
+change <- ifelse(second > first, "Increase", ifelse(second < first, "Decrease", "Unchanged"))
+if (any(change == "Unchanged")) colors <- c(colors, Unchanged = "#777777")
 lines <- data.frame(subject = rep(wide$subject, 2), x = rep(1:2, each = nrow(wide)), value = c(first, second),
                     change = rep(change, 2))
 counts <- table(factor(change, levels = names(colors)))

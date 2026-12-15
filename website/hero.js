@@ -18,15 +18,15 @@ const GROUPS = [
 ];
 export const VIEWS = [
   {id: 'box', step: 'Box', format: 'box-points', name: 'Box plot with observations',
-   text: 'The box summarises each habitat; the points are the evidence behind it.'},
+   text: 'The box spans the middle 50% of each group. Each dot represents one isolate.'},
   {id: 'histogram', step: 'Histogram', format: 'histogram', name: 'Histogram',
-   text: 'Stack the same values into bins, and Water splits into two peaks.'},
+   text: 'At a bin width of 0.14 µm, the water samples form two clusters.'},
   {id: 'violin', step: 'Violin', format: 'violin', name: 'Violin plot',
-   text: 'A smoothed density keeps both peaks in view for each habitat.'},
+   text: 'Width shows estimated density. Smoothing affects how clearly the two water peaks appear.'},
   {id: 'ecdf', step: 'ECDF', format: 'ecdf', name: 'Cumulative distribution',
-   text: 'Cumulative curves compare the whole range, with no bins or bandwidth to choose.'},
+   text: 'At any length, read the fraction of isolates at or below that value.'},
   {id: 'raincloud', step: 'Raincloud', format: 'raincloud', name: 'Raincloud plot',
-   text: 'Shape, summary and every observation, together in one view.'},
+   text: 'The density shows two clusters in water. The points show the gap between them.'},
 ];
 
 // Data ---------------------------------------------------------------------------
@@ -50,6 +50,12 @@ export function specimenData(seed = 20261210) {
   const soil = Array.from({length: 40}, () => clip(Math.exp(Math.log(3) + 0.2 * gaussian(random))));
   const water = Array.from({length: 40}, (_, i) => clip(i < 20 ? 2.25 + 0.27 * gaussian(random) : 3.95 + 0.3 * gaussian(random)));
   return GROUPS.map((g, k) => ({...g, values: k ? water : soil, jitter: Array.from({length: 40}, () => random() * 2 - 1)}));
+}
+
+export function specimenCSV(data = specimenData()) {
+  const rows = data.flatMap(g => g.values.map((value, i) =>
+    [g.id + '-' + (i + 1), g.name, value.toFixed(2)].join(',')));
+  return ['isolate,habitat,cell_length_um', ...rows, ''].join('\r\n');
 }
 
 // Statistics ---------------------------------------------------------------------
@@ -86,7 +92,7 @@ const round = v => Math.round(v * 10) / 10;
 function binStacks(values) {   // histogram bin and stack height of each value, in data order
   const counts = new Map();
   return values.map(v => {
-    const bin = Math.floor((v - DOMAIN[0]) / BIN), level = counts.get(bin) || 0;
+    const bin = Math.floor((v - DOMAIN[0]) / BIN + 1e-9), level = counts.get(bin) || 0;
     counts.set(bin, level + 1);
     return {bin, level};
   });
@@ -219,8 +225,8 @@ export function mountSpecimen(root, {reducedMotion = false} = {}) {
     <div class="specimen-plot"></div>
     <div class="specimen-steps" role="group" aria-label="Show the same data as">${VIEWS.map((v, i) =>
       `<button type="button" data-step="${i}" aria-pressed="false"><span>${v.step}</span><span class="step-bar" aria-hidden="true"><span></span></span></button>`).join('')}</div>
-    <div class="specimen-caption"><p><strong></strong> <span></span></p><button type="button" class="text-button" data-open-format="">Open the template <span aria-hidden="true">→</span></button></div>
-    <p class="specimen-note">Synthetic data: cell length of 40 isolates per habitat.</p>`;
+    <div class="specimen-caption"><p><strong></strong> <span></span></p><button type="button" class="text-button" data-open-format="">Explore format</button></div>
+    <p class="specimen-note">Synthetic data · 40 isolates per habitat <button type="button" class="text-button" data-specimen-csv>Download CSV</button></p>`;
   root.querySelector('.specimen-plot').append(figure.svg);
   const steps = [...root.querySelectorAll('[data-step]')], toggle = root.querySelector('.specimen-toggle');
   const caption = root.querySelector('.specimen-caption'), open = caption.querySelector('[data-open-format]');
@@ -244,7 +250,7 @@ export function mountSpecimen(root, {reducedMotion = false} = {}) {
     caption.querySelector('strong').textContent = `${view.name}.`;
     caption.querySelector('p span').textContent = view.text;
     open.dataset.openFormat = view.format;
-    open.setAttribute('aria-label', `Open the ${view.name.toLowerCase()} template`);
+    open.setAttribute('aria-label', `Explore format — ${view.name.toLowerCase()}`);
     figure.desc.textContent = `${view.name}: ${view.text}`;
   }
 

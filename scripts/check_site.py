@@ -80,6 +80,18 @@ def check():
             assert (folder / file).is_file(), f'missing library/{f["id"]}/{file}'
         assert '<svg' in (folder / 'preview.svg').read_text(encoding='utf-8')[:400], f'{f["id"]}: preview is not SVG'
         assert not (folder / 'output').exists(), f'{f["id"]}: template output was published'
+        files = {'plot.py', 'plot.R', 'preview.svg', *f['files']}
+        assert {p.name for p in folder.iterdir()} == files | {'README.md'}, f'{folder}: unexpected files'
+        expected = files | {'README.md', 'LICENSE', 'LICENSE-CONTENT.md', 'THIRD_PARTY_NOTICES.md'}
+        archive = DIST / 'downloads/formats' / f"{f['id']}.zip"
+        prefix = f['id'] + '/'
+        with zipfile.ZipFile(archive) as z:
+            assert z.testzip() is None, f'{archive.name}: corrupt archive'
+            assert sorted(z.namelist()) == sorted(prefix + name for name in expected), archive.name
+            for name in files:
+                assert z.read(prefix + name) == (folder / name).read_bytes(), (archive.name, name)
+            guide = z.read(prefix + 'README.md').decode('utf-8')
+            assert '](../' not in guide and f['name'] in guide, f'{archive.name}: incomplete guide'
     for g in site['guides']:
         archive = DIST / 'downloads/skills' / f"{g['skill']}.zip"
         with zipfile.ZipFile(archive) as z:
@@ -89,7 +101,7 @@ def check():
         assert re.search(rf'^name: {re.escape(g["skill"])}$', text, re.M), f'{g["skill"]}: front matter name must match its folder'
     assert not any(p.name.startswith('.env') for p in DIST.rglob('*'))
     assert not (DIST / '.git').exists()
-    print(f'Site checks passed: {len(pages)} pages, {checked_links} local links, {len(library["formats"])} formats, '
+    print(f'Site checks passed: {len(pages)} pages, {checked_links} local links, {len(library["formats"])} format archives, '
           f'{len(entries)} recipes, {len(references)} references and {len(site["guides"])} skill downloads.')
 
 

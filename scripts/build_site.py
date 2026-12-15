@@ -6,6 +6,7 @@ the downloads.
 """
 from html import escape
 from pathlib import Path
+import ast
 import json
 import re
 import shutil
@@ -24,6 +25,24 @@ ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
 def load(name):
     return json.loads((ROOT / 'data' / name).read_text(encoding='utf-8'))
+
+
+def template_files(f):
+    return ['plot.py', 'plot.R', 'preview.svg', 'README.md', *f['files']]
+
+
+def check_packages(folder, f):
+    """Catch undeclared third-party imports before a template gets published."""
+    tree = ast.parse((folder / 'plot.py').read_text(encoding='utf-8'))
+    imports = {n.module.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
+    imports.update(a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names)
+    python = {'biopython' if p == 'Bio' else p for p in imports - sys.stdlib_module_names}
+    code = re.sub(r'#.*', '', (folder / 'plot.R').read_text(encoding='utf-8'))
+    r = set(re.findall(r'\b(?:library|require|requireNamespace)\(\s*["\']?([\w.]+)', code))
+    r.update(re.findall(r'\b([\w.]+)::', code))
+    for lang, packages in [('python', python), ('r', r - {'tools', 'grid', 'base', 'stats', 'utils'})]:
+        for pkg in sorted(packages - set(f['requires'][lang])):
+            yield f"{f['id']}: {pkg} missing from requires.{lang}"
 
 
 def validate(site, catalogue, references, library):
@@ -50,8 +69,10 @@ def validate(site, catalogue, references, library):
         problems += [f"{f['id']}: unknown field {x}" for x in f['fields'] if x != 'all' and x not in fields]
         problems += [f"{f['id']}: unknown related format {x}" for x in f['related'] if x not in format_ids]
         problems += [f"{f['id']}: unknown reference {r['id']}" for r in f['references'] if r['id'] not in reference_ids]
-        problems += [f"{f['id']}: missing library/{f['id']}/{name}" for name in ['plot.py', 'plot.R', 'preview.svg', 'README.md', *f['files']]
+        problems += [f"{f['id']}: missing library/{f['id']}/{name}" for name in template_files(f)
                      if not (where / name).is_file()]
+        if all((where / name).is_file() for name in ('plot.py', 'plot.R')):
+            problems.extend(check_packages(where, f))
         if not (isinstance(f['size_mm'], list) and len(f['size_mm']) == 2 and all(isinstance(v, (int, float)) and v > 0 for v in f['size_mm'])):
             problems.append(f"{f['id']}: size_mm must be [width, height] in millimetres")
         for key in ('question', 'summary', 'use_when', 'avoid_when'):
@@ -84,7 +105,7 @@ def page(template, values, current=''):
     footer = (SOURCE / 'partials/footer.html').read_text(encoding='utf-8')
     html = template.replace('<!--#header-->', header).replace('<!--#footer-->', footer)
     marks = {f'current_{key}': ' aria-current="page"' if key == current else '' for key in ('library', 'assess', 'visualize', 'write')}
-    return fill(html, {**values, **marks})
+    return fill(html, {**values, **marks, 'home': '../' if current else ''})
 
 
 # Line icons for the guide cards, drawn stroke by stroke when a card scrolls into view.
@@ -101,7 +122,7 @@ def guide_cards(site):
         paths = GUIDE_ICONS.get(g['path'], '').replace('/>', ' pathLength="1"/>')
         icon = (f'<svg class="guide-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{paths}</svg>'
                 if paths else '')
-        cards.append(f'''        <a class="guide-card" href="./{g['path']}/" data-reveal style="--reveal-delay:{i * 0.09:.2f}s"><div class="guide-card-top"><span class="guide-card-number">{g['number']}</span><span class="guide-card-verb">{icon}{escape(g['verb'])}</span></div><h3>{g['heading']}</h3><p>{escape(g['card'])}</p><span class="guide-card-link">Read the {escape(g['title'].lower())} guide <span aria-hidden="true">→</span></span></a>''')
+        cards.append(f'''        <a class="guide-card" href="./{g['path']}/" data-reveal style="--reveal-delay:{i * 0.09:.2f}s"><div class="guide-card-top"><span class="guide-card-number">{g['number']}</span><span class="guide-card-verb">{icon}{escape(g['verb'])}</span></div><h3>{g['heading']}</h3><p>{escape(g['card'])}</p><span class="guide-card-link">Read the {escape(g['title'].lower())} guide</span></a>''')
     return '\n'.join(cards)
 
 
@@ -173,6 +194,33 @@ def zip_skill(folder, target, site):
             z.writestr(info, path.read_bytes())
 
 
+def publish_format(f, site):
+    """Publish only declared inputs. Make the extracted guide work outside the repo."""
+    key = f['id']
+    folder = DEST / 'library' / key
+    folder.mkdir(parents=True)
+    for name in template_files(f):
+        shutil.copy2(ROOT / 'library' / key / name, folder / name)
+    archive = DEST / 'downloads/formats' / f'{key}.zip'
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive, 'w') as z:
+        def add(name, data):
+            info = zipfile.ZipInfo(f'{key}/{name}', ZIP_TIME)
+            z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+
+        for name in template_files(f):
+            if name != 'README.md':
+                add(name, (folder / name).read_bytes())
+        readme = (folder / 'README.md').read_text(encoding='utf-8')
+        readme = re.sub(r'^<!--.*?-->\s*', '', readme)
+        readme = readme.replace('../../scripts/', site['repo_url'] + '/blob/main/scripts/')
+        readme = readme.replace('../../LICENSE', 'LICENSE')
+        readme = re.sub(r'\]\(\.\./([\w-]+)/\)', rf"]({site['site_url']}?format=\1#library)", readme)
+        add('README.md', readme)
+        for name in ('LICENSE', 'LICENSE-CONTENT.md', 'THIRD_PARTY_NOTICES.md'):
+            add(name, (ROOT / name).read_bytes())
+
+
 def build():
     site, catalogue, references, library = load('site.json'), load('catalogue.json'), load('references.json'), load('formats.json')
     validate(site, catalogue, references, library)
@@ -182,7 +230,9 @@ def build():
         shutil.rmtree(DEST)
     shutil.copytree(SOURCE, DEST, ignore=shutil.ignore_patterns('partials', 'templates', '.DS_Store'))
     shutil.copytree(ROOT / 'data', DEST / 'data', ignore=shutil.ignore_patterns('.DS_Store'))
-    shutil.copytree(ROOT / 'library', DEST / 'library', ignore=shutil.ignore_patterns('output', '__pycache__', '.DS_Store', '.Rhistory'))
+    for f in library['formats']:
+        publish_format(f, site)
+    shutil.copy2(ROOT / 'library/README.md', DEST / 'library')
 
     entries = catalogue['entries']
     counts = {status: sum(e['evidence_status'] == status for e in entries) for status in ('direct', 'adaptation', 'proposal')}

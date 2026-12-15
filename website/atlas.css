@@ -1,0 +1,192 @@
+/* Shared legibility and responsive layout for the atlas and its guides. */
+[hidden] { display: none !important }
+.site-header nav { font-size: 14px; gap: clamp(16px, 2.1vw, 30px) }
+.site-header a { white-space: nowrap }
+.hero { padding-block: clamp(36px, 4vw, 56px); gap: 32px }
+.hero .eyebrow, .eyebrow { font-size: 12px; letter-spacing: 1.4px }
+.hero-description { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; max-width: 26em }
+.hero-actions .button, .button, .hero-actions .text-button, .text-button { font-size: 14px; font-weight: 550 }
+.hero-footnote { font-size: 13px }
+.hero-art, .hero-copy { min-width: 0 }
+.specimen-label { letter-spacing: 1.3px; font: 500 12px var(--sans); left: 0 }
+.specimen-kicker { letter-spacing: 1.1px; font-weight: 500 }
+.specimen-toggle, .specimen-steps button { font-size: 13px }
+.specimen-toggle { min-height: 32px }
+.specimen svg text { font-size: 14px }
+.specimen .sp-label, .specimen .sp-title { font-size: 15px }
+.specimen .sp-note { font-size: 17px }
+.specimen-caption { min-height: 78px; gap: 14px; margin-top: 10px }
+.specimen-caption p { font-size: 14px; line-height: 1.5 }
+.specimen-caption .text-button, .specimen-note .text-button { font-size: 13px; padding: 4px 0 }
+.specimen-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; padding-top: 6px; border-top: 1px solid var(--line); letter-spacing: normal }
+.specimen-note .text-button, .preview-disclaimer a, .source-link { text-decoration: underline; text-underline-offset: 3px }
+.atlas-facts { gap: clamp(15px, 3vw, 48px); font-size: 14px }
+.facts-end { color: var(--muted); letter-spacing: 1px }
+.section-heading>p { font-size: 16px; line-height: 1.55; max-width: 25em }
+.planner-section { padding-top: 62px; padding-bottom: 56px; border-bottom: 1px solid var(--line) }
+.planner-layout, #plan-results { display: grid; gap: 20px; align-items: stretch; min-width: 0 }
+.planner-layout { grid-template-columns: minmax(274px, 0.88fr) 2fr }
+#plan-results { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.plan-controls { display: flex; flex-direction: column; gap: 23px; background: #e8efe3; padding: clamp(18px, 2.1vw, 32px); min-width: 0 }
+.plan-controls label { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; font-size: 14px; font-weight: 600 }
+.plan-controls select, .sort-label select {
+  appearance: none; -webkit-appearance: none;
+  padding: 11px 34px 11px 12px; line-height: 1.5; cursor: pointer; min-width: 0;
+  border: 1px solid #c7d3c5; border-radius: 3px; font: 400 14px/1.5 var(--sans);
+  width: 100%; max-width: 100%; text-overflow: ellipsis; color: var(--ink);
+  background-color: #fffefa;
+  background-image: linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);
+  background-position: right 17px center,right 12px center;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.plan-controls select:disabled { opacity: 1; cursor: default; background: transparent; padding-left: 0; border: 0; -webkit-text-fill-color: var(--ink) }
+.plan-tools, .plan-actions, .template-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px }
+.plan-tools { margin-top: auto }
+.plan-tools .button, .plan-actions .button { padding: 9px 14px; min-height: 42px }
+.plan-controls>p { margin-top: -12px; font-size: 14px; line-height: 1.5; color: var(--muted) }
+.plan-option { display: flex; flex-direction: column; background: #fffefa; border: 1px solid var(--line); min-width: 0 }
+.plan-preview { display: block; padding: 16px; background: white; width: 100%; border-bottom: 1px solid var(--line); overflow: hidden }
+.plan-preview img { width: 100%; height: clamp(175px, 16vw, 225px); display: block; object-fit: contain }
+.plan-preview:hover { border-color: var(--green) }
+.plan-description { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: clamp(16px, 1.65vw, 24px) }
+.plan-description h3 { font: 400 clamp(26px, 2.2vw, 31px)/1.1 var(--serif); letter-spacing: -.25px }
+.plan-description p { font-size: 16px; line-height: 1.5; color: var(--muted) }
+.plan-description details { font-size: 14px; color: var(--green) }
+.plan-description summary { cursor: pointer; width: fit-content; font-weight: 550 }
+.plan-description details p { padding-top: 8px; font-size: 14px }
+.plan-actions { margin-top: auto; padding-top: 6px }
+
+/* Library and reading room */
+.atlas-section { padding-top: 60px }
+.view-switch small, .card-footer, .reference-meta { font-size: 13px; letter-spacing: normal }
+.search-wrap input { font-size: 16px; min-width: 0 }
+.category-button, .filter-tabs button, .result-meta p, .small-button { font-size: 14px; color: var(--muted) }
+.category-button span:last-child, .card-eyebrow, .filter-tabs #saved-count { font-size: 12px }
+.gallery-filters { flex-wrap: wrap; row-gap: 8px }
+.filter-selects { min-width: 0; gap: 8px; max-width: 100% }
+.sort-label { min-width: 0; flex: 0 1 auto; margin-left: 0 }
+.sort-label select { padding-block: 7px; max-width: 200px; font-size: 14px }
+.filter-tabs { gap: 6px 16px }
+.gallery-card { min-width: 0; display: flex; flex-direction: column }
+.card-copy { display: flex; flex-direction: column; flex: 1 }
+.card-title { font-size: 27px; line-height: 1.15 }
+.card-question { display: block; overflow: visible; font-size: 15px; line-height: 1.55; margin-bottom: 15px }
+.card-footer { margin-top: auto; align-items: baseline; gap: 8px; color: var(--muted) }
+.card-footer span:last-child { flex: none; font-size: 12px; letter-spacing: .4px }
+.card-footer span:first-child { overflow-wrap: anywhere }
+.gallery-bottom p, .guides-note, .guide-card-link, .reference-author, .reference-item details p, .reference-item details a,
+.reference-tabs button, .collection-notice, .collection-card button, .footer-links a, .footer-main p { font-size: 14px; line-height: 1.6 }
+.guide-card p, .reading-intro p, .collection-card p, .about-title p, .evidence-guide article p { font-size: 16px; line-height: 1.6 }
+.collection-card, .guide-card { height: auto; min-width: 0 }
+.reference-item summary { color: var(--green); font-size: 14px }
+.source-link { padding: 5px 0; margin-top: 4px }
+.reference-tabs { flex-wrap: wrap }
+.reference-item, .reference-column, .reading-intro, .gallery-content { min-width: 0; overflow-wrap: anywhere }
+.site-footer { overflow-wrap: anywhere }
+
+/* Keep the figure in reach alongside longer guides. */
+.dialog-close { position: sticky; float: right; top: 12px; margin: 12px 12px -52px 0; height: 40px; width: 40px }
+.recipe-detail { background: linear-gradient(to right,#e9efe1 44%,var(--paper) 44%) }
+.detail-visual { min-width: 0; align-self: start; gap: 16px; padding-block: 36px }
+.detail-visual blockquote { margin: 0 }
+.detail-visual .detail-family, .preview-disclaimer, .detail-info .template-note, .detail-references small { font-size: 14px; line-height: 1.55; color: var(--muted) }
+.detail-info { min-width: 0; overflow-wrap: anywhere }
+.detail-info h3 { font-size: 13px; color: var(--green) }
+.detail-info p, .detail-info li { font-size: 16px; line-height: 1.6; color: var(--muted) }
+.detail-info .detail-summary { font-size: 17px }
+.template-actions { margin: 18px 0 8px }
+.format-figure a, .format-figure img { display: block }
+.format-figure img { max-height: 38vh; object-fit: contain }
+.file-chip, .chip, .code-tabs button, .data-table th, .data-table td, .detail-references a { font-size: 14px }
+.code-panel pre, .code-panel code { font-size: 13px; overflow-wrap: normal; max-width: 100% }
+.toast { font-size: 14px; width: max-content }
+@media (min-width: 951px) and (min-height: 860px) {
+  .detail-visual { position: sticky; top: 0 }
+}
+@media (max-width: 1050px) {
+  .planner-layout { grid-template-columns: 1fr }
+  .plan-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 14px 16px }
+  .plan-tools { grid-column: span 2; margin: 0 }
+  .plan-controls>p { margin: 0; align-self: center }
+  .plan-preview img { height: 215px }
+  .site-header { gap: 16px }
+  .specimen-caption { flex-direction: column; gap: 4px; min-height: 118px }
+  .specimen-label { letter-spacing: .5px; gap: 12px }
+  .specimen-steps { gap: 8px; grid-template-columns: .66fr 1.35fr .86fr .86fr 1.22fr }
+  .specimen-steps button { font-size: 12px }
+  .facts-end { display: none }
+}
+@media (max-width: 950px) {
+  .site-header nav { gap: 13px; font-size: 13px }
+  .site-header .github-link span { display: none }
+  .hero { grid-template-columns: .93fr 1.07fr; gap: 16px }
+  .hero h1 { font-size: 7.4vw }
+  .specimen-kicker { font-size: 12px; letter-spacing: .35px }
+  .specimen svg text { font-size: 16px }
+  .recipe-detail { background: linear-gradient(to right,#e9efe1 40%,var(--paper) 40%) }
+  .filter-selects { justify-content: flex-start }
+  .section-heading { flex-wrap: wrap; gap: 14px }
+  .section-heading>p { max-width: 22em }
+}
+@media (max-width: 700px) {
+  .site-header nav { gap: 5px 12px; flex-wrap: wrap; font-size: 14px }
+  .hero { grid-template-columns: minmax(0,1fr); gap: 12px; padding-block: 36px 24px }
+  .hero .eyebrow { font-size: 12px; letter-spacing: 1px }
+  .hero h1 { font-size: clamp(45px, 15vw, 80px) }
+  .hero-actions { flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 15px }
+  .hero-art { max-width: 510px }
+  .specimen-caption { min-height: 122px }
+  .specimen-caption p { font-size: 14px }
+  .specimen-label { top: -5px }
+  .atlas-facts { display: grid; height: auto; padding-block: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 13px }
+  .atlas-facts>span:not(.facts-end) { display: flex; align-items: center; line-height: 1.3; gap: 5px }
+  .planner-section, .atlas-section, .guides-section { padding-block: 42px }
+  .plan-controls { display: flex; gap: 14px; align-items: stretch }
+  .plan-controls label, .plan-tools { width: 100% }
+  .plan-controls select, .sort-label select { font-size: 16px }
+  #plan-results { grid-template-columns: minmax(0,1fr) }
+  .plan-preview img { height: 200px }
+  .plan-controls>p { font-size: 13px; align-self: flex-start }
+  .section-heading>p { max-width: 100% }
+  .recipe-detail { background: var(--paper) }
+  .dialog-close { margin-right: 8px }
+  .detail-visual .eyebrow { padding-right: 36px }
+  .detail-visual { padding-block: 24px }
+  .detail-info { padding: 24px 20px 32px }
+  .category-sidebar summary { font-size: 14px }
+  .category-button { padding: 8px 5px; gap: 3px }
+  .filter-selects .sort-label { flex: 1 1 0 }
+  .sort-label select { padding-left: 8px }
+  .view-switch button { min-width: 0; gap: 4px; padding: 12px 9px }
+  .view-switch small { font-size: 12px }
+  .gallery-bottom { flex-wrap: wrap }
+  .site-footer { padding-bottom: 24px }
+}
+@media (max-width: 540px) {
+  .gallery { grid-template-columns: minmax(0,1fr) }
+  .site-header nav { display: grid; grid-template-columns: repeat(3,auto); gap: 4px 8px }
+  .site-header nav a { padding-block: 6px }
+  .explorer-toolbar { flex-direction: column; align-items: stretch; gap: 10px }
+  .search-wrap { width: 100% }
+  .gallery-bottom { display: block }
+  .specimen-label { font-size: 12px; letter-spacing: 0 }
+  .specimen { padding: 12px }
+  .specimen-steps { gap: 4px }
+  .specimen-caption { min-height: 127px }
+  .plan-actions .button { padding-inline: 12px }
+  .filter-selects { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  .view-switch button { grid-template-columns: 1fr }
+  .view-name { font-size: 22px }
+  .reference-tabs { gap: 5px }
+  .footer-bottom { flex-wrap: wrap }
+}
+@media (max-width: 379px) {
+  .specimen-label span { display: none }
+  .specimen-steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px 12px }
+  .specimen-steps button { font-size: 13px }
+  .category-sidebar #category-list, .filter-selects { grid-template-columns: minmax(0,1fr) }
+  .card-footer { flex-wrap: wrap }
+}
+@media (forced-colors: active) {
+  .plan-controls select, .sort-label select { appearance: auto; background-image: none }
+}

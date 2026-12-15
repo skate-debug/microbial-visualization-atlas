@@ -217,7 +217,7 @@
     "five-number summary"
    ],
    "question": "How do the centre and spread of a measurement compare across groups, with every observation shown?",
-   "summary": "Tukey boxes for the median, quartiles and range, with each observation drawn on top and the group size under each label.",
+   "summary": "Each box spans the middle half of the observations. A line marks the median, whiskers show the most extreme values within 1.5 interquartile ranges of the box, and points show individual observations.",
    "use_when": "You compare a measurement across several groups with small to moderate samples, roughly 5 to 100 observations each.",
    "avoid_when": "A distribution has two modes or its shape matters: a box hides shape, so use a violin or raincloud. Never show a box alone for small samples.",
    "data": {
@@ -794,7 +794,7 @@
     "dumbbell"
    ],
    "question": "How does each subject change between two conditions?",
-   "summary": "One line per subject from its first to its second measurement, coloured by direction, with the mean change and its interval.",
+   "summary": "One line joins the two measurements for each subject. A thicker line joins the means. The label gives the mean paired change and its 95% confidence interval.",
    "use_when": "The same subjects, sites or samples are measured twice, such as before and after a treatment.",
    "avoid_when": "The measurements are not paired: independent groups need a box plot or raincloud. With hundreds of pairs, plot the differences.",
    "data": {
@@ -820,7 +820,7 @@
    "pitfalls": [
     "Two bars or boxes hide the pairing, which is the point. Keep the lines.",
     "Regression to the mean can create apparent change in extreme subjects. Consider a control.",
-    "Report the mean of the differences with its interval, not the difference between two means."
+    "Calculate uncertainty from the within-subject differences. Treating the observations as independent loses the pairing."
    ],
    "caption": [
     "What a line represents and n pairs",
@@ -944,10 +944,10 @@
     "Egger test",
     "systematic review"
    ],
-   "question": "Do small studies report different effects from large ones, as publication bias would cause?",
-   "summary": "Each study's effect against its standard error, with the pooled estimate and the 95% funnel in which unbiased studies would fall.",
+   "question": "Do effect estimates differ between studies with high and low precision?",
+   "summary": "Each point shows a study estimate against its standard error. The lines mark the pooled estimate plus or minus 1.96 standard errors under a common-effect model.",
    "use_when": "You review ten or more studies of the same effect in a meta-analysis or systematic review.",
-   "avoid_when": "There are fewer than about ten studies: asymmetry tests have little power and the shape of the funnel says little.",
+   "avoid_when": "Studies have similar precision, or there are too few studies to assess asymmetry reliably.",
    "data": {
     "unit": "One row per study",
     "columns": [
@@ -970,8 +970,8 @@
    },
    "pitfalls": [
     "Asymmetry has causes other than publication bias, such as true heterogeneity or differences in study quality. Say so.",
-    "Plot the standard error on the vertical axis, so that the funnel has straight sides.",
-    "The funnel assumes one common effect. With large heterogeneity, interpret it with care."
+    "The original Egger test can give misleading results for odds ratios and standardised mean differences. Both templates leave it off by default.",
+    "Interpret the funnel in light of between-study differences. With fewer than ten studies, tests for asymmetry generally have low power."
    ],
    "caption": [
     "The effect measure and the pooling model",
@@ -1149,10 +1149,12 @@
    "requires": {
     "python": [
      "numpy",
-     "matplotlib"
+     "matplotlib",
+     "scipy"
     ],
     "r": [
-     "ggplot2"
+     "ggplot2",
+     "scales"
     ]
    },
    "files": [
@@ -1607,7 +1609,8 @@
     ],
     "r": [
      "ggplot2",
-     "ape"
+     "ape",
+     "patchwork"
     ]
    },
    "files": [
@@ -2001,7 +2004,8 @@
     ],
     "r": [
      "ggplot2",
-     "survival"
+     "survival",
+     "patchwork"
     ]
    },
    "files": [
@@ -2545,7 +2549,8 @@
     ],
     "r": [
      "ggplot2",
-     "png"
+     "png",
+     "patchwork"
     ]
    },
    "files": [
@@ -2568,7 +2573,7 @@
     "velocity"
    ],
    "question": "How do objects move along a line over time?",
-   "summary": "Intensity along a line, stacked frame by frame down the page, so each moving object draws a track whose slope is its velocity.",
+   "summary": "Each row shows intensity along a line at one time. Horizontal displacement over elapsed time gives the signed velocity of each tracked segment.",
    "use_when": "You measure motion along a path in time-lapse images: vesicle transport, filament growth, flow fronts.",
    "avoid_when": "Motion is not confined to one line: track the objects in two dimensions instead.",
    "data": {
@@ -2593,7 +2598,7 @@
    },
    "pitfalls": [
     "Both axes must be calibrated. State the pixel size and the frame interval.",
-    "A slope gives a velocity only for a straight segment. Measure pauses and reversals segment by segment.",
+    "Time runs down the page. Divide the horizontal change in position by the elapsed time for each straight segment, including pauses and reversals.",
     "Compared kymographs need identical brightness and contrast. Report every adjustment."
    ],
    "caption": [
@@ -2623,7 +2628,8 @@
     ],
     "r": [
      "ggplot2",
-     "png"
+     "png",
+     "scales"
     ]
    },
    "files": [
@@ -2774,7 +2780,8 @@
      "matplotlib"
     ],
     "r": [
-     "ggplot2"
+     "ggplot2",
+     "scales"
     ]
    },
    "files": [
@@ -2852,7 +2859,8 @@
      "scipy"
     ],
     "r": [
-     "pheatmap"
+     "pheatmap",
+     "ggplot2"
     ]
    },
    "files": [
@@ -3240,7 +3248,8 @@
     ],
     "r": [
      "ggplot2",
-     "patchwork"
+     "patchwork",
+     "scales"
     ]
    },
    "files": [

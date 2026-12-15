@@ -30,14 +30,25 @@ One table of nodes and one of edges.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/node-link.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`nodes.csv`](nodes.csv), [`edges.csv`](edges.csv), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib, networkx
-Rscript plot.R     # needs ggplot2, igraph, ggraph
+python -m pip install numpy matplotlib networkx
+python plot.py
 ```
 
-Each script writes `output/node-link.pdf` and a 600-dpi `output/node-link.png` at 89 × 80 mm; the Python script also writes an editable `output/node-link.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("ggplot2", "igraph", "ggraph"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/node-link.pdf` and a 600-dpi `output/node-link.png` at 89 × 80 mm. The Python script also writes an editable `output/node-link.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 

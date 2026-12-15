@@ -29,14 +29,25 @@ One row per feature and one column per sample, plus sample groups.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/heatmap.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`data.csv`](data.csv), [`samples.csv`](samples.csv), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib, scipy
-Rscript plot.R     # needs pheatmap
+python -m pip install numpy matplotlib scipy
+python plot.py
 ```
 
-Each script writes `output/heatmap.pdf` and a 600-dpi `output/heatmap.png` at 89 × 90 mm; the Python script also writes an editable `output/heatmap.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("pheatmap", "ggplot2"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/heatmap.pdf` and a 600-dpi `output/heatmap.png` at 89 × 90 mm. The Python script also writes an editable `output/heatmap.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 

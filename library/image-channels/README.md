@@ -29,14 +29,25 @@ One image file and its pixel size.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/image-channels.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`image.png`](image.png), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib
-Rscript plot.R     # needs ggplot2, png
+python -m pip install numpy matplotlib
+python plot.py
 ```
 
-Each script writes `output/image-channels.pdf` and a 600-dpi `output/image-channels.png` at 120 × 46 mm; the Python script also writes an editable `output/image-channels.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("ggplot2", "png", "patchwork"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/image-channels.pdf` and a 600-dpi `output/image-channels.png` at 120 × 46 mm. The Python script also writes an editable `output/image-channels.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 

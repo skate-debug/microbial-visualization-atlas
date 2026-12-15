@@ -8,7 +8,7 @@
 
 > How does each subject change between two conditions?
 
-One line per subject from its first to its second measurement, coloured by direction, with the mean change and its interval.
+One line joins the two measurements for each subject. A thicker line joins the means. The label gives the mean paired change and its 95% confidence interval.
 
 ## Use it when
 
@@ -30,20 +30,31 @@ One row per subject and condition.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/paired-slope.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`data.csv`](data.csv), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib, scipy
-Rscript plot.R     # needs ggplot2
+python -m pip install numpy matplotlib scipy
+python plot.py
 ```
 
-Each script writes `output/paired-slope.pdf` and a 600-dpi `output/paired-slope.png` at 89 × 72 mm; the Python script also writes an editable `output/paired-slope.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("ggplot2"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/paired-slope.pdf` and a 600-dpi `output/paired-slope.png` at 89 × 72 mm. The Python script also writes an editable `output/paired-slope.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 
 - Two bars or boxes hide the pairing, which is the point. Keep the lines.
 - Regression to the mean can create apparent change in extreme subjects. Consider a control.
-- Report the mean of the differences with its interval, not the difference between two means.
+- Calculate uncertainty from the within-subject differences. Treating the observations as independent loses the pairing.
 
 ## Say in the caption
 

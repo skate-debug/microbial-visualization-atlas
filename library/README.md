@@ -46,7 +46,7 @@ Browse them with previews and filters in the [atlas](https://skate-debug.github.
 | <img src="interval-plot/preview.svg" width="180" alt=""> | [Interval (forest) plot](interval-plot/) | How large is each estimated effect, and how uncertain is it? | [Python](interval-plot/plot.py) · [R](interval-plot/plot.R) |
 | <img src="paired-slope/preview.svg" width="180" alt=""> | [Paired slope plot](paired-slope/) | How does each subject change between two conditions? | [Python](paired-slope/plot.py) · [R](paired-slope/plot.R) |
 | <img src="bland-altman/preview.svg" width="180" alt=""> | [Bland–Altman agreement plot](bland-altman/) | Do two methods agree well enough to be used interchangeably? | [Python](bland-altman/plot.py) · [R](bland-altman/plot.R) |
-| <img src="funnel-plot/preview.svg" width="180" alt=""> | [Funnel plot](funnel-plot/) | Do small studies report different effects from large ones, as publication bias would cause? | [Python](funnel-plot/plot.py) · [R](funnel-plot/plot.R) |
+| <img src="funnel-plot/preview.svg" width="180" alt=""> | [Funnel plot](funnel-plot/) | Do effect estimates differ between studies with high and low precision? | [Python](funnel-plot/plot.py) · [R](funnel-plot/plot.R) |
 | <img src="volcano/preview.svg" width="180" alt=""> | [Volcano plot](volcano/) | Which of many features change strongly and reliably between two conditions? | [Python](volcano/plot.py) · [R](volcano/plot.R) |
 
 ### Relationships

@@ -18,12 +18,15 @@ const synonyms={VIR:'virus viral virome viruses phage hosts',PHY:'phylogenetic p
 const words=q=>normalize(q||'').trim().split(/\s+/).filter(Boolean);
 
 // Biology recipes ---------------------------------------------------------------
-export function filterEntries(entries,state={},saved=new Set()){
+export function filterEntries(entries,state={},saved=new Set(),references=[]){
  const terms=words(state.q);
+ const journalRefs=state.journal?new Set(references.filter(r=>r.journal===state.journal).map(r=>r.id)):null;
  const collection=Object.hasOwn(COLLECTIONS,state.collection)?COLLECTIONS[state.collection]:undefined;
  let filtered=entries.filter(e=>{
   const prefix=prefixOf(e.id);
   if(state.family&&prefix!==state.family)return false;
+  if(state.source&&!e.references.some(ref=>ref.id===state.source))return false;
+  if(journalRefs&&!e.references.some(ref=>journalRefs.has(ref.id)))return false;
   if(state.quick==='starter'&&!STARTER_IDS.includes(e.id))return false;
   if(state.quick==='direct'&&e.evidence_status!=='direct')return false;
   if(state.quick==='saved'&&!saved.has(e.id))return false;
@@ -49,7 +52,8 @@ export function filterFormats(formats,state={},saved=new Set(),structures=[]){
   if(state.structure&&f.structure!==state.structure)return false;
   if(!usesField(f,state.field))return false;
   if(state.quick==='saved'&&!saved.has(f.id))return false;
-  const haystack=normalize([f.id,f.name,(f.aka||[]).join(' '),structureName[f.structure]||f.structure,f.question,f.summary,f.use_when,f.avoid_when,(f.pitfalls||[]).join(' ')].join(' '));
+  const inputs=f.data?.columns.map(c=>c.name+' '+c.meaning).join(' ');
+  const haystack=normalize([f.id,f.name,(f.aka||[]).join(' '),structureName[f.structure]||f.structure,f.question,f.summary,f.use_when,f.avoid_when,f.data?.unit,inputs,(f.pitfalls||[]).join(' ')].join(' '));
   return terms.every(w=>haystack.includes(w));
  });
  if(state.sort==='az')return filtered.slice().sort((a,b)=>a.name.localeCompare(b.name));

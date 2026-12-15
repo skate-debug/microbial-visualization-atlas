@@ -8,7 +8,7 @@
 
 > How do objects move along a line over time?
 
-Intensity along a line, stacked frame by frame down the page, so each moving object draws a track whose slope is its velocity.
+Each row shows intensity along a line at one time. Horizontal displacement over elapsed time gives the signed velocity of each tracked segment.
 
 ## Use it when
 
@@ -30,19 +30,30 @@ An image with one row per frame, plus traced tracks.
 
 ## Run it
 
+[Download this folder as a ZIP](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/kymograph.zip). Extract it and open a terminal in the extracted folder. Choose either Python or R.
+
 Files here: [`kymograph.png`](kymograph.png), [`tracks.csv`](tracks.csv), [`plot.py`](plot.py) and [`plot.R`](plot.R).
 
+**Python**
+
 ```bash
-python plot.py     # needs numpy, matplotlib
-Rscript plot.R     # needs ggplot2, png
+python -m pip install numpy matplotlib
+python plot.py
 ```
 
-Each script writes `output/kymograph.pdf` and a 600-dpi `output/kymograph.png` at 89 × 75 mm; the Python script also writes an editable `output/kymograph.svg`. To use your own data, replace the example files with tables in the same shape and edit the settings block at the top of the script. The scripts stop with a message when the data break an assumption of the format, rather than drawing a misleading figure.
+**R**
+
+```bash
+Rscript -e 'install.packages(c("ggplot2", "png", "scales"), repos="https://cloud.r-project.org")'
+Rscript plot.R
+```
+
+Each script writes `output/kymograph.pdf` and a 600-dpi `output/kymograph.png` at 89 × 75 mm. The Python script also writes an editable `output/kymograph.svg`. Keep a copy of the example. Replace the inputs with your own files in the same layout and review the settings, units and labels before interpreting the result.
 
 ## Read it carefully
 
 - Both axes must be calibrated. State the pixel size and the frame interval.
-- A slope gives a velocity only for a straight segment. Measure pauses and reversals segment by segment.
+- Time runs down the page. Divide the horizontal change in position by the elapsed time for each straight segment, including pauses and reversals.
 - Compared kymographs need identical brightness and contrast. Report every adjustment.
 
 ## Say in the caption
