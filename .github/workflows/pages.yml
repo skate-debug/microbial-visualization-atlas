@@ -29,8 +29,9 @@ jobs:
           node --check website/guide.js
           node --check website/hero.js
           node --check website/motion.js
-          node tests/catalogue.test.mjs
-          node tests/hero.test.mjs
+          node --check website/planner.js
+          node --check website/caption.js
+          npm test
       - name: Check generated documents are current
         run: python3 scripts/build_docs.py --check
       - name: Build and check static site

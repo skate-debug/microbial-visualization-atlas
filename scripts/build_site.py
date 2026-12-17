@@ -7,6 +7,7 @@ the downloads.
 from html import escape
 from pathlib import Path
 import ast
+import hashlib
 import json
 import re
 import shutil
@@ -221,6 +222,25 @@ def publish_format(f, site):
             add(name, (ROOT / name).read_bytes())
 
 
+def version_assets():
+    """Use one deterministic version for pages, ES modules and their data."""
+    pages = sorted(DEST.rglob('*.html'))
+    modules = sorted(DEST.glob('*.js'))
+    styles = sorted(DEST.rglob('*.css'))
+    data = sorted((DEST / 'data').glob('*.json'))
+    digest = hashlib.sha256()
+    for file in [*pages, *modules, *styles, *data]:
+        digest.update(file.relative_to(DEST).as_posix().encode())
+        digest.update(file.read_bytes())
+    suffix = '?v=' + digest.hexdigest()[:12]
+    for file in pages + modules:
+        # Version local script/style tags and their relative module imports.
+        pattern = (r'''(?:src|href)="(?:\.\.?/)[\w./-]+\.(?:js|css)(?=")'''
+                   if file.suffix == '.html' else r'''from ['"]\./[\w.-]+\.js(?=['"])''')
+        content = re.sub(pattern, lambda match: match[0] + suffix, file.read_text(encoding='utf-8'))
+        file.write_text(content, encoding='utf-8')
+
+
 def build():
     site, catalogue, references, library = load('site.json'), load('catalogue.json'), load('references.json'), load('formats.json')
     validate(site, catalogue, references, library)
@@ -246,6 +266,7 @@ def build():
         (DEST / g['path'] / 'index.html').write_text(guide_page(g, site, values), encoding='utf-8')
         zip_skill(ROOT / 'skills' / g['skill'], DEST / 'downloads/skills' / f"{g['skill']}.zip", site)
 
+    version_assets()
     downloads = DEST / 'downloads'
     for file in (ROOT / 'docs').glob('*.md'):
         shutil.copy2(file, downloads / file.name)

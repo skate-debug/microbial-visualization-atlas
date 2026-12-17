@@ -25,7 +25,7 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> A FIELD GUIDE TO SCIENTIFIC FIGURES</div>
         <h1 id="hero-title">Clear figures. <br><em>Claims that hold.</em></h1>
-        <p class="hero-description">Compare {{formats_count}} ways to show your data, try the Python and R templates, and explore {{recipes_count}} examples from environmental microbiology.</p>
+        <p class="hero-description">Compare {{formats_count}} ways to show your data, try the Python and R templates, and explore {{recipes_count}} figure ideas for environmental microbiology.</p>
         <div class="hero-actions"><a href="#planner" class="button button-primary">Plan a figure</a><a class="text-button" href="#library">Browse the library</a></div>
         <div class="hero-footnote"><span class="small-line" aria-hidden="true"></span> Open source · Synthetic example data</div>
       </div>
@@ -46,14 +46,14 @@
       </div>
       <div class="planner-layout">
         <div class="plan-controls">
-          <label>Data structure<select id="plan-structure"></select></label>
-          <label>What should readers see?<select id="plan-goal"></select></label>
-          <label>Compare with<select id="plan-compare"></select></label>
+          <label>Data structure<span class="plan-select"><select id="plan-structure"></select><span aria-hidden="true"></span></span></label>
+          <label>What should readers see?<span class="plan-select"><select id="plan-goal"></select><span aria-hidden="true"></span></span></label>
+          <label>Compare with<span class="plan-select"><select id="plan-compare"></select><span aria-hidden="true"></span></span></label>
           <div class="plan-tools">
             <button type="button" class="button button-primary" id="plan-download">Download plan</button>
             <button type="button" class="text-button" id="plan-share">Copy link</button>
           </div>
-          <p>Save both guides and caption checklists as a Markdown file.</p>
+          <p>Save both sets of inputs, interpretation notes and caption checklists as a Markdown file.</p>
         </div>
         <p class="sr-only" role="status" id="plan-status"></p>
         <div id="plan-results"></div>
@@ -102,8 +102,10 @@
     </section>
 
     <section id="reading" class="reading-section section-shell" aria-labelledby="reading-title">
-      <div class="reading-intro" data-reveal><div class="eyebrow">THE READING ROOM</div><h2 id="reading-title">Good figures have <br><em>good foundations.</em></h2><p>Find the study figures and methods behind the atlas. Open a paper’s notes to see which panels to read, what was checked and which recipes cite it.</p><div class="reference-tabs" role="group" aria-label="Reference type"><button data-references="all" class="is-active" aria-pressed="true">All {{references_count}}</button><button data-references="R" aria-pressed="false">Study papers</button><button data-references="M" aria-pressed="false">Methods &amp; design</button></div><a href="./downloads/journal-atlas.md" download class="text-button">Download the reading list</a></div>
-      <div class="reference-column" data-reveal style="--reveal-delay:.1s"><div id="reference-list"></div><button type="button" id="more-references" class="small-button">Show all references</button></div>
+      <div class="reading-intro" data-reveal><div class="eyebrow">THE READING ROOM</div><h2 id="reading-title">Good figures have <br><em>good foundations.</em></h2><p>Find the study figures and methods behind the atlas. Read the notes for figure locations and verification details, or see which recipes and formats cite each paper.</p>
+        <label class="reading-search">Search sources<input type="search" id="reading-search" placeholder="Author, journal, topic or DOI" autocomplete="off" aria-controls="reference-list"></label>
+        <div class="reference-tabs" role="group" aria-label="Reference type"><button data-references="all" class="is-active" aria-pressed="true">All {{references_count}}</button><button data-references="R" aria-pressed="false">Study papers</button><button data-references="M" aria-pressed="false">Methods &amp; design</button></div><a href="./downloads/journal-atlas.md" download class="text-button">Download the reading list</a></div>
+      <div class="reference-column" data-reveal style="--reveal-delay:.1s"><p class="reference-count" id="reference-count" role="status"></p><div id="reference-list"></div><button type="button" id="more-references" class="small-button">Show all references</button></div>
     </section>
 
     <section id="about" class="about-section" aria-labelledby="about-title"><div class="section-shell about-inner"><div class="about-title" data-reveal><div class="eyebrow">OUR APPROACH</div><h2 id="about-title">Beauty, with an <br><em>evidence trail.</em></h2><p>Every format ships with templates that are run and checked on each change. Every biology recipe says how strong the evidence behind it is.</p><a class="button button-light" href="./downloads/design-and-project-guide.md" download>Read the design guide</a></div><div class="evidence-guide"><article data-reveal><span class="evidence-number"><span class="sr-only">{{formats_count}}</span><span aria-hidden="true" data-count="{{formats_count}}">{{formats_count}}</span></span><div><h3><span class="evidence-mark tested"></span>Tested formats</h3><p>Each template runs in Python and R in the project's checks, and its 600-dpi export is verified against its stated size.</p></div></article><article data-reveal style="--reveal-delay:0.08s"><span class="evidence-number"><span class="sr-only">{{direct_count}}</span><span aria-hidden="true" data-count="{{direct_count}}">{{direct_count}}</span></span><div><h3><span class="evidence-mark direct"></span>Verified examples</h3><p>The encoding appears in a cited figure or original method. Suggested applications may extend the example.</p></div></article><article data-reveal style="--reveal-delay:0.16s"><span class="evidence-number"><span class="sr-only">{{adaptation_count}}</span><span aria-hidden="true" data-count="{{adaptation_count}}">{{adaptation_count}}</span></span><div><h3><span class="evidence-mark adaptation"></span>Thoughtful adaptations</h3><p>Recipes inspired by related published work, with their proposed extensions made explicit.</p></div></article><article data-reveal style="--reveal-delay:0.24s"><span class="evidence-number"><span class="sr-only">{{proposal_count}}</span><span aria-hidden="true" data-count="{{proposal_count}}">{{proposal_count}}</span></span><div><h3><span class="evidence-mark proposal"></span>Further possibilities</h3><p>Additional formats to consider when your data and scientific question support them.</p></div></article></div></div></section>

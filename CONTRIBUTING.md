@@ -14,6 +14,8 @@ Thank you for improving the atlas. Every addition keeps the same promise: what t
 4. **Run it**: `python scripts/run_library.py <id>`. It runs both scripts, checks the exports and writes `preview.svg`. Look at both PNGs (`--review=DIR` copies them) before you commit.
 5. **Regenerate the documents**: `python3 scripts/build_docs.py`. This writes the folder README and updates the library index and the skill's format index.
 6. **Link recipes** that build on the format by adding its id to their `formats` lists in `data/catalogue.json`.
+7. **Add a planner goal** in `website/planner.js`. Pick one of this format’s `related` formats as the default comparison. Use a distinct goal within its data structure. Caption prompts come from `caption` in the format record.
+8. **Check the download.** List each input in `files` and direct package dependencies in `requires`. The build publishes only declared inputs with the two scripts, preview, guide and licence files. Run `python3 scripts/build_docs.py` again after any changes to the records.
 
 ## Add or change a recipe
 
@@ -44,7 +46,7 @@ The guide pages are rendered from `skills/<name>/`. Edit the Markdown there, kee
 ```bash
 python3 scripts/build_docs.py --check
 python3 scripts/build_site.py && python3 scripts/check_site.py
-node tests/catalogue.test.mjs && node tests/hero.test.mjs
+npm test
 python scripts/run_library.py          # if you touched library/ or scripts/make_library_data.py
 ```
 

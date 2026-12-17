@@ -17,6 +17,15 @@ const normalize=s=>String(s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCas
 const synonyms={VIR:'virus viral virome viruses phage hosts',PHY:'phylogenetic phylogeny tree trees',TIM:'temporal time series succession longitudinal',GEO:'geography geographic spatial location map',DIV:'alpha diversity distribution distributions',COM:'community composition abundance membership',GEN:'gene genome genomic genomes metagenome',NET:'association interaction network networks',FUN:'functional function metabolism metabolic biogeochemical pathway pathways',MUL:'multiomics multi omics',IMG:'microscopy image imaging spatial cell cells',ML:'machine learning model prediction classifier',ECO:'ecology ecological assembly',QC:'quality control uncertainty robustness',ORD:'ordination beta diversity pcoa nmds',EFF:'effects differential abundance statistics'};
 const words=q=>normalize(q||'').trim().split(/\s+/).filter(Boolean);
 
+export function filterReferences(references, type='all', q=''){
+ const terms=words(q);
+ return references.filter(r=>{
+  if(type!=='all'&&!r.id.startsWith(type))return false;
+  const text=normalize([r.id,r.title,r.authors,r.journal,r.year,r.doi,r.figures,r.lesson].join(' '));
+  return terms.every(term=>text.includes(term));
+ });
+}
+
 // Biology recipes ---------------------------------------------------------------
 export function filterEntries(entries,state={},saved=new Set(),references=[]){
  const terms=words(state.q);
@@ -50,6 +59,7 @@ export function filterFormats(formats,state={},saved=new Set(),structures=[]){
  const structureName=Object.fromEntries(structures.map(s=>[s.id,`${s.name} ${s.question}`]));
  const filtered=formats.filter(f=>{
   if(state.structure&&f.structure!==state.structure)return false;
+  if(state.source&&!f.references.some(ref=>ref.id===state.source))return false;
   if(!usesField(f,state.field))return false;
   if(state.quick==='saved'&&!saved.has(f.id))return false;
   const inputs=f.data?.columns.map(c=>c.name+' '+c.meaning).join(' ');

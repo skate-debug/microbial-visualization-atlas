@@ -1,5 +1,6 @@
 import {previewSVG,setWorld,escapeText as esc} from './previews.js';
-import {COLLECTIONS,CATEGORY_LABELS,EVIDENCE,REPO_URL,prefixOf,filterEntries,filterFormats,loadSaved,persistSaved,recipeMarkdown,formatMarkdown,shortlistMarkdown} from './catalogue-core.js';
+import {COLLECTIONS,CATEGORY_LABELS,EVIDENCE,REPO_URL,prefixOf,filterEntries,filterReferences,filterFormats,loadSaved,persistSaved,recipeMarkdown,formatMarkdown,shortlistMarkdown} from './catalogue-core.js';
+import {mountCaption} from './caption.js';
 import {mountPlanner} from './planner.js';
 import {mountSpecimen,specimenCSV} from './hero.js';
 import {reducedMotion,initHeader,initScrollSpy,initReveal,initCounters,snapshot,playFlip,pulse} from './motion.js';
@@ -16,7 +17,8 @@ const dialog=$('#recipe-dialog');
 const codeCache=new Map();
 try{storage=window.localStorage;}catch{/* Shortlisting still works in memory. */}
 
-async function readJSON(url){const response=await fetch(url);if(!response.ok)throw new Error(`Could not load ${url} (${response.status})`);return response.json();}
+const version=new URL(import.meta.url).search;
+async function readJSON(url){const response=await fetch(url+version);if(!response.ok)throw new Error(`Could not load ${url} (${response.status})`);return response.json();}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2800);}
 function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?esc(u.href):'#';}catch{return '#';}}
 const structureOf=id=>structures.find(s=>s.id===id);
@@ -38,7 +40,7 @@ function formatCardHTML(f,index){
 function updateURL({push=false,anchor}={}){
  const url=new URL(window.location.href);
  for(const key of [...url.searchParams.keys()])if(!['plan','compare'].includes(key))url.searchParams.delete(key);
- if(state.view==='recipes')url.searchParams.set('library','recipes');
+ if(state.view==='recipes'||state.source||current?.type==='recipe')url.searchParams.set('library',state.view);
  for(const key of ['q','structure','field','family','journal','source','collection'])if(state[key])url.searchParams.set(key,state[key]);
  if(state.quick!=='all')url.searchParams.set('quick',state.quick);
  if(state.sort!==defaultState(state.view).sort)url.searchParams.set('sort',state.sort);
@@ -50,7 +52,7 @@ function updateURL({push=false,anchor}={}){
 function readLocation(){
  const p=new URLSearchParams(window.location.search);
  const legacyQuick=['starter','direct','saved'].includes(p.get('view'))?p.get('view'):null;   // links from Edition 01
- const view=p.get('library')==='recipes'||legacyQuick||(p.get('recipe')&&!p.get('format'))||p.get('family')||p.get('collection')||p.get('journal')||p.get('source')?'recipes':'formats';
+ const view=p.get('library')==='formats'?'formats':p.get('library')==='recipes'||legacyQuick||(p.get('recipe')&&!p.get('format'))||p.get('family')||p.get('collection')||p.get('journal')||p.get('source')?'recipes':'formats';
  const next=defaultState(view);
  next.q=(p.get('q')||'').slice(0,500);
  if(view==='formats'){
@@ -58,10 +60,11 @@ function readLocation(){
   if(fields.some(f=>f.id===p.get('field')))next.field=p.get('field');
  }else{
   if(journals.includes(p.get('journal')))next.journal=p.get('journal');
-  if(entries.some(e=>e.references.some(r=>r.id===p.get('source'))))next.source=p.get('source');
   if(Object.hasOwn(CATEGORY_LABELS,p.get('family')))next.family=p.get('family');
   if(Object.hasOwn(COLLECTIONS,p.get('collection')))next.collection=p.get('collection');
  }
+ const items=view==='formats'?formats:entries;
+ if(p.has('source')&&items.some(item=>item.references.some(r=>r.id===p.get('source'))))next.source=p.get('source');
  const quick=p.get('quick')||legacyQuick;
  if(QUICK[view].some(([id])=>id===quick))next.quick=quick;
  if(SORTS[view].some(([id])=>id===p.get('sort')))next.sort=p.get('sort');
@@ -121,7 +124,7 @@ function renderGallery({animate=false}={}){
  $('#reset-filters').hidden=!active;
  const source=references.find(r=>r.id===state.source);
  $('#active-collection').hidden=!state.collection&&!source;
- if(source)$('#active-collection').textContent=`Recipes citing ${source.authors} (${source.year}) · ${source.title}`;
+ if(source)$('#active-collection').textContent=`${formatsView?'Formats':'Recipes'} citing ${source.authors} (${source.year}) · ${source.title}`;
  if(state.collection)$('#active-collection').textContent=`${COLLECTIONS[state.collection].title} — ${COLLECTIONS[state.collection].description}`;
  $('#search').value=state.q;
  updateSavedControls();renderCategories();
@@ -173,8 +176,12 @@ function openFormat(id,{history=true}={}){
  const files=['plot.py','plot.R',...f.files];
  $('#recipe-content').innerHTML=`<article class="recipe-detail format-detail"><div class="detail-visual"><div class="eyebrow">FORMAT / ${esc((s?.name||'').toUpperCase())}</div><figure class="format-figure"><a href="${base}preview.svg" target="_blank" rel="noopener" aria-label="Enlarge ${esc(f.name)}"><img src="${base}preview.svg" alt="${esc(f.name)}, drawn by its Python template from synthetic example data" width="${w*4}" height="${h*4}"></a></figure><blockquote>${esc(f.question)}</blockquote><div class="detail-family">Common in: ${esc(fieldText(f))}</div><p class="preview-disclaimer">Synthetic example · ${w} × ${h} mm · <a target="_blank" rel="noopener" href="${base}preview.svg">Enlarge preview</a></p></div><div class="detail-info"><div class="card-eyebrow"><span class="status-dot tested"></span>Python and R templates</div><h2 id="detail-title">${esc(f.name)}</h2><p class="detail-summary">${esc(f.summary)}</p>
  <div class="template-actions"><a class="button button-primary" href="./downloads/formats/${esc(f.id)}.zip" download>Download ZIP</a>
- <button class="text-button" type="button" data-plan="${esc(f.id)}">Compare formats</button></div>
- <p class="template-note">Python, R, example data, preview and setup guide</p><h3>Use it when</h3><p>${esc(f.use_when)}</p><h3>Avoid it when</h3><p>${esc(f.avoid_when)}</p><h3>Your data</h3><p>${esc(f.data.unit)}.</p><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Column or file</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody>${f.data.columns.map(c=>`<tr><td><code>${esc(c.name)}</code></td><td>${esc(c.type)}</td><td>${esc(c.meaning)}</td></tr>`).join('')}</tbody></table></div><div class="detail-limit"><h3>Read it carefully</h3><ul>${f.pitfalls.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><h3>Say in the caption</h3><ul class="detail-list">${f.caption.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><h3>Templates</h3><div class="file-list">${files.map(file=>`<a class="file-chip" href="${base}${encodeURIComponent(file)}" download>${esc(file)}</a>`).join('')}</div><p class="template-note">Run <code>python plot.py</code> (needs ${esc(f.requires.python.join(', '))}) or <code>Rscript plot.R</code> (needs ${esc(f.requires.r.join(', '))}) inside the folder. Replace the example files with your own tables in the same shape.</p><div class="code-tabs" role="group" aria-label="Show template code"><button type="button" data-code="plot.py" aria-pressed="false">Show Python</button><button type="button" data-code="plot.R" aria-pressed="false">Show R</button></div><div class="code-panel" hidden><div class="code-head"><span class="code-name"></span><button type="button" class="text-button" data-copy-code>Copy code</button></div><pre tabindex="0"><code></code></pre></div>${used.length?`<h3>Applied in biology</h3><div class="chip-list">${used.map(e=>`<button type="button" class="chip" data-open="${e.id}">${e.id} · ${esc(e.name)}</button>`).join('')}</div>`:''}${related.length?`<h3>Related formats</h3><div class="chip-list">${related.map(r=>`<button type="button" class="chip" data-open-format="${esc(r.id)}">${esc(r.name)}</button>`).join('')}</div>`:''}<h3>Sources</h3>${f.references.length?`<ul class="detail-references">${f.references.map(referenceLink).join('')}</ul>`:'<p>No single method source is cited for this general form. The pitfalls and caption checks above carry its guidance.</p>'}<div class="detail-actions"><button type="button" class="button button-primary" data-save="${esc(f.id)}" aria-pressed="${saved.has(f.id)}">Save to shortlist +</button><button type="button" class="button button-outline" data-download-format="${esc(f.id)}">Guide .md</button><a class="text-button" href="${REPO_URL}/tree/main/library/${encodeURIComponent(f.id)}" target="_blank" rel="noopener noreferrer">Folder on GitHub</a><button type="button" class="text-button" id="copy-recipe-link">Copy link</button></div></div></article>`;
+ <button class="text-button" type="button" data-plan="${esc(f.id)}">Compare formats</button>
+ <button class="text-button" type="button" data-draft-caption>Draft a caption</button></div>
+ <p class="template-note">Python, R, example data, preview and setup guide</p><h3>Use it when</h3><p>${esc(f.use_when)}</p><h3>Avoid it when</h3><p>${esc(f.avoid_when)}</p><h3>Your data</h3><p>${esc(f.data.unit)}.</p><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Column or file</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody>${f.data.columns.map(c=>`<tr><td><code>${esc(c.name)}</code></td><td>${esc(c.type)}</td><td>${esc(c.meaning)}</td></tr>`).join('')}</tbody></table></div><div class="detail-limit"><h3>Read it carefully</h3><ul>${f.pitfalls.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><h3>Say in the caption</h3><ul class="detail-list">${f.caption.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+ <details id="caption-editor"></details>
+ <h3>Templates</h3><div class="file-list">${files.map(file=>`<a class="file-chip" href="${base}${encodeURIComponent(file)}" download>${esc(file)}</a>`).join('')}</div><p class="template-note">Run <code>python plot.py</code> (needs ${esc(f.requires.python.join(', '))}) or <code>Rscript plot.R</code> (needs ${esc(f.requires.r.join(', '))}) inside the folder. Replace the example files with your own tables in the same shape.</p><div class="code-tabs" role="group" aria-label="Show template code"><button type="button" data-code="plot.py" aria-pressed="false">Show Python</button><button type="button" data-code="plot.R" aria-pressed="false">Show R</button></div><div class="code-panel" hidden><div class="code-head"><span class="code-name"></span><button type="button" class="text-button" data-copy-code>Copy code</button></div><pre tabindex="0"><code></code></pre></div>${used.length?`<h3>Applied in biology</h3><div class="chip-list">${used.map(e=>`<button type="button" class="chip" data-open="${e.id}">${e.id} · ${esc(e.name)}</button>`).join('')}</div>`:''}${related.length?`<h3>Related formats</h3><div class="chip-list">${related.map(r=>`<button type="button" class="chip" data-open-format="${esc(r.id)}">${esc(r.name)}</button>`).join('')}</div>`:''}<h3>Sources</h3>${f.references.length?`<ul class="detail-references">${f.references.map(referenceLink).join('')}</ul>`:'<p>No single method source is cited for this general form. The pitfalls and caption checks above carry its guidance.</p>'}<div class="detail-actions"><button type="button" class="button button-primary" data-save="${esc(f.id)}" aria-pressed="${saved.has(f.id)}">Save to shortlist +</button><button type="button" class="button button-outline" data-download-format="${esc(f.id)}">Guide .md</button><a class="text-button" href="${REPO_URL}/tree/main/library/${encodeURIComponent(f.id)}" target="_blank" rel="noopener noreferrer">Folder on GitHub</a><button type="button" class="text-button" id="copy-recipe-link">Copy link</button></div></div></article>`;
+ mountCaption($('#caption-editor'),f,{download,toast});
  updateSavedControls();if(history)updateURL({push:true});
  showDialog();
 }
@@ -204,11 +211,20 @@ function download(content,name,type='text/markdown;charset=utf-8'){
  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function sourceButton(id){
- const count=entries.filter(e=>e.references.some(r=>r.id===id)).length;
- return count?`<button type="button" class="text-button source-link" data-source="${esc(id)}">Explore ${count} ${count===1?'recipe':'recipes'}</button>`:'';
+ const buttons=[];
+ for(const [view,items] of [['recipes',entries],['formats',formats]]){
+  const count=items.filter(item=>item.references.some(r=>r.id===id)).length;
+  if(count)buttons.push(`<button type="button" class="text-button source-link" data-source="${esc(id)}" data-library="${view}">Explore ${count} ${count===1?view.slice(0,-1):view}</button>`);
+ }
+ return buttons.join(' ');
 }
 function renderReferences(){
- const selected=references.filter(r=>referenceFilter==='all'||r.id.startsWith(referenceFilter));
+ const q=$('#reading-search')?.value || '';
+ const selected=filterReferences(references,referenceFilter,q);
+ const result=$('#reference-count');
+ if(result)result.textContent=selected.length
+   ? `${selected.length} ${selected.length===1?'source':'sources'}`
+   : 'No matching sources. Try a shorter search or choose All.';
  const shown=allReferences?selected:selected.slice(0,6);
  $('#reference-list').innerHTML=shown.map(r=>`<article class="reference-item"><div class="reference-meta"><span>${esc(r.journal.toUpperCase())} / ${r.year}</span><span>${r.id}</span></div><h3><a href="${safeURL(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a></h3><p class="reference-author">${esc(r.authors)} · ${esc(r.scope)}</p><details><summary>${r.id.startsWith('M')?'Method and checks':'Figures to explore'}</summary><p>${esc(r.figures)}</p><p>${esc(r.lesson)}</p><p class="reference-check">Checked: ${esc(r.verification)}</p><a href="${safeURL(r.access_url||r.url)}" target="_blank" rel="noopener noreferrer">Open article or manuscript</a></details>${sourceButton(r.id)}</article>`).join('');
  $('#more-references').hidden=selected.length<=6;$('#more-references').textContent=allReferences?'Show fewer references':`Show all ${selected.length} references`;
@@ -226,12 +242,18 @@ function wireEvents(){
   else if('openFormat' in d)openFormat(d.openFormat);
   else if('plan' in d){
    closeDetail();
-   planner.select(d.plan);
+   planner.select(d.plan,undefined,{push:true});
    $('#plan-structure').focus({preventScroll:true});
    $('#planner').scrollIntoView({behavior:reducedMotion()?'auto':'smooth'});
   }
+  else if('draftCaption' in d){
+   const editor=$('#caption-editor');
+   editor.open=true;
+   editor.querySelector('textarea').focus({preventScroll:true});
+   editor.scrollIntoView({block:'start',behavior:reducedMotion()?'instant':'smooth'});
+  }
   else if('specimenCsv' in d)download(specimenCSV(),'synthetic-cell-lengths.csv','text/csv;charset=utf-8');
-  else if('source' in d)changeState({...defaultState('recipes'),source:d.source},{scroll:true});
+  else if('source' in d)changeState({...defaultState(d.library),source:d.source},{scroll:true});
   else if('save' in d)toggleSaved(d.save);
   else if('view' in d){if(d.view!==state.view)switchView(d.view);}
   else if('category' in d){changeState(state.view==='formats'?{structure:d.category}:{family:d.category});if(window.matchMedia('(max-width:700px)').matches)$('#category-details').open=false;}
@@ -261,6 +283,7 @@ function wireEvents(){
  dialog.addEventListener('click',async e=>{if(e.target.closest('#copy-recipe-link')){
   const url=new URL(`?${current.type}=${current.id}#library`,location.href);
   try{await navigator.clipboard.writeText(url.href);toast('Link copied.');}catch{toast('The shareable link is in your address bar.');}}});
+ $('#reading-search')?.addEventListener('input',()=>{allReferences=false;renderReferences();});
  $('#more-references').addEventListener('click',()=>{allReferences=!allReferences;renderReferences();});
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();$('#search').focus();}});
  window.addEventListener('popstate',()=>{clearTimeout(searchTimer);planner.restore();const item=readLocation();visibleCount=12;renderGallery();if(item)openItem(item,{history:false});else closeDetail({history:false});});
@@ -282,7 +305,18 @@ async function initialize(){
   journals=[...new Set(references.filter(r=>cited.has(r.id)).map(r=>r.journal))];
   $('#journal').innerHTML='<option value="">All journals</option>'+journals.map(j=>`<option value="${esc(j)}">${esc(j)}</option>`).join('');
   planner=mountPlanner($('#planner'),formats,structures,{download,toast});
-  const item=readLocation();wireEvents();renderGallery();renderReferences();if(item)openItem(item,{history:false});
+  const item=readLocation();
+  wireEvents();renderGallery();renderReferences();
+  // Planner and gallery heights change when their data arrive. Re-align deep
+  // links after layout so that narrow screens land on the requested section.
+  const section=document.getElementById(location.hash.slice(1));
+  if(section&&section.closest('main')){
+   const align=()=>section.scrollIntoView({block:'start',behavior:'instant'});
+   align();
+   const y=window.scrollY;
+   document.fonts?.ready.then(()=>{if(window.scrollY===y&&location.hash==='#'+section.id)align();});
+  }
+  if(item)openItem(item,{history:false});
  }catch(error){
   console.error('Library initialization failed:',error);
   $('#results-label').textContent='The interactive library could not load.';

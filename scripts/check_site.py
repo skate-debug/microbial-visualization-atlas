@@ -36,6 +36,18 @@ def check():
     pages = sorted(DIST.rglob('*.html'))
     assert (DIST / 'index.html') in pages, 'Missing index.html'
     docs = {p: parse(p) for p in pages}
+    versions = set()
+    for doc in docs.values():
+        for link in doc.links:
+            url = urlsplit(link)
+            if not url.scheme and url.path.endswith(('.js', '.css')):
+                versions.add(url.query)
+    for module in DIST.glob('*.js'):
+        for path in re.findall(r'''from ['"](\./[^'"]+)['"]''', module.read_text(encoding='utf-8')):
+            url = urlsplit(path)
+            assert (DIST / url.path).is_file(), f'{module.name}: missing module {path}'
+            versions.add(url.query)
+    assert len(versions) == 1 and re.fullmatch(r'v=[0-9a-f]{12}', next(iter(versions))), versions
     checked_links = 0
     for path, doc in docs.items():
         html = path.read_text(encoding='utf-8')

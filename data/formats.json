@@ -2837,6 +2837,7 @@
     "all"
    ],
    "related": [
+    "ordination",
     "dendrogram",
     "correlation-matrix",
     "phylogeny",

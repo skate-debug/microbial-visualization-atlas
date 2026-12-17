@@ -29,7 +29,7 @@
 #plan-results { grid-template-columns: repeat(2,minmax(0,1fr)) }
 .plan-controls { display: flex; flex-direction: column; gap: 23px; background: #e8efe3; padding: clamp(18px, 2.1vw, 32px); min-width: 0 }
 .plan-controls label { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; font-size: 14px; font-weight: 600 }
-.plan-controls select, .sort-label select {
+.plan-select>span, .sort-label select {
   appearance: none; -webkit-appearance: none;
   padding: 11px 34px 11px 12px; line-height: 1.5; cursor: pointer; min-width: 0;
   border: 1px solid #c7d3c5; border-radius: 3px; font: 400 14px/1.5 var(--sans);
@@ -39,7 +39,12 @@
   background-position: right 17px center,right 12px center;
   background-size: 5px 5px; background-repeat: no-repeat;
 }
-.plan-controls select:disabled { opacity: 1; cursor: default; background: transparent; padding-left: 0; border: 0; -webkit-text-fill-color: var(--ink) }
+.plan-select { position: relative; display: grid; min-width: 0; grid-template-columns: minmax(0,1fr) }
+/* Keep the native picker and allow long selected values to wrap on phones. */
+.plan-select select { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px; cursor: pointer; opacity: 0 }
+.plan-select select:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px }
+.plan-select select:disabled { cursor: default }
+.plan-select select:disabled + span { background: transparent; padding: 0; border: 0 }
 .plan-tools, .plan-actions, .template-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px }
 .plan-tools { margin-top: auto }
 .plan-tools .button, .plan-actions .button { padding: 9px 14px; min-height: 42px }
@@ -80,7 +85,16 @@
 .collection-card, .guide-card { height: auto; min-width: 0 }
 .reference-item summary { color: var(--green); font-size: 14px }
 .source-link { padding: 5px 0; margin-top: 4px }
-.reference-tabs { flex-wrap: wrap }
+.reference-tabs { flex-wrap: wrap; margin-block: 14px 6px }
+.reading-search, .caption-body label { display: grid; gap: 5px; font-size: 14px; font-weight: 600 }
+.reading-search { margin-top: 24px; max-width: 355px }
+.reading-search input, .caption-body textarea {
+  font: 400 16px/1.5 var(--sans); color: var(--ink); width: 100%; min-width: 0;
+  background: #fffefa; border: 1px solid #bdcbbc; padding: 9px 12px; border-radius: 3px;
+}
+.reference-count { font-size: 14px; color: var(--muted); margin-bottom: 12px }
+.reference-item .source-link { margin-right: 14px }
+.reading-intro .text-button { font-size: 14px }
 .reference-item, .reference-column, .reading-intro, .gallery-content { min-width: 0; overflow-wrap: anywhere }
 .site-footer { overflow-wrap: anywhere }
 
@@ -95,6 +109,15 @@
 .detail-info p, .detail-info li { font-size: 16px; line-height: 1.6; color: var(--muted) }
 .detail-info .detail-summary { font-size: 17px }
 .template-actions { margin: 18px 0 8px }
+#caption-editor { background: var(--sage); padding: 14px 18px; margin: 18px 0; scroll-margin-top: 14px }
+#caption-editor summary { font-size: 16px; font-weight: 600; cursor: pointer }
+.caption-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; margin-top: 10px }
+.caption-body textarea { resize: vertical; min-height: 64px }
+.caption-actions, .caption-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px }
+.caption-heading { justify-content: space-between; font-size: 14px }
+.caption-heading span { color: var(--muted) }
+.caption-preview { border-left: 2px solid var(--green); padding-left: 12px; white-space: pre-wrap; user-select: text }
+.detail-actions .text-button, .detail-actions .button { font-size: 14px }
 .format-figure a, .format-figure img { display: block }
 .format-figure img { max-height: 38vh; object-fit: contain }
 .file-chip, .chip, .code-tabs button, .data-table th, .data-table td, .detail-references a { font-size: 14px }
@@ -143,7 +166,7 @@
   .planner-section, .atlas-section, .guides-section { padding-block: 42px }
   .plan-controls { display: flex; gap: 14px; align-items: stretch }
   .plan-controls label, .plan-tools { width: 100% }
-  .plan-controls select, .sort-label select { font-size: 16px }
+  .plan-select>span, .sort-label select { font-size: 16px }
   #plan-results { grid-template-columns: minmax(0,1fr) }
   .plan-preview img { height: 200px }
   .plan-controls>p { font-size: 13px; align-self: flex-start }
@@ -172,6 +195,9 @@
   .specimen-label { font-size: 12px; letter-spacing: 0 }
   .specimen { padding: 12px }
   .specimen-steps { gap: 4px }
+  .plan-select>span { overflow-wrap: anywhere }
+  .template-actions { gap: 4px 14px }
+  #caption-editor { padding-inline: 12px }
   .specimen-caption { min-height: 127px }
   .plan-actions .button { padding-inline: 12px }
   .filter-selects { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
@@ -188,5 +214,6 @@
   .card-footer { flex-wrap: wrap }
 }
 @media (forced-colors: active) {
-  .plan-controls select, .sort-label select { appearance: auto; background-image: none }
+  .plan-select select, .sort-label select { appearance: auto; background-image: none; position: static; opacity: 1 }
+  .plan-select>span { display: none }
 }

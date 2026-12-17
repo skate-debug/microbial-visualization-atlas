@@ -7,6 +7,9 @@ The atlas is becoming one resource for the question, figures and claims of a res
 - 20 more formats, for 43 in all: box plot with observations, violin, ridgeline, Q–Q plot, Cleveland dot plot, paired slope, Bland–Altman agreement, funnel plot, hexagonal binning, ternary plot, dendrogram, chord diagram, vector field, spectrogram, Bode plot, kymograph, Manhattan plot, parallel coordinates, calibration plot and confusion matrix.
 - 100 of the 116 biology recipes now name the formats they build on.
 - 32 method references for the formats, each marked with how far it was checked.
+- The [figure planner](https://skate-debug.github.io/microbial-visualization-atlas/#planner) compares any two formats and exports input requirements, interpretation notes and caption checklists.
+- Every format includes a ZIP with example inputs and a fill-in caption editor. The interactive figure on the homepage exports its exact data as CSV.
+- The reading room supports text search and links to citing formats and recipes. The biology library can filter by source journal and evidence level together.
 - A livelier site: the home page redraws one dataset as five formats, the library opens with one format from each data structure and animates as it filters, the header stays at hand, and guides show reading progress. Every animation can be paused and follows the reduced-motion setting.
 
 ## Edition 02: the foundation (December 2026)
@@ -42,8 +45,6 @@ Recipes for other fields, each built from library formats and carrying evidence 
 
 ## Tools that join the guides
 
-- **Figure planner:** choose a data structure and a question, get candidate formats with their pitfalls.
-- **Caption builder:** turn a format's caption checks into a fill-in caption.
 - **Panel ledger:** the visualization guide's duplication audit as a downloadable table.
 - **Evidence ledger:** the writing guide's claim classification as a working table.
 - **Assessment records:** the assessment guide's tables T1 to T15 as ready-made spreadsheets.

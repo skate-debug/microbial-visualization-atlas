@@ -113,16 +113,20 @@ export function mountPlanner(root, formats, structures, {download, toast}) {
     compare.innerHTML = `<optgroup label="Related formats">${options(related)}</optgroup>
       <optgroup label="Other formats">${options(rest)}</optgroup>`;
     compare.value = b.id;
+    for (const control of [shape,goal,compare]) {
+      const display = control.nextElementSibling;
+      if (display) display.textContent = control.selectedOptions[0].textContent;
+    }
     get('plan-results').innerHTML = pair.map(panel).join('');
     get('plan-status').textContent = `Comparing ${a.name} and ${b.name}.`;
   }
-  function select(primary, comparison) {
+  function select(primary, comparison, {push=false}={}) {
     draw(primary, comparison);
     const url = new URL(location.href);
     url.searchParams.set('plan', pair[0].id);
     url.searchParams.set('compare', pair[1].id);
     url.hash = 'planner';
-    history.replaceState({}, '', url);
+    history[push ? 'pushState' : 'replaceState']({}, '', url);
   }
   function restore() {
     const params = new URLSearchParams(location.search);

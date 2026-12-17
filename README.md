@@ -8,6 +8,14 @@ A library of scientific figure formats with runnable Python and R templates, and
 
 **43 formats with Python and R templates · 116 biology recipes · 3 research guides · 46 sources**
 
+## Start with your data
+
+- [Compare ordination and a heatmap](https://skate-debug.github.io/microbial-visualization-atlas/?plan=ordination&compare=heatmap#planner) for a sample-by-feature table. Use ordination to compare samples and a heatmap to inspect individual features. Check the transformation and orientation required by each script.
+- [Browse the library](https://skate-debug.github.io/microbial-visualization-atlas/#library) by field or data structure. The planner suggests one related alternative per goal. You can select any second format for comparison. Each preview uses its own synthetic example.
+- Look up recipes citing [Nature](https://skate-debug.github.io/microbial-visualization-atlas/?journal=Nature#library), [Science](https://skate-debug.github.io/microbial-visualization-atlas/?journal=Science#library) or [Cell](https://skate-debug.github.io/microbial-visualization-atlas/?journal=Cell#library). These filters use exact journal names and include adaptations. Choose **Verified examples** to narrow the results to direct examples. The [reading room](https://skate-debug.github.io/microbial-visualization-atlas/#reading) accepts a DOI, author or topic.
+- Open a format and choose **Draft a caption**. Missing details remain in brackets. Copy or download the draft before reloading. Caption text stays in page memory and is excluded from shared links.
+- Bookmark formats and biology recipes together and export your shortlist as Markdown. Bookmarks stay in your browser when local storage is available.
+
 ## What is here
 
 | Part | What it gives you | Where |
@@ -21,6 +29,8 @@ A library of scientific figure formats with runnable Python and R templates, and
 The guides follow one workflow. **Assess** decides which question the data can carry and how new its answer is. **Visualize** chooses encodings from the shape of the data and builds compact, traceable figures. **Write** reports only what the project record or a verified source supports.
 
 ## Use a template
+
+Choose **Download ZIP** in a format guide or [download the raincloud example](https://skate-debug.github.io/microbial-visualization-atlas/downloads/formats/raincloud.zip). Extract the folder and follow its README to install the packages for your chosen language. If you cloned the repository, run either script from its folder.
 
 ```bash
 cd library/raincloud
@@ -48,6 +58,7 @@ Copy any of the three folders into `~/.claude/skills/` for Claude Code, or into 
 | `data/catalogue.json` | The biology recipes; each recipe's `formats` lists the formats it builds on |
 | `data/references.json` | Sources, with what each supports and how far it was checked |
 | `data/site.json` | Name, addresses and the guide pages |
+| `website/planner.js` | Reader goals and a related comparison for every format |
 | `skills/` | The guide text; the site renders it, so the guide and the skill never differ |
 | `library/<format>/` | `plot.py`, `plot.R`, example data and `preview.svg` |
 
@@ -55,19 +66,18 @@ From these records, `scripts/build_docs.py` writes the recipe catalogue, the rea
 
 ## Build and check
 
-The site needs only Python 3 to build; the templates need their plotting packages.
+The static build uses the standard library in Python 3.10 or later. The JavaScript tests run with Node.js and npm without an install step. The template runner uses a fresh temporary directory per script so it leaves existing output folders intact.
 
 ```bash
 python3 scripts/build_docs.py      # regenerate Markdown from data/ (add --check to verify)
 python3 scripts/build_site.py      # build dist/ and validate every cross-reference
-python3 scripts/check_site.py      # pages, links, anchors, assets and skill downloads
-node tests/catalogue.test.mjs      # explorer logic, data integrity and exports
-node tests/hero.test.mjs           # the home page specimen's data and layouts
+python3 scripts/check_site.py      # pages, links, anchors, assets and all ZIP downloads
+npm test                           # library, planner, journal filters, captions and specimen
 python scripts/run_library.py      # run every template in Python and R
 python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 ```
 
-`run_library.py` needs numpy, matplotlib, scipy, networkx and biopython, and R with ggplot2, ggrepel, patchwork, igraph, ggraph, pheatmap, jsonlite, png, ape, survival, ragg, hexbin and circlize. It checks each export's 600-dpi metadata against its stated size, treats warnings about removed rows or substituted characters as failures, and refreshes the previews. `scripts/make_library_data.py` regenerates the synthetic example data byte for byte.
+`run_library.py` needs numpy, matplotlib, scipy, networkx and biopython, and R with ggplot2, ggrepel, patchwork, igraph, ggraph, pheatmap, jsonlite, png, ape, survival, ragg, hexbin, scales and circlize. It checks each export's 600-dpi metadata against its stated size, treats warnings about removed rows or substituted characters as failures, and refreshes the previews. `scripts/make_library_data.py` regenerates the synthetic example data byte for byte.
 
 On every push to `main`, GitHub Actions run the build, checks and tests and deploy `dist/` to GitHub Pages ([pages.yml](.github/workflows/pages.yml)). A second workflow runs every template in Python and R when the library changes, on `main` and in pull requests ([templates.yml](.github/workflows/templates.yml)).
 
