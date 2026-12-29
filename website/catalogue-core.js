@@ -40,7 +40,7 @@ export function filterEntries(entries,state={},saved=new Set(),references=[]){
   if(state.quick==='direct'&&e.evidence_status!=='direct')return false;
   if(state.quick==='saved'&&!saved.has(e.id))return false;
   if(collection&&!collection.ids.includes(e.id))return false;
-  const haystack=normalize([e.id,e.name,e.family,e.question,e.minimum_data,e.design_tip,e.interpretation_limit,synonyms[prefix]||'',(e.formats||[]).join(' ')].join(' '));
+  const haystack=normalize([e.id,e.name,e.family,e.question,e.minimum_data,e.design_tip,e.interpretation_limit,e.search||'',synonyms[prefix]||'',(e.formats||[]).join(' ')].join(' '));
   return terms.every(w=>haystack.includes(w));
  });
  const curated=collection?.ids||STARTER_IDS;
@@ -63,7 +63,7 @@ export function filterFormats(formats,state={},saved=new Set(),structures=[]){
   if(!usesField(f,state.field))return false;
   if(state.quick==='saved'&&!saved.has(f.id))return false;
   const inputs=f.data?.columns.map(c=>c.name+' '+c.meaning).join(' ');
-  const haystack=normalize([f.id,f.name,(f.aka||[]).join(' '),structureName[f.structure]||f.structure,f.question,f.summary,f.use_when,f.avoid_when,f.data?.unit,inputs,(f.pitfalls||[]).join(' ')].join(' '));
+  const haystack=normalize([f.id,f.name,(f.aka||[]).join(' '),structureName[f.structure]||f.structure,f.question,f.summary,f.use_when,f.avoid_when,f.data?.unit,inputs,(f.pitfalls||[]).join(' '),f.search||''].join(' '));
   return terms.every(w=>haystack.includes(w));
  });
  if(state.sort==='az')return filtered.slice().sort((a,b)=>a.name.localeCompare(b.name));

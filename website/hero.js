@@ -5,6 +5,8 @@
 // chart, an off-screen hero and the reduced-motion setting all stop it
 // without timers.
 
+import {t} from './i18n.js';
+
 const SVG = 'http://www.w3.org/2000/svg';
 export const WIDTH = 560, HEIGHT = 400;
 const X0 = 74, X1 = 540, Y0 = 34, Y1 = 330;      // plot area, in viewBox units
@@ -28,6 +30,14 @@ export const VIEWS = [
   {id: 'raincloud', step: 'Raincloud', format: 'raincloud', name: 'Raincloud plot',
    text: 'The density shows two clusters in water. The points show the gap between them.'},
 ];
+const viewCopy = {
+  box: ['specimen_box_step', 'specimen_box', 'specimen_box_text'],
+  histogram: ['specimen_histogram', 'specimen_histogram', 'specimen_histogram_text'],
+  violin: ['specimen_violin_step', 'specimen_violin', 'specimen_violin_text'],
+  ecdf: ['specimen_ecdf_step', 'specimen_ecdf_name', 'specimen_ecdf_text'],
+  raincloud: ['specimen_raincloud_step', 'specimen_raincloud', 'specimen_raincloud_text']
+};
+const groupName = g => t(g.id === 'soil' ? 'specimen_soil' : 'specimen_water');
 
 // Data ---------------------------------------------------------------------------
 function generator(seed) {   // mulberry32: small, fast and repeatable
@@ -157,24 +167,24 @@ const text = (content, attributes) => el('text', attributes, [content]);
 
 function drawFigure(data) {
   const svg = el('svg', {viewBox: `0 0 ${WIDTH} ${HEIGHT}`, role: 'img', 'aria-labelledby': 'specimen-svg-title specimen-svg-desc'});
-  svg.append(el('title', {id: 'specimen-svg-title'}, ['Cell length of 40 isolates from soil and 40 from water, synthetic data']),
+  svg.append(el('title', {id: 'specimen-svg-title'}, [t('specimen_title')]),
     el('desc', {id: 'specimen-svg-desc'}, ['']));
   const stats = data.map(g => summary(g.values)), curves = data.map(g => density(g.values));
   const axis = el('g', {class: 'sp-axis'}, [el('path', {d: `M${X0} ${Y1 + 10}H${X1}`})]);
   for (let t = Math.ceil(DOMAIN[0]); t <= DOMAIN[1]; t++) axis.append(el('path', {d: `M${round(x(t))} ${Y1 + 10}v5`}), text(String(t), {x: round(x(t)), y: Y1 + 29, 'text-anchor': 'middle'}));
-  axis.append(text('Cell length (µm)', {x: (X0 + X1) / 2, y: Y1 + 55, 'text-anchor': 'middle', class: 'sp-title'}));
+  axis.append(text(t('specimen_axis'), {x: (X0 + X1) / 2, y: Y1 + 55, 'text-anchor': 'middle', class: 'sp-title'}));
 
   const layer = (view, children) => el('g', {class: 'sp-layer', 'data-view': view}, children);
   const rows = el('g', {class: 'sp-layer sp-rows', 'data-views': 'box histogram violin raincloud'},
     data.map((g, k) => el('g', {}, [el('circle', {cx: 16, cy: centre(k) - 4, r: 3.5, fill: g.color}),
-      text(g.name, {x: 25, y: centre(k), class: 'sp-label'})])));
+      text(groupName(g), {x: 25, y: centre(k), class: 'sp-label'})])));
   const boxes = layer('box', data.map((g, k) => el('path', {d: boxPath(stats[k], centre(k), 26), class: 'sp-box'})));
   const peak = peaks(data[1].values);
   const note = peak.length === 2 ? (() => {
     const [a, b] = peak.map(([bin, height]) => ({cx: x(DOMAIN[0] + (bin + 0.5) * BIN), top: floor(1) - 10 - height * STEP}));
     const y = Math.min(a.top, b.top) - 18, mid = (a.cx + b.cx) / 2;
     return [el('path', {d: `M${round(mid - 30)} ${round(y)}L${round(a.cx)} ${round(a.top - 5)}M${round(mid + 30)} ${round(y)}L${round(b.cx)} ${round(b.top - 5)}`, class: 'sp-note-line'}),
-      text('two peaks', {x: round(mid), y: round(y - 4), 'text-anchor': 'middle', class: 'sp-note'})];
+      text(t('specimen_peaks'), {x: round(mid), y: round(y - 4), 'text-anchor': 'middle', class: 'sp-note'})];
   })() : [];
   const histogram = layer('histogram', note);
   const violins = layer('violin', data.flatMap((g, k) => [
@@ -185,10 +195,10 @@ function drawFigure(data) {
     el('path', {d: `M${X0 - 10} ${cumulative(0)}V${cumulative(1)}`, class: 'sp-yaxis'}),
     ...[0, 0.5, 1].flatMap(p => [el('path', {d: `M${X0 - 15} ${round(cumulative(p))}h5`, class: 'sp-yaxis'}),
       text(String(p), {x: X0 - 19, y: round(cumulative(p)) + 4, 'text-anchor': 'end'})]),
-    text('Cumulative proportion', {x: 0, y: 0, transform: `translate(16 ${(Y0 + Y1) / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 'sp-title'}),
+    text(t('specimen_ecdf'), {x: 0, y: 0, transform: `translate(16 ${(Y0 + Y1) / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 'sp-title'}),
     ...data.map(g => el('path', {d: ecdfPath(g.values), stroke: g.color, pathLength: 1, class: 'sp-step'})),
     ...data.flatMap((g, k) => [el('circle', {cx: X0 + 12 + k * 70, cy: Y0 + 2, r: 3.5, fill: g.color}),
-      text(g.name, {x: X0 + 20 + k * 70, y: Y0 + 6, class: 'sp-label'})])]);
+      text(groupName(g), {x: X0 + 20 + k * 70, y: Y0 + 6, class: 'sp-label'})])]);
   const clouds = layer('raincloud', data.flatMap((g, k) => [
     el('path', {d: violinPath(curves[k], centre(k) - 4, 58, false), fill: g.color, stroke: g.color, class: 'sp-shape'}),
     el('path', {d: boxPath(stats[k], centre(k) + 8, 5), class: 'sp-box sp-box-thin'})]));
@@ -220,13 +230,13 @@ const ICON = {
 export function mountSpecimen(root, {reducedMotion = false} = {}) {
   const data = specimenData(), figure = drawFigure(data);
   const positions = Object.fromEntries([...VIEWS.map(v => v.id), 'start'].map(id => [id, layout(id, data)]));
-  root.innerHTML = `<div class="specimen-top"><span class="specimen-kicker">Specimen · one dataset, five formats</span>
+  root.innerHTML = `<div class="specimen-top"><span class="specimen-kicker">${t('specimen_kicker')}</span>
     <button type="button" class="specimen-toggle"></button></div>
     <div class="specimen-plot"></div>
-    <div class="specimen-steps" role="group" aria-label="Show the same data as">${VIEWS.map((v, i) =>
-      `<button type="button" data-step="${i}" aria-pressed="false"><span>${v.step}</span><span class="step-bar" aria-hidden="true"><span></span></span></button>`).join('')}</div>
-    <div class="specimen-caption"><p><strong></strong> <span></span></p><button type="button" class="text-button" data-open-format="">Explore format</button></div>
-    <p class="specimen-note">Synthetic data · 40 isolates per habitat <button type="button" class="text-button" data-specimen-csv>Download CSV</button></p>`;
+    <div class="specimen-steps" role="group" aria-label="${t('specimen_steps')}">${VIEWS.map((v, i) =>
+      `<button type="button" data-step="${i}" aria-pressed="false"><span>${t(viewCopy[v.id][0])}</span><span class="step-bar" aria-hidden="true"><span></span></span></button>`).join('')}</div>
+    <div class="specimen-caption"><p><strong></strong> <span></span></p><button type="button" class="text-button" data-open-format="">${t('specimen_explore')}</button></div>
+    <p class="specimen-note">${t('specimen_note')} <button type="button" class="text-button" data-specimen-csv>${t('specimen_csv')}</button></p>`;
   root.querySelector('.specimen-plot').append(figure.svg);
   const steps = [...root.querySelectorAll('[data-step]')], toggle = root.querySelector('.specimen-toggle');
   const caption = root.querySelector('.specimen-caption'), open = caption.querySelector('[data-open-format]');
@@ -235,8 +245,8 @@ export function mountSpecimen(root, {reducedMotion = false} = {}) {
   function setPlaying(on) {
     playing = on;
     root.classList.toggle('is-paused', !on);
-    toggle.innerHTML = `${on ? ICON.pause : ICON.play}<span>${on ? 'Pause' : 'Play'}</span>`;
-    toggle.setAttribute('aria-label', on ? 'Pause the animation' : 'Play the animation');
+    toggle.innerHTML = `${on ? ICON.pause : ICON.play}<span>${on ? t('specimen_pause') : t('specimen_play')}</span>`;
+    toggle.setAttribute('aria-label', on ? t('specimen_pause_aria') : t('specimen_play_aria'));
   }
   function show(i) {
     index = (i + VIEWS.length) % VIEWS.length;
@@ -247,11 +257,12 @@ export function mountSpecimen(root, {reducedMotion = false} = {}) {
       layer.classList.toggle('is-on', views.includes(view.id));
     }
     steps.forEach((b, j) => b.setAttribute('aria-pressed', String(j === index)));
-    caption.querySelector('strong').textContent = `${view.name}.`;
-    caption.querySelector('p span').textContent = view.text;
+    const copy = viewCopy[view.id];
+    caption.querySelector('strong').textContent = `${t(copy[1])}.`;
+    caption.querySelector('p span').textContent = t(copy[2]);
     open.dataset.openFormat = view.format;
-    open.setAttribute('aria-label', `Explore format — ${view.name.toLowerCase()}`);
-    figure.desc.textContent = `${view.name}: ${view.text}`;
+    open.setAttribute('aria-label', `${t('specimen_explore')} — ${t(copy[1])}`);
+    figure.desc.textContent = `${t(copy[1])}: ${t(copy[2])}`;
   }
 
   steps.forEach((b, i) => b.addEventListener('click', () => { if (playing) setPlaying(false); show(i); }));

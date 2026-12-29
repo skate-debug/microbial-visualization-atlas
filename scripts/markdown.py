@@ -29,7 +29,7 @@ def front_matter(text):
 
 
 def slug(text, used):
-    base = re.sub(r'[^a-z0-9]+', '-', re.sub(r'<[^>]+>', '', text).lower()).strip('-') or 'section'
+    base = re.sub(r'[^a-z0-9\u4e00-\u9fff]+', '-', re.sub(r'<[^>]+>', '', text).lower()).strip('-') or 'section'
     candidate, n = base, 2
     while candidate in used:
         candidate, n = f'{base}-{n}', n + 1

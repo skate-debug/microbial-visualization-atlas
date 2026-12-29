@@ -4,6 +4,8 @@ A library of scientific figure formats with runnable Python and R templates, and
 
 **[Open the atlas](https://skate-debug.github.io/microbial-visualization-atlas/)** · [Format library](library/README.md) · [Guides and AI skills](skills/README.md) · [Recipe catalogue](docs/visualization-catalogue.md)
 
+The website is available in English and Simplified Chinese. Use the **EN / 中文** switch in the header. The choice is stored in the browser, and `?lang=zh-CN` opens the Chinese edition.
+
 ![Research Visualization Atlas: clear figures, claims that hold](website/assets/social-card.png)
 
 **43 formats with Python and R templates · 116 biology recipes · 3 research guides · 46 sources**

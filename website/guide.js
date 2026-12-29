@@ -2,11 +2,18 @@
 // Markdown), a contents list that marks the section in view, and a bar that
 // shows how far through the guide the reader is.
 import {initHeader, initProgress} from './motion.js';
+import {initI18n, t, applyStatic, onLanguageChange, currentLang} from './i18n.js';
 
 initHeader();
-initProgress(document.querySelector('.prose'));
 
-(() => {
+function visibleArticle() {
+  return [...document.querySelectorAll('.prose')].find(el => !el.hidden) || document.querySelector('.prose');
+}
+
+initProgress(visibleArticle());
+
+async function boot() {
+  await initI18n();
   const page = location.pathname.replace(/index\.html$/, '');
   let store = null;
   try { store = window.localStorage; } catch { /* checklists still work without storage */ }
@@ -19,41 +26,48 @@ initProgress(document.querySelector('.prose'));
     toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
   };
 
-  document.querySelectorAll('ul.checklist').forEach((list, n) => {
-    const key = `atlas-checklist:${page}:${n}`;
-    let ticked = [];
-    try { ticked = JSON.parse(store?.getItem(key) || '[]'); } catch { ticked = []; }
-    const items = [...list.children];
-    items.forEach((li, i) => {
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.id = `check-${n}-${i}`;
-      box.checked = ticked.includes(i);
-      const label = document.createElement('label');
-      label.htmlFor = box.id;
-      label.append(...li.childNodes);
-      li.append(box, label);
-      box.addEventListener('change', () => {
-        const now = items.map((_, j) => j).filter(j => document.getElementById(`check-${n}-${j}`).checked);
-        try { store?.setItem(key, JSON.stringify(now)); } catch { /* not persisted */ }
+  function mountChecklists() {
+    document.querySelectorAll('ul.checklist').forEach((list, n) => {
+      if (list.dataset.ready) return;
+      list.dataset.ready = '1';
+      const lang = list.closest('[data-lang-block]')?.dataset.langBlock || 'en';
+      const key = `atlas-checklist:${page}:${lang}:${n}`;
+      let ticked = [];
+      try { ticked = JSON.parse(store?.getItem(key) || '[]'); } catch { ticked = []; }
+      const items = [...list.children];
+      items.forEach((li, i) => {
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.id = `check-${lang}-${n}-${i}`;
+        box.checked = ticked.includes(i);
+        const label = document.createElement('label');
+        label.htmlFor = box.id;
+        label.append(...li.childNodes);
+        li.append(box, label);
+        box.addEventListener('change', () => {
+          const now = items.map((_, j) => j).filter(j => document.getElementById(`check-${lang}-${n}-${j}`).checked);
+          try { store?.setItem(key, JSON.stringify(now)); } catch { /* not persisted */ }
+        });
+      });
+      const tools = document.createElement('div');
+      tools.className = 'checklist-tools';
+      tools.innerHTML = `<button type="button" class="text-button" data-copy>${t('copy_markdown')} <span aria-hidden="true">↗</span></button><button type="button" class="text-button" data-clear>${t('clear_ticks')}</button>`;
+      list.after(tools);
+      tools.querySelector('[data-copy]').addEventListener('click', async () => {
+        const text = items.map((li, i) => `- [${document.getElementById(`check-${lang}-${n}-${i}`).checked ? 'x' : ' '}] ${li.querySelector('label').textContent.trim()}`).join('\n');
+        try { await navigator.clipboard.writeText(text); toast(t('checklist_copied')); } catch { toast(t('copy_blocked')); }
+      });
+      tools.querySelector('[data-clear]').addEventListener('click', () => {
+        items.forEach((_, i) => { document.getElementById(`check-${lang}-${n}-${i}`).checked = false; });
+        try { store?.removeItem(key); } catch { /* nothing stored */ }
       });
     });
-    const tools = document.createElement('div');
-    tools.className = 'checklist-tools';
-    tools.innerHTML = '<button type="button" class="text-button" data-copy>Copy as Markdown <span aria-hidden="true">↗</span></button><button type="button" class="text-button" data-clear>Clear ticks</button>';
-    list.after(tools);
-    tools.querySelector('[data-copy]').addEventListener('click', async () => {
-      const text = items.map((li, i) => `- [${document.getElementById(`check-${n}-${i}`).checked ? 'x' : ' '}] ${li.querySelector('label').textContent.trim()}`).join('\n');
-      try { await navigator.clipboard.writeText(text); toast('Checklist copied.'); } catch { toast('Copying is blocked here; select the list instead.'); }
-    });
-    tools.querySelector('[data-clear]').addEventListener('click', () => {
-      items.forEach((_, i) => { document.getElementById(`check-${n}-${i}`).checked = false; });
-      try { store?.removeItem(key); } catch { /* nothing stored */ }
-    });
-  });
+  }
 
-  const links = new Map([...document.querySelectorAll('.guide-toc a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
-  if ('IntersectionObserver' in window && links.size) {
+  function mountToc() {
+    const toc = [...document.querySelectorAll('.guide-toc')].find(el => !el.hidden);
+    if (!toc || !('IntersectionObserver' in window)) return;
+    const links = new Map([...toc.querySelectorAll('a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -63,4 +77,20 @@ initProgress(document.querySelector('.prose'));
     }, { rootMargin: '0px 0px -75% 0px' });
     links.forEach((_, id) => { const target = document.getElementById(id); if (target) observer.observe(target); });
   }
-})();
+
+  mountChecklists();
+  mountToc();
+  onLanguageChange(() => {
+    applyStatic();
+    document.querySelectorAll('.checklist-tools [data-copy]').forEach(button => {
+      button.innerHTML = `${t('copy_markdown')} <span aria-hidden="true">↗</span>`;
+    });
+    document.querySelectorAll('.checklist-tools [data-clear]').forEach(button => {
+      button.textContent = t('clear_ticks');
+    });
+    mountToc();
+    initProgress(visibleArticle());
+  });
+}
+
+boot();

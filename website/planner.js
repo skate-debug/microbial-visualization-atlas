@@ -1,5 +1,6 @@
 import {SITE_URL} from './catalogue-core.js';
 import {escapeText as esc} from './previews.js';
+import {t, localizeFormat, localizeStructure, goalLabel, currentLang} from './i18n.js';
 
 // Each goal identifies one format and an editorial comparison from its related
 // formats. These are starting points, not statistical rankings.
@@ -75,18 +76,19 @@ export function planMarkdown(pair) {
   return lines.join('\n');
 }
 
-function panel(f) {
+function panel(raw) {
+  const f = localizeFormat(raw);
   const name = esc(f.name), id = esc(f.id);
   return `<article class="plan-option">
-    <button class="plan-preview" type="button" data-open-format="${id}" aria-label="Inspect ${name}">
-      <img src="./library/${id}/preview.svg" alt="${name} with synthetic example data">
+    <button class="plan-preview" type="button" data-open-format="${id}" aria-label="${esc(t('plan_inspect', {name: f.name}))}">
+      <img src="./library/${id}/preview.svg" alt="${esc(t('plan_alt', {name: f.name}))}">
     </button>
     <div class="plan-description">
       <h3>${name}</h3>
       <p>${esc(f.use_when)}</p>
-      <details><summary>Inputs and limits</summary><p>${esc(f.data.unit)}.</p><p>${esc(f.avoid_when)}</p></details>
-      <div class="plan-actions"><button type="button" class="button button-outline" data-open-format="${id}" aria-label="Open guide for ${name}">Open guide</button>
-      <a class="text-button" href="./downloads/formats/${id}.zip" download aria-label="Download ${name} ZIP">Download ZIP</a></div>
+      <details><summary>${t('plan_inputs')}</summary><p>${esc(f.data.unit)}.</p><p>${esc(f.avoid_when)}</p></details>
+      <div class="plan-actions"><button type="button" class="button button-outline" data-open-format="${id}" aria-label="${esc(t('plan_open_aria', {name: f.name}))}">${t('plan_open')}</button>
+      <a class="text-button" href="./downloads/formats/${id}.zip" download aria-label="${esc(t('plan_zip_aria', {name: f.name}))}">${t('download_zip')}</a></div>
     </div>
   </article>`;
 }
@@ -96,35 +98,36 @@ export function mountPlanner(root, formats, structures, {download, toast}) {
   const shape = get('plan-structure'), goal = get('plan-goal'), compare = get('plan-compare');
   const options = (items, label = f => f.name) => items.map(f =>
     `<option value="${esc(f.id)}">${esc(label(f))}</option>`).join('');
-  shape.innerHTML = options(structures);
-  const byName = [...formats].sort((a,b) => a.name.localeCompare(b.name));
+  const byName = [...formats].sort((a,b) => localizeFormat(a).name.localeCompare(localizeFormat(b).name, currentLang()==='zh-CN'?'zh-CN':'en'));
   let pair;
 
   function draw(primary, comparison) {
     pair = planPair(formats, primary, comparison);
     const [a, b] = pair;
+    shape.innerHTML = options(structures, s => localizeStructure(s).name);
     shape.value = a.structure;
     const choices = formats.filter(f => f.structure === a.structure);
-    goal.innerHTML = options(choices, f => goals[f.id][0]);
+    goal.innerHTML = options(choices, f => goalLabel(f.id, goals[f.id][0]));
     goal.value = a.id;
     goal.disabled = choices.length === 1;
     const related = byName.filter(f => a.related.includes(f.id));
     const rest = byName.filter(f => f !== a && !related.includes(f));
-    compare.innerHTML = `<optgroup label="Related formats">${options(related)}</optgroup>
-      <optgroup label="Other formats">${options(rest)}</optgroup>`;
+    compare.innerHTML = `<optgroup label="${t('plan_related')}">${options(related, f => localizeFormat(f).name)}</optgroup>
+      <optgroup label="${t('plan_other')}">${options(rest, f => localizeFormat(f).name)}</optgroup>`;
     compare.value = b.id;
     for (const control of [shape,goal,compare]) {
       const display = control.nextElementSibling;
       if (display) display.textContent = control.selectedOptions[0].textContent;
     }
     get('plan-results').innerHTML = pair.map(panel).join('');
-    get('plan-status').textContent = `Comparing ${a.name} and ${b.name}.`;
+    get('plan-status').textContent = t('plan_comparing', {a: localizeFormat(a).name, b: localizeFormat(b).name});
   }
   function select(primary, comparison, {push=false}={}) {
     draw(primary, comparison);
     const url = new URL(location.href);
     url.searchParams.set('plan', pair[0].id);
     url.searchParams.set('compare', pair[1].id);
+    if (currentLang()==='zh-CN') url.searchParams.set('lang','zh-CN');
     url.hash = 'planner';
     history[push ? 'pushState' : 'replaceState']({}, '', url);
   }
@@ -141,10 +144,10 @@ export function mountPlanner(root, formats, structures, {download, toast}) {
     const url = planURL(pair, location.href);
     try {
       await navigator.clipboard.writeText(url);
-      toast('Comparison link copied.');
+      toast(t('plan_copied'));
     } catch {
       select(...pair.map(f => f.id));
-      toast('Copy the comparison link from the address bar.');
+      toast(t('plan_copy_bar'));
     }
   });
   restore();

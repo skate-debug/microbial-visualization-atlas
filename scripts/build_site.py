@@ -117,13 +117,40 @@ GUIDE_ICONS = {
 }
 
 
+GUIDE_ZH = {
+    'assess': {
+        'heading': '选择数据能够承担的问题',
+        'lead': '一套可注明日期、可重复运行的选题程序：设计允许什么、按明确标准给候选问题评分、稳健性检验、为每一项你将声称的“空白”做检索、优先权核对，以及对投稿去向的如实判断。',
+        'verb': '选题',
+        'title': '学术评估',
+        'card': '判断数据能够承担哪个问题，严格检验它，并核对该问题是否已有人先做。'
+    },
+    'visualize': {
+        'heading': '承载论证的图',
+        'lead': '如何设计、修改和审核发表用图：每个面板一个问题，按数据结构选择编码，不重复面板，并且每个绘出的数值都能追溯到源表。可与格式库及其模板一起使用。',
+        'verb': '作图',
+        'title': '科研可视化',
+        'card': '按数据形态选择编码，做成紧凑面板，并导出完整的源数据。'
+    },
+    'write': {
+        'heading': '每项论断都追溯到证据',
+        'lead': '如何起草和修改稿件，使每一句话都依据项目记录或已核实的来源，方法可以复现，结果与最终图一致，并且引文对照其所支持的段落核对。',
+        'verb': '写作',
+        'title': '科学写作',
+        'card': '区分发现与解释，核对每一条引文，并使结果与图保持一致。'
+    }
+}
+
+
 def guide_cards(site):
     cards = []
-    for i, g in enumerate(site['guides']):
-        paths = GUIDE_ICONS.get(g['path'], '').replace('/>', ' pathLength="1"/>')
-        icon = (f'<svg class="guide-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{paths}</svg>'
-                if paths else '')
-        cards.append(f'''        <a class="guide-card" href="./{g['path']}/" data-reveal style="--reveal-delay:{i * 0.09:.2f}s"><div class="guide-card-top"><span class="guide-card-number">{g['number']}</span><span class="guide-card-verb">{icon}{escape(g['verb'])}</span></div><h3>{g['heading']}</h3><p>{escape(g['card'])}</p><span class="guide-card-link">Read the {escape(g['title'].lower())} guide</span></a>''')
+    for g in site['guides']:
+        cards.append(
+            f'''        <a class="guide-card" href="./{g['path']}/"><div class="guide-card-top"><span class="guide-card-number">{g['number']}</span><span class="guide-card-verb" data-i18n="nav_{g['path']}">{escape(g['verb'])}</span></div>'''
+            f'''<h3 data-lang-block="en">{escape(g['heading'])}</h3><h3 data-lang-block="zh-CN" hidden>{escape(GUIDE_ZH[g['path']]['heading'])}</h3>'''
+            f'''<p data-lang-block="en">{escape(g['card'])}</p><p data-lang-block="zh-CN" hidden>{escape(GUIDE_ZH[g['path']]['card'])}</p>'''
+            f'''<span class="guide-card-link" data-i18n="guide_read_{g['path']}">Read the {escape(g['title'].lower())} guide</span></a>'''
+        )
     return '\n'.join(cards)
 
 
@@ -131,51 +158,88 @@ def mark_checklists(html):
     """Give the first list after a final-audit heading the checklist class."""
     def repl(m):
         return m.group(1) + m.group(2).replace('<ul>', '<ul class="checklist">', 1)
-    return re.sub(r'(<h2 id="[^"]+">(?:Final audit|Final review|Final audit and delivery)</h2>)(.*?<ul>)', repl, html, flags=re.S)
+    return re.sub(
+        r'(<h2 id="[^"]+">(?:Final audit|Final review|Final audit and delivery|最终审核|最终复核|最终审核与交付|最终检查)</h2>)(.*?<ul>)',
+        repl, html, flags=re.S)
 
 
-def guide_page(g, site, values):
-    folder = ROOT / 'skills' / g['skill']
-    meta, body = front_matter((folder / 'SKILL.md').read_text(encoding='utf-8'))
+def prefix_ids(html, prefix):
+    def add(value):
+        return value if value.startswith(prefix) else prefix + value
+    html = re.sub(r'\sid="([^"]+)"', lambda m: f' id="{add(m.group(1))}"', html)
+    html = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{add(m.group(1))}"', html)
+    html = re.sub(r'aria-labelledby="([^"]+)"', lambda m: f'aria-labelledby="{add(m.group(1))}"', html)
+    return html
+
+
+def render_guide_body(folder, site, skill, *, zh=False):
+    source = folder
+    if zh:
+        translated = ROOT / 'i18n/zh-CN/guides' / skill
+        if (translated / 'SKILL.md').is_file():
+            source = translated
+    meta, body = front_matter((source / 'SKILL.md').read_text(encoding='utf-8'))
     body = re.sub(r'^# .*\n', '', body, count=1)
     ref_files = sorted((folder / 'references').glob('*.md'))
     linked = re.findall(r'\]\(references/([\w-]+)\.md\)', body)
-    ordered = [folder / 'references' / f'{n}.md' for n in dict.fromkeys(linked) if (folder / 'references' / f'{n}.md').exists()]
-    ordered += [p for p in ref_files if p not in ordered]
-    repo_base = f"{site['repo_url']}/blob/main/skills/{g['skill']}/"
+    ordered_names = [n for n in dict.fromkeys(linked) if (folder / 'references' / f'{n}.md').exists()]
+    ordered_names += [p.stem for p in ref_files if p.stem not in ordered_names]
+    repo_base = f"{site['repo_url']}/blob/main/skills/{skill}/"
+    prefix = 'zh-' if zh else ''
 
     def link_map(href):
         m = re.match(r'^(?:\.\./)?(?:references/)?([\w-]+)\.md(#.*)?$', href)
         if m and (folder / 'references' / f'{m.group(1)}.md').exists():
-            return f'#ref-{m.group(1)}'
+            return f'#{prefix}ref-{m.group(1)}'
         if href.startswith(site['site_url']):
-            return '../' + href[len(site['site_url']):]   # keep links to the atlas inside the site
+            return '../' + href[len(site['site_url']):]
         if href.startswith(('http://', 'https://', '#', 'mailto:')):
             return href
         return repo_base + href
 
-    used = {f'ref-{p.stem}' for p in ordered}
+    used = {f'{prefix}ref-{name}' for name in ordered_names}
     main_html, heads = render(body, link_map, used_ids=used)
+    if zh:
+        main_html = prefix_ids(main_html, 'zh-')
+        heads = [(level, f'zh-{hid}', text) for level, hid, text in heads]
     toc = ['<ol>'] + [f'<li><a href="#{hid}">{escape(text)}</a></li>' for level, hid, text in heads if level == 2]
     sections = []
-    if ordered:
-        toc.append('<li class="toc-group">References</li>')
-    for p in ordered:
-        _, text = front_matter(p.read_text(encoding='utf-8'))
+    if ordered_names:
+        toc.append(f'<li class="toc-group">{"参考文献" if zh else "References"}</li>')
+    for name in ordered_names:
+        path = (source / 'references' / f'{name}.md') if zh and (source / 'references' / f'{name}.md').is_file() else folder / 'references' / f'{name}.md'
+        _, text = front_matter(path.read_text(encoding='utf-8'))
         title_match = re.match(r'^# (.*)\n', text)
-        title = title_match.group(1) if title_match else p.stem.replace('-', ' ').capitalize()
+        title = title_match.group(1) if title_match else name.replace('-', ' ').capitalize()
         text = text[title_match.end():] if title_match else text
         ref_html, _ = render(text, link_map, heading_offset=1, used_ids=used)
-        sections.append(f'<section class="reference-section" id="ref-{p.stem}" aria-labelledby="ref-{p.stem}-title"><p class="reference-label">Reference</p><h2 id="ref-{p.stem}-title">{escape(title)}</h2>\n{ref_html}\n</section>')
-        toc.append(f'<li><a href="#ref-{p.stem}">{escape(title)}</a></li>')
+        if zh:
+            ref_html = prefix_ids(ref_html, 'zh-')
+        sections.append(
+            f'<section class="reference-section" id="{prefix}ref-{name}" aria-labelledby="{prefix}ref-{name}-title">'
+            f'<p class="reference-label">{"参考文献" if zh else "Reference"}</p>'
+            f'<h2 id="{prefix}ref-{name}-title">{escape(title)}</h2>\n{ref_html}\n</section>'
+        )
+        toc.append(f'<li><a href="#{prefix}ref-{name}">{escape(title)}</a></li>')
     toc.append('</ol>')
-    siblings = [f'<a href="../{o["path"]}/">{escape(o["verb"])}: {escape(o["title"].lower())}</a>' for o in site['guides'] if o is not g]
-    siblings.append('<a href="../#library">The format library</a>')
+    return meta, mark_checklists(main_html) + '\n' + '\n'.join(sections), '\n        '.join(toc)
+
+
+def guide_page(g, site, values):
+    folder = ROOT / 'skills' / g['skill']
+    meta, body, toc = render_guide_body(folder, site, g['skill'])
+    _, body_zh, toc_zh = render_guide_body(folder, site, g['skill'], zh=True)
+    zh = GUIDE_ZH[g['path']]
+    siblings = [f'<a href="../{o["path"]}/"><span data-lang-block="en">{escape(o["verb"])}: {escape(o["title"].lower())}</span><span data-lang-block="zh-CN" hidden>{escape(GUIDE_ZH[o["path"]]["verb"])}：{escape(GUIDE_ZH[o["path"]]["title"])}</span></a>' for o in site['guides'] if o is not g]
+    siblings.append('<a href="../#library" data-i18n="guide_library">The format library</a>')
     template = (SOURCE / 'templates/guide.html').read_text(encoding='utf-8')
     html = page(template, {**values, 'root': '../', 'title': g['title'], 'description': escape(meta.get('description', g['lead']), quote=True),
-                           'canonical': f"{site['site_url']}{g['path']}/", 'number': g['number'], 'verb_upper': g['verb'].upper(),
-                           'heading': g['heading'], 'lead': escape(g['lead']), 'skill': g['skill'], 'toc': '\n        '.join(toc),
-                           'body': mark_checklists(main_html) + '\n' + '\n'.join(sections), 'siblings': ''.join(siblings)}, current=g['path'])
+                           'canonical': f"{site['site_url']}{g['path']}/", 'number': g['number'], 'verb': g['verb'],
+                           'verb_zh': zh['verb'], 'title_zh': zh['title'],
+                           'heading': escape(g['heading'], quote=True), 'heading_zh': escape(zh['heading'], quote=True),
+                           'lead': escape(g['lead']), 'lead_zh': escape(zh['lead']), 'skill': g['skill'],
+                           'toc': toc, 'toc_zh': toc_zh, 'body': body, 'body_zh': body_zh,
+                           'siblings': ''.join(siblings)}, current=g['path'])
     return html
 
 
@@ -222,6 +286,21 @@ def publish_format(f, site):
             add(name, (ROOT / name).read_bytes())
 
 
+def write_i18n_pack():
+    """Merge UI strings with catalogue translations into one browser pack."""
+    pack = json.loads((ROOT / 'data' / 'i18n.zh-CN.json').read_text(encoding='utf-8'))
+    folder = ROOT / 'i18n' / 'zh-CN'
+    for name in ('formats.json', 'recipes.json', 'references.json'):
+        path = folder / name
+        if path.is_file():
+            extra = json.loads(path.read_text(encoding='utf-8'))
+            if name == 'references.json':
+                pack['references'] = extra
+            else:
+                pack.update(extra)
+    (DEST / 'data' / 'i18n.zh-CN.json').write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 def version_assets():
     """Use one deterministic version for pages, ES modules and their data."""
     pages = sorted(DEST.rglob('*.html'))
@@ -250,6 +329,7 @@ def build():
         shutil.rmtree(DEST)
     shutil.copytree(SOURCE, DEST, ignore=shutil.ignore_patterns('partials', 'templates', '.DS_Store'))
     shutil.copytree(ROOT / 'data', DEST / 'data', ignore=shutil.ignore_patterns('.DS_Store'))
+    write_i18n_pack()
     for f in library['formats']:
         publish_format(f, site)
     shutil.copy2(ROOT / 'library/README.md', DEST / 'library')

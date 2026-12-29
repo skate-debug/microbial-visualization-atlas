@@ -2,8 +2,8 @@
   "name": "Research Visualization Atlas",
   "brand": "Research",
   "brand_sub": "Visualization Atlas",
-  "tagline": "Clear figures. Claims that hold.",
-  "description": "A library of scientific figure formats with runnable Python and R templates, and three guides for assessing a research question, designing figures and writing the paper. Built from environmental biology, useful across STEM.",
+  "tagline": "Figure formats, templates and research guides.",
+  "description": "A catalogue of scientific figure formats with runnable Python and R templates, and three guides for assessing a research question, designing figures and writing the paper. Built from environmental biology, useful across STEM.",
   "site_url": "https://skate-debug.github.io/microbial-visualization-atlas/",
   "repo_url": "https://github.com/skate-debug/microbial-visualization-atlas",
   "edition": "Edition 03",
@@ -14,7 +14,7 @@
       "number": "01",
       "verb": "Assess",
       "title": "Academic assessment",
-      "heading": "Choose a question <em>the data can carry.</em>",
+      "heading": "Choose a question the data can carry",
       "lead": "A dated, rerunnable procedure for choosing a paper's question: what the design allows, candidates rated on explicit criteria, robustness tests, searches for every absence you will claim, priority checks and an honest venue verdict.",
       "card": "Decide which question your data can carry, test it hard, and check who got there first."
     },
@@ -24,7 +24,7 @@
       "number": "02",
       "verb": "Visualize",
       "title": "Research visualization",
-      "heading": "Figures that <em>carry the argument.</em>",
+      "heading": "Figures that carry the argument",
       "lead": "How to design, revise and audit publication figures: one question per panel, encodings chosen by the structure of the data, no repeated panels, and every plotted value traceable to a source table. Pair it with the format library and its templates.",
       "card": "Choose encodings by the shape of the data, build compact panels, and export with complete source data."
     },
@@ -34,7 +34,7 @@
       "number": "03",
       "verb": "Write",
       "title": "Scientific writing",
-      "heading": "Every claim, <em>traced to its evidence.</em>",
+      "heading": "Every claim traced to its evidence",
       "lead": "How to draft and revise a manuscript so that each statement rests on the project record or a verified source, Methods can be reproduced, Results match the final figures, and citations are checked against the passage that supports them.",
       "card": "Separate findings from interpretation, verify every citation, and keep Results in step with the figures."
     }

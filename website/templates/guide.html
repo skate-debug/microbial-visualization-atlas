@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-language="en" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,35 +15,57 @@
   <link rel="stylesheet" href="{{root}}assets/fonts.css">
   <link rel="stylesheet" href="{{root}}style.css">
   <link rel="stylesheet" href="{{root}}atlas.css">
-  <title>{{title}} · {{name}}</title>
+  <title data-title-en="{{title}} · {{name}}" data-title-zh="{{title_zh}} · 科研可视化图谱">{{title}} · {{name}}</title>
+  <script>
+    (() => {
+      const allowed = new Set(["en", "zh-CN"]);
+      const query = new URLSearchParams(location.search).get("lang");
+      let language = allowed.has(query) ? query : "";
+      try {
+        const saved = localStorage.getItem("atlas-language");
+        if (!language && allowed.has(saved)) language = saved;
+      } catch (_) {}
+      if (!language) language = navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
+      document.documentElement.lang = language;
+      document.documentElement.dataset.language = language;
+    })();
+  </script>
 </head>
 <body class="guide-page">
-  <a class="skip-link" href="#guide">Skip to the guide</a>
+  <a class="skip-link" href="#guide" data-i18n="skip_guide">Skip to the guide</a>
   <div class="read-progress" aria-hidden="true"><span></span></div>
 <!--#header-->
   <main id="guide">
     <section class="guide-hero section-shell" aria-labelledby="guide-title">
       <div class="guide-hero-copy">
-        <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> GUIDE {{number}} / {{verb_upper}}</div>
-        <h1 id="guide-title">{{heading}}</h1>
-        <p class="guide-lead">{{lead}}</p>
-        <div class="hero-actions"><a class="button button-primary" href="{{root}}downloads/skills/{{skill}}.zip" download>Download as an AI skill</a><a class="text-button" href="{{repo_url}}/tree/main/skills/{{skill}}" target="_blank" rel="noopener noreferrer">Source on GitHub</a></div>
+        <div class="eyebrow"><span data-lang-block="en">{{number}} · {{verb}}</span><span data-lang-block="zh-CN" hidden>{{number}} · {{verb_zh}}</span></div>
+        <h1 id="guide-title" data-heading-en="{{heading}}" data-heading-zh="{{heading_zh}}">{{heading}}</h1>
+        <p class="guide-lead" data-lead-en="{{lead}}" data-lead-zh="{{lead_zh}}">{{lead}}</p>
+        <div class="hero-actions"><a class="button button-primary" href="{{root}}downloads/skills/{{skill}}.zip" download data-i18n="guide_download">Download as an AI skill</a><a class="text-button" href="{{repo_url}}/tree/main/skills/{{skill}}" target="_blank" rel="noopener noreferrer" data-i18n="guide_source">Source on GitHub</a></div>
       </div>
-      <aside class="guide-use" aria-label="How to use this guide">
-        <h2>Two ways to use it</h2>
-        <div><h3>Read it yourself</h3><p>Work through the sections in order, or jump to a reference from the contents. The final checklist can be ticked and copied.</p></div>
-        <div><h3>Give it to an AI assistant</h3><p>Unzip the download into <code>~/.claude/skills/</code> for Claude Code, or the skills folder of any assistant that reads <code>SKILL.md</code> files. Keep the folder whole so its references resolve.</p></div>
-        <nav class="guide-siblings" aria-label="Other guides">{{siblings}}</nav>
+      <aside class="guide-use" aria-label="How to use this guide" data-i18n-aria="guide_use">
+        <h2 data-i18n="guide_use">How to use this guide</h2>
+        <div><h3 data-i18n="guide_read">Read it here</h3><p data-i18n="guide_read_lead">Work through the sections in order, or jump from the contents. The final checklist can be ticked and copied.</p></div>
+        <div><h3 data-i18n="guide_skill">Install it as a skill</h3><p data-i18n="guide_skill_lead">Unzip the download into ~/.claude/skills/ for Claude Code, or the skills folder of any assistant that reads SKILL.md files. Keep the folder whole so its references resolve.</p></div>
+        <nav class="guide-siblings" aria-label="Other guides" data-i18n-aria="guide_other">{{siblings}}</nav>
       </aside>
     </section>
     <div class="guide-layout section-shell">
-      <nav class="guide-toc" aria-label="On this page">
-        <p class="guide-toc-title">On this page</p>
+      <nav class="guide-toc" aria-label="On this page" data-i18n-aria="guide_toc" data-lang-block="en">
+        <p class="guide-toc-title" data-i18n="guide_toc">On this page</p>
         {{toc}}
       </nav>
-      <article class="prose">
+      <nav class="guide-toc" aria-label="本页目录" data-lang-block="zh-CN" hidden>
+        <p class="guide-toc-title">本页目录</p>
+        {{toc_zh}}
+      </nav>
+      <article class="prose" data-lang-block="en">
 {{body}}
         <p class="guide-provenance">This guide is the text of the <code>{{skill}}</code> skill, published unchanged from <a href="{{repo_url}}/tree/main/skills/{{skill}}" target="_blank" rel="noopener noreferrer">its source</a>. It supplies procedure, not evidence: results, references and decisions come from your project.</p>
+      </article>
+      <article class="prose" data-lang-block="zh-CN" hidden>
+{{body_zh}}
+        <p class="guide-provenance">本指南是 <code>{{skill}}</code> 技能的中文译文，供网站阅读。技能下载仍为英文原文，来源见 <a href="{{repo_url}}/tree/main/skills/{{skill}}" target="_blank" rel="noopener noreferrer">GitHub</a>。它提供工作程序，而不是证据：结果、文献和决定来自你的项目。</p>
       </article>
     </div>
   </main>
