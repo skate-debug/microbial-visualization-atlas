@@ -1,4 +1,35 @@
 /* Shared legibility and responsive layout for the atlas and its guides. */
+:root {
+  --sans: 'DM Sans', 'Noto Sans SC', 'PingFang SC', 'Source Han Sans SC', 'Microsoft YaHei', Arial, sans-serif;
+  --serif: 'Instrument Serif', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', Georgia, serif;
+}
+html[data-language="zh-CN"] { --serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'Instrument Serif', Georgia, serif; }
+html[data-language="zh-CN"] .eyebrow,
+html[data-language="zh-CN"] .specimen-kicker,
+html[data-language="zh-CN"] .card-eyebrow,
+html[data-language="zh-CN"] .guide-card-top { letter-spacing: 0.04em; text-transform: none; }
+.header-tools { display: flex; align-items: center; gap: 16px; }
+.language-switch { display: inline-flex; border: 1px solid var(--line); background: #fffefa; }
+.language-switch button { min-width: 42px; padding: 6px 9px; font-size: 13px; color: var(--muted); }
+.language-switch button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.data-table code { white-space: nowrap; }
+.view-name { overflow-wrap: anywhere; }
+.hero { min-height: 0; }
+.hero h1, .guide-hero h1 { font-size: clamp(36px, 4.4vw, 56px); letter-spacing: -0.8px; line-height: 1.12; margin: 14px 0 16px; }
+.hero-copy > *, .hero .hero-art { animation: none; }
+.section-heading h2, .reading-intro h2, .about-title h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.4px; }
+.guide-card { min-height: 0; }
+.guide-card:hover { transform: none; box-shadow: none; }
+.guide-card-number { font-size: 22px; }
+.collection-card { background: #fffefa; border: 1px solid var(--line); }
+.collection-card h3 { font-size: 28px; }
+.about-section { background: #eef3ea; color: var(--ink); }
+.about-section .eyebrow, .about-title h2, .about-title > p, .evidence-guide p, .evidence-guide h3 { color: inherit; }
+.about-title > p, .evidence-guide p { color: var(--muted); }
+.evidence-number { color: var(--green); }
+.evidence-guide article { border-bottom-color: var(--line); }
+.art-grid { display: none; }
+
 [hidden] { display: none !important }
 .site-header nav { font-size: 14px; gap: clamp(16px, 2.1vw, 30px) }
 .site-header a { white-space: nowrap }
@@ -152,6 +183,8 @@
   .section-heading>p { max-width: 22em }
 }
 @media (max-width: 700px) {
+  .header-tools { justify-self: end; }
+  .site-header { grid-template-columns: 1fr auto; }
   .site-header nav { gap: 5px 12px; flex-wrap: wrap; font-size: 14px }
   .hero { grid-template-columns: minmax(0,1fr); gap: 12px; padding-block: 36px 24px }
   .hero .eyebrow { font-size: 12px; letter-spacing: 1px }
@@ -186,6 +219,7 @@
   .site-footer { padding-bottom: 24px }
 }
 @media (max-width: 540px) {
+  .view-switch { grid-template-columns: minmax(0,1fr); }
   .gallery { grid-template-columns: minmax(0,1fr) }
   .site-header nav { display: grid; grid-template-columns: repeat(3,auto); gap: 4px 8px }
   .site-header nav a { padding-block: 6px }

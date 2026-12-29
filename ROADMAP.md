@@ -54,4 +54,4 @@ Recipes for other fields, each built from library formats and carrying evidence 
 - Optionally, renaming the repository to match the project's name; this would move the site's address.
 - Versioned releases with a changelog.
 - Dark mode, and an accessibility review of the previews' alternative text.
-- Optionally, a Simplified Chinese edition, as the Earth and Ocean Evidence Atlas has.
+- A Simplified Chinese edition of the public website, with an EN / 中文 switch modeled on the Earth and Ocean Evidence Atlas.

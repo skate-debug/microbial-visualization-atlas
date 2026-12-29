@@ -31,6 +31,7 @@ jobs:
           node --check website/motion.js
           node --check website/planner.js
           node --check website/caption.js
+          node --check website/i18n.js
           npm test
       - name: Check generated documents are current
         run: python3 scripts/build_docs.py --check

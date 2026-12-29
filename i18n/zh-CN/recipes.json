@@ -1,0 +1,991 @@
+{
+  "families": {
+    "Study design and geography": "研究设计与地理",
+    "Sampling, diversity and distributions": "采样、多样性与分布",
+    "Composition, occurrence and set membership": "组成、出现与集合隶属",
+    "Ordination and environmental gradients": "排序与环境梯度",
+    "Effects, differential abundance and associations": "效应、差异丰度与关联",
+    "Time series and disturbance dynamics": "时间序列与扰动动态",
+    "Taxonomy, phylogeny and evolution": "分类、系统发育与演化",
+    "Comparative and population genomics": "比较基因组学与群体基因组学",
+    "Viromes, hosts and mobile genetic elements": "病毒组、宿主与可移动遗传元件",
+    "Ecological networks and relational structure": "生态网络与关系结构",
+    "Function, metabolism and biogeochemistry": "功能、代谢与生物地球化学",
+    "Multi-omics integration": "多组学整合",
+    "Microscopy, spatial ecology and single cells": "显微成像、空间生态学与单细胞",
+    "Prediction and machine-learning assessment": "预测与机器学习评估",
+    "Ecological assembly and mechanistic models": "生态群落构建与机制模型",
+    "Data quality, uncertainty and robustness": "数据质量、不确定性与稳健性"
+  },
+  "categories": {
+    "GEO": "研究设计与地理",
+    "DIV": "多样性与分布",
+    "COM": "组成与隶属",
+    "ORD": "排序与梯度",
+    "EFF": "效应与关联",
+    "TIM": "时间与扰动",
+    "PHY": "系统发育与演化",
+    "GEN": "比较基因组学",
+    "VIR": "病毒组与宿主",
+    "NET": "生态网络",
+    "FUN": "功能与生物地球化学",
+    "MUL": "多组学",
+    "IMG": "空间生态学与成像",
+    "ML": "预测与模型",
+    "ECO": "生态群落构建",
+    "QC": "质量与稳健性"
+  },
+  "evidence": {
+    "direct": "已核验示例",
+    "adaptation": "改编自研究",
+    "proposal": "项目可能性"
+  },
+  "collections": {
+    "starter": {
+      "title": "你的前十二个视图",
+      "description": "一套聚焦的入门组合，从群落格局到基因组与生态背景。"
+    },
+    "communities": {
+      "title": "群落与地点",
+      "description": "八个互补视图，涵盖多样性、组成、地理与环境梯度。"
+    },
+    "genomes": {
+      "title": "基因组叙事",
+      "description": "八种将演化关系、基因组组织与功能潜力联系起来的方式。"
+    },
+    "connections": {
+      "title": "关联系统",
+      "description": "八个关于生态关联、代谢过程、空间与时间的视图。"
+    }
+  },
+  "recipes": {
+    "GEO01": {
+      "family": "研究设计与地理",
+      "name": "采样位置图",
+      "question": "群落是在哪里采样的？",
+      "minimum_data": "坐标、样点编号、生境与采样强度",
+      "design_tip": "低调底图、有意义的定位插图、稳定的生境颜色",
+      "interpretation_limit": "投影与符号面积很重要；采样密度不等于生物多样性"
+    },
+    "GEO02": {
+      "family": "研究设计与地理",
+      "name": "环境栅格与采样叠加图",
+      "question": "设计覆盖了哪些梯度？",
+      "minimum_data": "地理配准的环境栅格与样本坐标",
+      "design_tip": "浅色连续背景配清晰可读的样点标记",
+      "interpretation_limit": "使栅格日期、空间分辨率和坐标系与采样相匹配"
+    },
+    "GEO03": {
+      "family": "研究设计与地理",
+      "name": "预测分布图及不确定性配图",
+      "question": "分类单元、功能或多样性指标被预测出现在何处？",
+      "minimum_data": "拟合的空间预测、不确定性与训练位置",
+      "design_tip": "预测图与不确定性图对齐，并共享地理范围",
+      "interpretation_limit": "外推与空间验证必须可见；预测不是测量"
+    },
+    "GEO04": {
+      "family": "研究设计与地理",
+      "name": "分面地理图",
+      "question": "季节、深度或分类单元在地理上如何不同？",
+      "minimum_data": "若干组可比较的制图数值",
+      "design_tip": "在小多图之间复用范围、投影与比例尺",
+      "interpretation_limit": "各自独立的颜色范围可能制造出表面上的差异"
+    },
+    "GEO05": {
+      "family": "研究设计与地理",
+      "name": "深度或样带剖面",
+      "question": "丰度如何在沉积物、土壤或水体中变化？",
+      "minimum_data": "深度或距离、观测值、单位与重复编号",
+      "design_tip": "深度向下；对齐微生物与化学剖面",
+      "interpretation_limit": "不要把无关样点连成连续轨迹"
+    },
+    "GEO06": {
+      "family": "研究设计与地理",
+      "name": "距离–深度剖面或等值线图",
+      "question": "沿样带的地下热点位于何处？",
+      "minimum_data": "空间分辨的深度剖面与采样支撑",
+      "design_tip": "在剖面上叠加实测位置",
+      "interpretation_limit": "平滑插值可能暗示稀疏样本之间并不受支持的结构"
+    },
+    "GEO07": {
+      "family": "研究设计与地理",
+      "name": "实验设计示意图",
+      "question": "样点、处理与重复样本如何关联？",
+      "minimum_data": "实际分配、层级与采样时间安排",
+      "design_tip": "用简洁标签展示嵌套与重复",
+      "interpretation_limit": "除非明确界定，图示几何并不编码样本数量"
+    },
+    "GEO08": {
+      "family": "研究设计与地理",
+      "name": "分析依赖工作流",
+      "question": "哪些测量支撑每一项结果？",
+      "minimum_data": "真实的输入、变换与输出依赖关系",
+      "design_tip": "使用紧凑的分支路径与一致的数据图形符号",
+      "interpretation_limit": "箭头必须表示依赖关系；区分实验步骤与计算步骤"
+    },
+    "DIV01": {
+      "family": "采样、多样性与分布",
+      "name": "带观测点的箱线图",
+      "question": "α多样性在不同生境之间如何变化？",
+      "minimum_data": "每个样本的指标、分组与生物学重复",
+      "design_tip": "叠加克制的原始点，并显示各组样本量",
+      "interpretation_limit": "定义须线；许多技术重复并不增加生物学样本量n"
+    },
+    "DIV02": {
+      "family": "采样、多样性与分布",
+      "name": "小提琴图或豆荚图",
+      "question": "分布是否偏斜或多峰？",
+      "minimum_data": "每组有足够的独立观测",
+      "design_tip": "对齐密度形状，并加入中位数与观测点",
+      "interpretation_limit": "核带宽可能在小样本中制造出表面上的峰"
+    },
+    "DIV03": {
+      "family": "采样、多样性与分布",
+      "name": "雨云图",
+      "question": "分布、观测与集中趋势如何相互印证？",
+      "minimum_data": "每个单元的数值与分组编号",
+      "design_tip": "结合半密度、点与紧凑的区间汇总",
+      "interpretation_limit": "样本量n很小时密度不可靠；需说明区间含义"
+    },
+    "DIV04": {
+      "family": "采样、多样性与分布",
+      "name": "山脊分布图",
+      "question": "分布如何在许多有序分组间移动？",
+      "minimum_data": "重复的可比较测量与有序分组",
+      "design_tip": "使用共同坐标轴与适度重叠",
+      "interpretation_limit": "按山脊分别归一化会掩盖样本量差异"
+    },
+    "DIV05": {
+      "family": "采样、多样性与分布",
+      "name": "经验累积分布函数",
+      "question": "有多大比例的样本低于某一阈值？",
+      "minimum_data": "个体数值，包括符合条件的零值",
+      "design_tip": "标注选定阈值，并直接标注分组",
+      "interpretation_limit": "区分删失与缺失数据和实测零值"
+    },
+    "DIV06": {
+      "family": "采样、多样性与分布",
+      "name": "直方图或密度叠加图",
+      "question": "某一测量的大小或离散程度如何？",
+      "minimum_data": "重叠群长度、细胞大小或其他按单元的数值",
+      "design_tip": "使用共同分箱，并在需要时使用清晰的对数尺度",
+      "interpretation_limit": "结论不应依赖于方便选取的分箱宽度"
+    },
+    "DIV07": {
+      "family": "采样、多样性与分布",
+      "name": "等级–丰度曲线",
+      "question": "群落是否由少数种群主导？",
+      "minimum_data": "可比较的丰度估计与分类单元等级",
+      "design_tip": "用一致的坐标轴强调优势度与尾部形状",
+      "interpretation_limit": "相对丰度与绝对丰度回答不同的问题"
+    },
+    "DIV08": {
+      "family": "采样、多样性与分布",
+      "name": "稀疏化或累积曲线",
+      "question": "进一步采样还能揭示多少多样性？",
+      "minimum_data": "计数数据或发现历史、采样强度与重采样结果",
+      "design_tip": "显示已观测的采样强度、不确定性以及任何外推边界",
+      "interpretation_limit": "区分基于样本与基于读段的采样强度；不要把饱和等同于完整采样"
+    },
+    "DIV09": {
+      "family": "采样、多样性与分布",
+      "name": "Hill多样性剖面",
+      "question": "分组排序是否取决于对稀有分类单元的敏感程度？",
+      "minimum_data": "跨阶数q的多样性估计及其不确定性",
+      "design_tip": "在共享坐标轴上绘制跨q的有效多样性",
+      "interpretation_limit": "丰富度、由Shannon导出与由Simpson导出的度量需要相容的估计"
+    },
+    "COM01": {
+      "family": "组成、出现与集合隶属",
+      "name": "有序堆叠丰度条形图",
+      "question": "哪些优势分类单元或功能刻画了样本？",
+      "minimum_data": "分类单元×样本丰度，并有明确的分母",
+      "design_tip": "保持类别顺序稳定，并透明地合并长尾",
+      "interpretation_limit": "相对增加不一定意味着绝对增长；中间区段难以比较"
+    },
+    "COM02": {
+      "family": "组成、出现与集合隶属",
+      "name": "带注释的丰度热图",
+      "question": "哪些分类单元在环境分组间共变？",
+      "minimum_data": "变换后的特征矩阵、样本元数据与声明的排序",
+      "design_tip": "加入紧凑的元数据轨道与可读的连续色标",
+      "interpretation_limit": "按行z分数会抹去分类单元之间的丰度差异；零值需要明确处理"
+    },
+    "COM03": {
+      "family": "组成、出现与集合隶属",
+      "name": "丰度–流行度点阵图",
+      "question": "哪些分类单元丰度高且被稳定检出？",
+      "minimum_data": "由样本水平数据得到的组水平丰度与检出比例",
+      "design_tip": "用点面积表示流行度，用颜色表示丰度",
+      "interpretation_limit": "面积必须编码量级；披露聚合方式与检出阈值"
+    },
+    "COM04": {
+      "family": "组成、出现与集合隶属",
+      "name": "有序有无矩阵",
+      "question": "群落是嵌套的，还是以周转为特征？",
+      "minimum_data": "二元出现矩阵与检出定义",
+      "design_tip": "按有依据的生态学准则排列行与列",
+      "interpretation_limit": "未检出并不证明不存在；排序会影响表面上的嵌套性"
+    },
+    "COM05": {
+      "family": "组成、出现与集合隶属",
+      "name": "三元组成图",
+      "question": "样本如何在三个组分之间分配？",
+      "minimum_data": "三个互斥组分，其和为共同整体",
+      "design_tip": "使用可读的角标签与克制的参考线",
+      "interpretation_limit": "其他组分不能悄然消失；闭合性会引入依赖"
+    },
+    "COM06": {
+      "family": "组成、出现与集合隶属",
+      "name": "分类矩形树图",
+      "question": "丰度如何在层级内分布？",
+      "minimum_data": "一致的分类体系与嵌套合计",
+      "design_tip": "限制层级深度，并标注主要区域",
+      "interpretation_limit": "面积不利于精确比较；父级与子级合计必须相符"
+    },
+    "COM07": {
+      "family": "组成、出现与集合隶属",
+      "name": "分类旭日图或冰柱图",
+      "question": "较宽的类群如何再分为更细的分类单元？",
+      "minimum_data": "真实的分类体系，叶节点带计数",
+      "design_tip": "优先采用可交互下钻，并提供可访问的表格对照",
+      "interpretation_limit": "看起来相等的扇区可能难以比较；区分分类体系与系统发育"
+    },
+    "COM08": {
+      "family": "组成、出现与集合隶属",
+      "name": "UpSet交集图",
+      "question": "哪些基因或分类单元在许多组之间共享？",
+      "minimum_data": "带唯一实体编号的明确集合",
+      "design_tip": "将隶属矩阵与交集大小和集合大小对齐",
+      "interpretation_limit": "说明排他交集与包含交集，并计入被过滤的实体"
+    },
+    "COM09": {
+      "family": "组成、出现与集合隶属",
+      "name": "韦恩图或欧拉图",
+      "question": "两三个小集合之间共享哪些成员？",
+      "minimum_data": "集合成员关系与交集计数",
+      "design_tip": "使用少数带标签的集合；数字优先于装饰性面积",
+      "interpretation_limit": "集合超过少数几个就会难以阅读；面积成比例并非自动成立"
+    },
+    "COM10": {
+      "family": "组成、出现与集合隶属",
+      "name": "隶属冲积图",
+      "question": "分类或隶属关系如何在不同层级间连接？",
+      "minimum_data": "实体水平的连接，带计数或权重",
+      "design_tip": "尽量减少交叉，并定义条带宽度",
+      "interpretation_limit": "这表示隶属关系，不一定表示时间上的移动或守恒物质"
+    },
+    "ORD01": {
+      "family": "排序与环境梯度",
+      "name": "PCoA或NMDS样本排序",
+      "question": "哪些群落在组成上相似？",
+      "minimum_data": "有依据的距离矩阵与排序坐标",
+      "design_tip": "使用相等的几何缩放与稳定的生境符号",
+      "interpretation_limit": "恰当标注PCoA方差或NMDS应力；仅有分组分离并不构成检验"
+    },
+    "ORD02": {
+      "family": "排序与环境梯度",
+      "name": "PCA双序图",
+      "question": "哪些实测变量解释了样本变异？",
+      "minimum_data": "经适当变换的连续矩阵与载荷",
+      "design_tip": "仅显示可解释的载荷向量，并说明所用缩放",
+      "interpretation_limit": "对未经变换的相对丰度做PCA可能产生误导"
+    },
+    "ORD03": {
+      "family": "排序与环境梯度",
+      "name": "约束排序或环境向量叠加",
+      "question": "群落结构如何与实测梯度相关？",
+      "minimum_data": "RDA/CCA/dbRDA得分，或排序上的拟合向量",
+      "design_tip": "减少重叠箭头，并显示所选缩放",
+      "interpretation_limit": "约束分析不同于事后向量拟合；二者都不能确立因果关系"
+    },
+    "ORD04": {
+      "family": "排序与环境梯度",
+      "name": "按时间顺序的排序轨迹",
+      "question": "扰动之后群落如何移动？",
+      "minimum_data": "一个共享排序、时间戳与重复编号",
+      "design_tip": "仅在每条真实时间序列内部连接观测",
+      "interpretation_limit": "分别拟合的排序之间的轴漂移会使表面上的轨迹失效"
+    },
+    "ORD05": {
+      "family": "排序与环境梯度",
+      "name": "Procrustes比较",
+      "question": "两种群落表征是否保留相似结构？",
+      "minimum_data": "匹配的样本编号与两种坐标构型",
+      "design_tip": "连接配对点，并汇总残差不匹配",
+      "interpretation_limit": "说明对齐方式与置换设计；低残差并不意味着生物学完全相同"
+    },
+    "ORD06": {
+      "family": "排序与环境梯度",
+      "name": "距离衰减图",
+      "question": "群落相异度是否随地理或环境距离上升？",
+      "minimum_data": "成对距离及其底层样本的身份",
+      "design_tip": "显示数据密度或距离分箱分布，并配以有依据的拟合",
+      "interpretation_limit": "成对比较共享样本，并非独立重复"
+    },
+    "ORD07": {
+      "family": "排序与环境梯度",
+      "name": "带边际分布的联合散点图",
+      "question": "宏多样性与微多样性如何共同变化？",
+      "minimum_data": "两个按样本的指标与分组标签",
+      "design_tip": "将边际分布与中央散点坐标轴对齐",
+      "interpretation_limit": "聚合后的组间关系可能不同于样本水平关系"
+    },
+    "EFF01": {
+      "family": "效应、差异丰度与关联",
+      "name": "森林图或系数区间图",
+      "question": "处理效应有多大、不确定性如何？",
+      "minimum_data": "效应估计、区间、单位与参照组",
+      "design_tip": "将估计对齐到有意义的零线，并按科学依据排序",
+      "interpretation_limit": "说明模型与区间类型；效应估计必须尊重研究设计"
+    },
+    "EFF02": {
+      "family": "效应、差异丰度与关联",
+      "name": "火山图",
+      "question": "哪些特征显示了实质性且有支持的变化？",
+      "minimum_data": "有效的效应量与校正后的显著性数值",
+      "design_tip": "标注一小部分预先指定的特征，并披露阈值",
+      "interpretation_limit": "视觉上极端的点可能具有不稳定的低计数；必要时使用考虑组成的推断"
+    },
+    "EFF03": {
+      "family": "效应、差异丰度与关联",
+      "name": "MA图或均值–差值图",
+      "question": "表面上的变化是否取决于特征丰度？",
+      "minimum_data": "平均丰度与估计的组间变化",
+      "design_tip": "对密集区域使用密度着色，并突出稳健特征",
+      "interpretation_limit": "说明所用变换；伪计数可能主导稀有特征的效应"
+    },
+    "EFF04": {
+      "family": "效应、差异丰度与关联",
+      "name": "配对斜率图或哑铃图",
+      "question": "同一样本或样点在处理后是否发生变化？",
+      "minimum_data": "配对观测与稳定的配对编号",
+      "design_tip": "保持配对连线较淡，仅在有用时强调汇总",
+      "interpretation_limit": "不能从两个无关分组推断配对关系"
+    },
+    "EFF05": {
+      "family": "效应、差异丰度与关联",
+      "name": "带不确定性的模型响应曲线",
+      "question": "响应是线性、饱和还是单峰？",
+      "minimum_data": "原始观测、模型预测与不确定性",
+      "design_tip": "保持观测可见，并显示已采样的预测变量范围",
+      "interpretation_limit": "平滑曲线是模型输出；避免不受支持的外推"
+    },
+    "EFF06": {
+      "family": "效应、差异丰度与关联",
+      "name": "交互作用或反应规范图",
+      "question": "处理效应是否取决于环境背景？",
+      "minimum_data": "析因或纵向估计及适当的不确定性",
+      "design_tip": "使用共享坐标轴与简洁的线型图例",
+      "interpretation_limit": "交互作用需要可估计的对比与充分的重复"
+    },
+    "EFF07": {
+      "family": "效应、差异丰度与关联",
+      "name": "相关热图或相关图",
+      "question": "哪些环境测量共变？",
+      "minimum_data": "成对关联估计与样本可用性",
+      "design_tip": "使用以零为中心的发散色标与有意义的排序",
+      "interpretation_limit": "相关不是因果；组成、多重检验与重复观测都很重要"
+    },
+    "EFF08": {
+      "family": "效应、差异丰度与关联",
+      "name": "带关联边的环境关联矩阵",
+      "question": "哪些群落汇总指标与环境变量相关联？",
+      "minimum_data": "环境相关，以及有依据的群落距离关联估计",
+      "design_tip": "将紧凑矩阵与少量图例清晰的连线结合",
+      "interpretation_limit": "偏Mantel一类的展示并不是普遍适用的因果或混杂控制方案"
+    },
+    "TIM01": {
+      "family": "时间序列与扰动动态",
+      "name": "对齐的丰度与环境时间序列",
+      "question": "群落变化是否与环境事件同时发生？",
+      "minimum_data": "带时间戳的测量及重复身份",
+      "design_tip": "对齐时间轴；在任何平滑旁边显示原始观测",
+      "interpretation_limit": "不要对长时间缺口做插值，也不要把时间关联与机制混为一谈"
+    },
+    "TIM02": {
+      "family": "时间序列与扰动动态",
+      "name": "按时间排序的分类单元热图",
+      "question": "哪些分类单元一起暴发或消失？",
+      "minimum_data": "分类单元×时间矩阵与采样间隔",
+      "design_tip": "保持时间顺序，并加入事件或化学轨道",
+      "interpretation_limit": "按行缩放与不均匀间隔可能夸大表面上的同步性"
+    },
+    "TIM03": {
+      "family": "时间序列与扰动动态",
+      "name": "堆叠面积演替图",
+      "question": "总体组成如何随时间变化？",
+      "minimum_data": "随时间可比较的相对或绝对丰度",
+      "design_tip": "使用稳定的分类单元顺序，并直接标注优势组分",
+      "interpretation_limit": "插值暗示连续性；相对面积变化不一定反映生物量变化"
+    },
+    "TIM04": {
+      "family": "时间序列与扰动动态",
+      "name": "时间–深度热图或Hovmöller图",
+      "question": "微生物或化学层何时发生移动？",
+      "minimum_data": "带时间戳的重复深度剖面",
+      "design_tip": "叠加实测采样支撑，并对齐相关变量",
+      "interpretation_limit": "稀疏采样在没有模型时不支持平滑迁移锋面"
+    },
+    "TIM05": {
+      "family": "时间序列与扰动动态",
+      "name": "滞后关联相关图",
+      "question": "一个过程是否倾向于先于另一个过程？",
+      "minimum_data": "足够长且对齐的时间序列与滞后估计",
+      "design_tip": "绘制带符号的滞后，并配以不确定性或零参照带",
+      "interpretation_limit": "自相关、不均匀采样与共同驱动因素可能产生虚假的超前–滞后格局"
+    },
+    "TIM06": {
+      "family": "时间序列与扰动动态",
+      "name": "小波或时频谱",
+      "question": "周期性是否在暴发或季节过程中变化？",
+      "minimum_data": "分辨率足够的时间序列与小波分析",
+      "design_tip": "清楚标注周期与影响锥",
+      "interpretation_limit": "边缘效应与时间分辨率限制了可解释的周期"
+    },
+    "TIM07": {
+      "family": "时间序列与扰动动态",
+      "name": "扰动–恢复轨迹",
+      "question": "群落的抗性与恢复力如何？",
+      "minimum_data": "扰动前/中/后的测量、对照与明确的参照状态",
+      "design_tip": "对齐扰动窗口，并显示重复路径",
+      "interpretation_limit": "某一指标回到原状并不能证明生态完全恢复"
+    },
+    "PHY01": {
+      "family": "分类、系统发育与演化",
+      "name": "矩形注释phylogram",
+      "question": "哪些演化关系支持一项核心主张？",
+      "minimum_data": "推断的树、枝长、支持度与末端元数据",
+      "design_tip": "使用对齐的末端标签与简洁的性状条带",
+      "interpretation_limit": "树状图不是系统发育树；说明定根与支持度约定"
+    },
+    "PHY02": {
+      "family": "分类、系统发育与演化",
+      "name": "带元数据环的圆形系统发育树",
+      "question": "生境、新颖性与性状如何在大型树上变化？",
+      "minimum_data": "树，以及通过稳定末端编号连接的元数据",
+      "design_tip": "保持环对齐，并仅标注可读的进化枝层级",
+      "interpretation_limit": "圆形布局必须保留树的含义；环过多会同时遮蔽数据与标签"
+    },
+    "PHY03": {
+      "family": "分类、系统发育与演化",
+      "name": "与热图关联的系统发育树",
+      "question": "哪些功能组成跟随演化结构？",
+      "minimum_data": "树与特征矩阵，标识符匹配",
+      "design_tip": "复用完全相同的末端顺序，并将矩阵行对齐到末端",
+      "interpretation_limit": "不同的缺失数据机制不得被渲染为不存在"
+    },
+    "PHY04": {
+      "family": "分类、系统发育与演化",
+      "name": "折叠进化枝的系统发育总览",
+      "question": "哪些主要谱系扩展了环境目录？",
+      "minimum_data": "树与明确的进化枝折叠规则",
+      "design_tip": "将总览楔形与单独可读的焦点子树配对",
+      "interpretation_limit": "除非经过编码并声明，楔形面积不是物种丰富度"
+    },
+    "PHY05": {
+      "family": "分类、系统发育与演化",
+      "name": "缠结图或协同系统发育图",
+      "question": "宿主与共生体的演化格局是否一致？",
+      "minimum_data": "两棵独立推断的树与有支持的连接",
+      "design_tip": "在不改变拓扑的前提下优化叶序",
+      "interpretation_limit": "仅有交叉并不能证明宿主转换或协同演化"
+    },
+    "PHY06": {
+      "family": "分类、系统发育与演化",
+      "name": "祖先状态或演化放置树",
+      "question": "性状或环境序列被推断出现在何处？",
+      "minimum_data": "带状态概率或放置似然的树",
+      "design_tip": "编码不确定性，并保留含糊的放置",
+      "interpretation_limit": "重建状态与放置依赖于模型，并非直接观测到的祖先"
+    },
+    "GEN01": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "线性基因组注释轨道",
+      "question": "焦点基因组区域如何组织？",
+      "minimum_data": "坐标、基因注释、链向与覆盖度",
+      "design_tip": "在基因、覆盖度与GC轨道之间共享基因组坐标",
+      "interpretation_limit": "组装与注释存在不确定性；坐标约定必须一致"
+    },
+    "GEN02": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "共线性带状图",
+      "question": "哪些基因块保守或发生重排？",
+      "minimum_data": "同源区域、比对与基因组坐标",
+      "design_tip": "使用一致的基因颜色与克制的一致性带",
+      "interpretation_limit": "反向互补与比对过滤会改变表面上的重排"
+    },
+    "GEN03": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "圆形基因组或Circos轨道图",
+      "question": "特征与长程连接如何跨越基因组？",
+      "minimum_data": "基因组坐标、定量轨道与有支持的连接",
+      "design_tip": "将中心留给少量可解释的连接",
+      "interpretation_limit": "圆形图形并不能证明组装重叠群是环状的"
+    },
+    "GEN04": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "泛基因组有无矩阵",
+      "question": "哪些基因家族在基因组间是核心或附属？",
+      "minimum_data": "基因家族隶属关系与基因组质量元数据",
+      "design_tip": "将注释轨道关联到稳定的基因组顺序",
+      "interpretation_limit": "不完整MAG中缺失的基因并不是可靠的生物学缺失"
+    },
+    "GEN05": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "基因组相似性矩阵",
+      "question": "哪些基因组形成亲缘相近的组？",
+      "minimum_data": "ANI或其他相似性，以及比对覆盖度",
+      "design_tip": "显示共同排序，并使未计算的单元格可区分",
+      "interpretation_limit": "在较短比对片段上的高一致性并不能确立全基因组相似性"
+    },
+    "GEN06": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "生物合成基因簇结构",
+      "question": "结构域与基因模块如何构成生物合成系统？",
+      "minimum_data": "BGC边界、基因/结构域判定与坐标",
+      "design_tip": "归并重复模块，并标注机制上重要的结构域",
+      "interpretation_limit": "预测的生物合成潜力并不能确立产物化学或表达"
+    },
+    "GEN07": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "读段招募或覆盖度–一致性图",
+      "question": "读段是否支持离散种群或污染序列？",
+      "minimum_data": "读段位置、比对一致性与比对过滤",
+      "design_tip": "将一致性/覆盖度格局对齐到参考基因组",
+      "interpretation_limit": "多重比对与覆盖度阈值会影响表面上的种群边界"
+    },
+    "GEN08": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "基因组位置等位基因频率景观",
+      "question": "微多样性集中在何处？",
+      "minimum_data": "变异坐标、等位基因频率与各位点覆盖度",
+      "design_tip": "加入基因背景，并标记低置信区域",
+      "interpretation_limit": "比对偏倚、重组与覆盖度可能模拟出生物学热点"
+    },
+    "GEN09": {
+      "family": "比较基因组学与群体基因组学",
+      "name": "序列标识图或模体比对",
+      "question": "哪些残基或碱基是保守的？",
+      "minimum_data": "比对序列、权重与明确的背景模型",
+      "design_tip": "聚焦有生物学依据的区域，并显示有信息量的位置",
+      "interpretation_limit": "保守性不是功能验证；不均匀采样会影响字母高度"
+    },
+    "VIR01": {
+      "family": "病毒组、宿主与可移动遗传元件",
+      "name": "病毒–宿主二分网络",
+      "question": "哪些宿主对哪些病毒种群得到支持？",
+      "minimum_data": "病毒编号、宿主编号、证据类型与置信度",
+      "design_tip": "保持宿主与病毒节点集合可区分，并为边的证据设置图例",
+      "interpretation_limit": "预测与已证实的感染必须保持可区分"
+    },
+    "VIR02": {
+      "family": "病毒组、宿主与可移动遗传元件",
+      "name": "CRISPR间隔序列–原间隔序列匹配矩阵",
+      "question": "哪些间隔序列证据支持候选宿主？",
+      "minimum_data": "间隔序列匹配、一致性/覆盖度阈值与宿主来源",
+      "design_tip": "按宿主分类排序，并显示证据强度",
+      "interpretation_limit": "间隔序列匹配可能记录历史接触，并不能确立当前感染"
+    },
+    "VIR03": {
+      "family": "病毒组、宿主与可移动遗传元件",
+      "name": "病毒基因共享网络",
+      "question": "未分类病毒如何通过基因内容相关联？",
+      "minimum_data": "病毒蛋白、同源簇与明确的相似性边",
+      "design_tip": "强调稳定模块，并标注参考锚点",
+      "interpretation_limit": "网络簇并不自动等于系统发育进化枝或正式分类单元"
+    },
+    "VIR04": {
+      "family": "病毒组、宿主与可移动遗传元件",
+      "name": "AMG证据组合图",
+      "question": "推定的病毒代谢基因是否具有一致的演化与基因组支持？",
+      "minimum_data": "基因树、重叠群背景、注释支持与丰度",
+      "design_tip": "将焦点基因在树、基因组轨道与生境面板之间关联起来",
+      "interpretation_limit": "在判定为AMG之前，必须评估细胞污染与不确定注释"
+    },
+    "VIR05": {
+      "family": "病毒组、宿主与可移动遗传元件",
+      "name": "原噬菌体整合或可移动元件背景图",
+      "question": "可移动元件相对于宿主基因位于何处？",
+      "minimum_data": "宿主重叠群、元件边界与支持性读段/比对证据",
+      "design_tip": "对齐边界证据、侧翼基因与局部覆盖度",
+      "interpretation_limit": "不确定的边界与嵌合组装可能造成虚假整合"
+    },
+    "VIR06": {
+      "family": "病毒组、宿主与可移动遗传元件",
+      "name": "宿主关联证据组成图",
+      "question": "哪些宿主分配依赖于哪些证据类型？",
+      "minimum_data": "带唯一分母的分配计数与证据类别",
+      "design_tip": "纳入未分配基因组，并标注证据方法",
+      "interpretation_limit": "非互斥的证据类别在没有规则时不能堆叠为不相交合计"
+    },
+    "NET01": {
+      "family": "生态网络与关系结构",
+      "name": "以模块为重点的节点–连线网络",
+      "question": "哪些关联模块组织了一个生态数据集？",
+      "minimum_data": "节点、过滤后的边、符号、权重与推断方法",
+      "design_tip": "使用固定的布局随机种子与清晰的模块标签",
+      "interpretation_limit": "共现并不能证明相互作用；组成与环境混杂很重要"
+    },
+    "NET02": {
+      "family": "生态网络与关系结构",
+      "name": "邻接矩阵",
+      "question": "密集、带符号或跨模块的关联位于何处？",
+      "minimum_data": "明确的邻接矩阵与节点元数据",
+      "design_tip": "按模块排序，并使用以零为中心的带符号色标",
+      "interpretation_limit": "使过滤边、未检验边与零值边可区分"
+    },
+    "NET03": {
+      "family": "生态网络与关系结构",
+      "name": "弦图",
+      "question": "哪些更高层级的组具有较强的多对多连接？",
+      "minimum_data": "带声明权重与分母的聚合连接",
+      "design_tip": "限制扇区数量，并将正关联与负关联分开",
+      "interpretation_limit": "条带编码关联合计，而非物质交换；聚合可能掩盖异质性"
+    },
+    "NET04": {
+      "family": "生态网络与关系结构",
+      "name": "自我中心网络或焦点子网络",
+      "question": "什么与焦点分类单元、代谢物或过程相连？",
+      "minimum_data": "完整网络与明确的焦点节点选择规则",
+      "design_tip": "保持邻居可读，并汇总周围背景",
+      "interpretation_limit": "视觉上居中的节点不一定是生态关键种"
+    },
+    "NET05": {
+      "family": "生态网络与关系结构",
+      "name": "可比较的网络小多图",
+      "question": "关系格局如何在生物群系或处理之间不同？",
+      "minimum_data": "可比较的网络估计与稳定的节点身份",
+      "design_tip": "复用节点位置、过滤与边的缩放",
+      "interpretation_limit": "不等的样本量或阈值可能制造出拓扑差异"
+    },
+    "NET06": {
+      "family": "生态网络与关系结构",
+      "name": "网络统计量与零模型对照图",
+      "question": "在所述零模型下，连通性或模块度格局是否异常？",
+      "minimum_data": "观测统计量、零模型集合与不确定性",
+      "design_tip": "在观测值旁边显示参考分布",
+      "interpretation_limit": "结果依赖于零模型；图形拟合并不能验证生物学机制"
+    },
+    "FUN01": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "通路完整性热图",
+      "question": "哪些基因组编码哪些代谢能力？",
+      "minimum_data": "基因组×通路判定、证据与完整性元数据",
+      "design_tip": "按过程分组通路，并对齐基因组质量轨道",
+      "interpretation_limit": "MAG不完整性与替代通路路线使缺失判定复杂化"
+    },
+    "FUN02": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "功能富集点图",
+      "question": "哪些过程在所选特征中过度代表？",
+      "minimum_data": "富集统计量、条目大小、背景全集与校正后数值",
+      "design_tip": "用点面积表示有意义的量，用颜色表示一项统计量",
+      "interpretation_limit": "所检验的背景与重叠条目会影响解释"
+    },
+    "FUN03": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "富集相似性网络",
+      "question": "哪些富集通路共享基因？",
+      "minimum_data": "基因集隶属关系与指定的重叠度量",
+      "design_tip": "合并冗余条目，并标注连贯的组",
+      "interpretation_limit": "连接表示共享隶属，而非生化反应"
+    },
+    "FUN04": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "注释生物地球化学循环图",
+      "question": "哪些生物可能执行碳、氮或硫循环中的步骤？",
+      "minimum_data": "有支持的反应，并带基因、分类单元与丰度注释",
+      "design_tip": "使用可识别的化学物种与紧凑的有向布局",
+      "interpretation_limit": "由基因组导出的潜力不是实测活性或通量"
+    },
+    "FUN05": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "实测通量桑基图",
+      "question": "定量物质如何在区室之间移动？",
+      "minimum_data": "可比较、质量平衡的通量估计与单位",
+      "design_tip": "使箭头宽度与通量成比例，并显示残余库",
+      "interpretation_limit": "基因计数与相对丰度不能替代物质通量"
+    },
+    "FUN06": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "反应水平通路图",
+      "question": "哪些酶或代谢物沿通路存在差异？",
+      "minimum_data": "反应图，测量值映射到稳定标识符",
+      "design_tip": "使用克制的发散色标，并将未测量反应分开",
+      "interpretation_limit": "区分注释、表达、代谢物浓度与估计通量"
+    },
+    "FUN07": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "同位素或化学计量关系图",
+      "question": "同位素特征或元素比是否能区分过程？",
+      "minimum_data": "实测同位素/元素数值、单位、不确定性与参照端元",
+      "design_tip": "使用清晰的双变量坐标轴，或定义得当的三元系统",
+      "interpretation_limit": "混合线与来源比例需要有依据的端元与模型"
+    },
+    "FUN08": {
+      "family": "功能、代谢与生物地球化学",
+      "name": "代谢交接示意图",
+      "question": "哪些生物可能交换顺序代谢产物？",
+      "minimum_data": "与证据关联的反应能力与提议的交换路径",
+      "design_tip": "在图形上区分实测交换与假设连接",
+      "interpretation_limit": "仅有共享能力并不能确立代谢物转移"
+    },
+    "MUL01": {
+      "family": "多组学整合",
+      "name": "对齐的多组学热图",
+      "question": "基因、转录本、蛋白质与代谢物是否共同变化？",
+      "minimum_data": "匹配的样本编号与分别归一化的组学矩阵",
+      "design_tip": "共享样本顺序，同时为每一层保留适当尺度",
+      "interpretation_limit": "缺失模态与不相容的归一化可能主导表面上的格局"
+    },
+    "MUL02": {
+      "family": "多组学整合",
+      "name": "跨组学关联矩阵",
+      "question": "哪些特征在测量层之间共变？",
+      "minimum_data": "匹配的样本与适当估计的关联",
+      "design_tip": "使用清晰的层边界与受控的特征选择",
+      "interpretation_limit": "共享的批次效应与组成闭合性可能产生虚假连接"
+    },
+    "MUL03": {
+      "family": "多组学整合",
+      "name": "潜在因子得分与载荷",
+      "question": "哪些共享轴解释了跨组学变异？",
+      "minimum_data": "拟合的因子得分、特征权重与方差估计",
+      "design_tip": "将样本得分与紧凑、带符号的特征载荷配对",
+      "interpretation_limit": "因子依赖于建模假设，并可能编码技术变异"
+    },
+    "MUL04": {
+      "family": "多组学整合",
+      "name": "分类单元–功能贡献矩阵",
+      "question": "哪些分类单元对哪些群落功能有贡献？",
+      "minimum_data": "基因到分类单元的分配与有依据的按样本贡献",
+      "design_tip": "对齐分类单元与通路，并使用共同的定量尺度",
+      "interpretation_limit": "多重比对与未分配功能需要明确处理"
+    },
+    "MUL05": {
+      "family": "多组学整合",
+      "name": "分类单元–基因–代谢物多部图",
+      "question": "哪些跨层连接支持一项机制假说？",
+      "minimum_data": "稳定的跨层编号与实测或经证据限定的连接",
+      "design_tip": "使用分开的节点列与不同的证据样式",
+      "interpretation_limit": "混合边类型不能全部解释为直接的生物学因果"
+    },
+    "IMG01": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "多重荧光图像组合",
+      "question": "哪些生物占据同一微生境？",
+      "minimum_data": "已配准的实测通道、分类单元身份与尺度校准",
+      "design_tip": "使用可读的通道颜色、比例尺与放大的细节区域",
+      "interpretation_limit": "说明处理过程；荧光强度并不自动等于细胞丰度"
+    },
+    "IMG02": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "分割后的细胞身份图",
+      "question": "各个分类单元在空间上如何排列？",
+      "minimum_data": "图像掩膜、细胞标签、分割质控与坐标",
+      "design_tip": "保留细胞几何，并提供原始图像对照",
+      "interpretation_limit": "分割与分类不确定性会影响每一项下游空间统计"
+    },
+    "IMG03": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "空间对相关或距边界距离图",
+      "question": "细胞是聚集、排斥还是与边界相关？",
+      "minimum_data": "细胞位置、组织/颗粒边界与适当的空间零模型",
+      "design_tip": "在图像旁边显示距离单位与不确定性",
+      "interpretation_limit": "校正边缘效应；视野嵌套于生物学样本之内"
+    },
+    "IMG04": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "空间邻域相互作用矩阵",
+      "question": "哪些分类单元比预期更常相邻？",
+      "minimum_data": "细胞身份、邻接定义与空间随机化结果",
+      "design_tip": "连贯地排列分类单元，并显示带符号的富集",
+      "interpretation_limit": "物理邻近并不能确立交换或直接相互作用"
+    },
+    "IMG05": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "共聚焦z切片或三维体积",
+      "question": "生物膜或聚集体的实际结构是什么？",
+      "minimum_data": "已校准的图像堆栈、体素尺寸与分割",
+      "design_tip": "将体积视图与正交切片和比例尺配对",
+      "interpretation_limit": "遮挡与各向异性分辨率可能隐藏结构；仅当有空间数据时三维才有依据"
+    },
+    "IMG06": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "拉曼或NanoSIMS活性图",
+      "question": "哪些细胞或微区掺入了标记底物？",
+      "minimum_data": "实测光谱或离子图、对照与空间配准",
+      "design_tip": "将活性信号与细胞边界或分类单元标签对齐",
+      "interpretation_limit": "同位素富集与光谱峰需要经过校准的生物学解释"
+    },
+    "IMG07": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "带表达叠加的单细胞嵌入",
+      "question": "哪些实测细胞状态在表达上不同？",
+      "minimum_data": "有效的细胞×基因矩阵、质控与嵌入设置",
+      "design_tip": "显示选定的标记叠加与稳定的细胞注释",
+      "interpretation_limit": "嵌入距离、簇大小与轨迹不是直接的生物学量"
+    },
+    "IMG08": {
+      "family": "显微成像、空间生态学与单细胞",
+      "name": "Kymograph或位置–时间图像",
+      "question": "细胞或活性锋面如何随时间移动？",
+      "minimum_data": "已配准的延时图像与明确的空间采样路径",
+      "design_tip": "使用一致的时间采样与清晰的空间轴",
+      "interpretation_limit": "运动、漂移与焦点变化可能模拟出生物学动态"
+    },
+    "ML01": {
+      "family": "预测与机器学习评估",
+      "name": "观测值与预测值散点图",
+      "question": "模型能否准确预测环境测量？",
+      "minimum_data": "留出预测、观测与划分标签",
+      "design_tip": "包含恒等线与有意义的误差汇总",
+      "interpretation_limit": "训练拟合不是泛化；空间或样点泄漏可能抬高性能"
+    },
+    "ML02": {
+      "family": "预测与机器学习评估",
+      "name": "ROC与精确率–召回率曲线",
+      "question": "分类器区分各类的效果如何？",
+      "minimum_data": "留出得分、标签与类别比例",
+      "design_tip": "将曲线与考虑类别比例的基线及不确定性配对",
+      "interpretation_limit": "对稀有类别，ROC可能看起来很强，而精确率仍然很差"
+    },
+    "ML03": {
+      "family": "预测与机器学习评估",
+      "name": "混淆矩阵",
+      "question": "哪些生境或类别被混淆？",
+      "minimum_data": "留出标签、预测与类别计数",
+      "design_tip": "显示原始支持度，并清楚说明归一化方向",
+      "interpretation_limit": "按行归一化的百分比可能掩盖代表性不足的类别"
+    },
+    "ML04": {
+      "family": "预测与机器学习评估",
+      "name": "校准或可靠性图",
+      "question": "预测概率是否与观测频率相符？",
+      "minimum_data": "留出概率与结局",
+      "design_tip": "加入概率分箱支持度与不确定性",
+      "interpretation_limit": "校准依赖于类别比例与分箱；区分能力与校准不同"
+    },
+    "ML05": {
+      "family": "预测与机器学习评估",
+      "name": "残差诊断面板",
+      "question": "模型在何处系统性地失败？",
+      "minimum_data": "留出残差、预测、位置与协变量",
+      "design_tip": "按需要将残差对拟合、协变量与空间视图对齐",
+      "interpretation_limit": "具有空间结构的残差会使“表现一致良好”的主张失效"
+    },
+    "ML06": {
+      "family": "预测与机器学习评估",
+      "name": "置换重要性区间图",
+      "question": "哪些特征支持预测表现？",
+      "minimum_data": "重复的留出重要性估计与明确的指标",
+      "design_tip": "显示不确定性，并在有依据时将相关预测变量分组",
+      "interpretation_limit": "重要性依赖于模型，不是因果效应；相关预测变量共享信号"
+    },
+    "ML07": {
+      "family": "预测与机器学习评估",
+      "name": "SHAP蜂群图或依赖图",
+      "question": "拟合模型如何分配预测贡献？",
+      "minimum_data": "有效的解释值、输入特征与背景设定",
+      "design_tip": "标注单位、参照输出与一小部分重要特征",
+      "interpretation_limit": "SHAP归因不是因果，并依赖于关于相依特征的假设"
+    },
+    "ML08": {
+      "family": "预测与机器学习评估",
+      "name": "验证分层表现图",
+      "question": "表现是否能迁移到不同样点、季节或生物群系？",
+      "minimum_data": "各层留出指标、不确定性与样本计数",
+      "design_tip": "对齐区间估计，并暴露支持不足的层",
+      "interpretation_limit": "将调参保持在测试集之外；总体表现可能掩盖亚组失败"
+    },
+    "ECO01": {
+      "family": "生态群落构建与机制模型",
+      "name": "变异分解图",
+      "question": "有多少群落变异与环境及空间预测变量集合相关联？",
+      "minimum_data": "适当的拟合模型与校正后的份额",
+      "design_tip": "用带标签的份额或对齐条形表示独特部分与共享部分",
+      "interpretation_limit": "共享份额不是因果分配；某些校正后份额可以为负"
+    },
+    "ECO02": {
+      "family": "生态群落构建与机制模型",
+      "name": "中性模型占有率–丰度图",
+      "question": "分类单元出现频率是否与拟合的中性期望一致？",
+      "minimum_data": "平均丰度、占有率、检出假设与拟合区间",
+      "design_tip": "叠加观测分类单元与模型包络",
+      "interpretation_limit": "偏离某一个中性模型并不能唯一确定一种确定性机制"
+    },
+    "ECO03": {
+      "family": "生态群落构建与机制模型",
+      "name": "系统发育/分类周转象限",
+      "question": "哪些样本对满足群落构建模型的分类准则？",
+      "minimum_data": "成对零模型统计量，例如betaNTI与RCbray",
+      "design_tip": "标注方法特定的阈值，并报告样本对计数",
+      "interpretation_limit": "类别依赖于零模型与系统发育假设；样本对并非独立"
+    },
+    "ECO04": {
+      "family": "生态群落构建与机制模型",
+      "name": "群落构建过程贡献图",
+      "question": "推断的群落构建分类如何在处理之间变化？",
+      "minimum_data": "已分类的成对比较，带分母与不确定性",
+      "design_tip": "使用对齐的比例与明确的未分类类别",
+      "interpretation_limit": "推断的过程份额是模型分类，不是实测物理通量"
+    },
+    "ECO05": {
+      "family": "生态群落构建与机制模型",
+      "name": "结构方程或路径模型图",
+      "question": "哪些假设的直接与间接关系拟合观测？",
+      "minimum_data": "有依据的模型、估计、不确定性与拟合诊断",
+      "design_tip": "保持路径稀疏，并标注标准化系数与原始系数",
+      "interpretation_limit": "箭头表达模型假设；仅有观测拟合并不能识别因果"
+    },
+    "ECO06": {
+      "family": "生态群落构建与机制模型",
+      "name": "生态位响应曲面",
+      "question": "丰度如何共同响应两个环境梯度？",
+      "minimum_data": "充分的二维覆盖，以及带不确定性的拟合响应",
+      "design_tip": "显示等值线以及已采样的预测变量组合",
+      "interpretation_limit": "预测变量空间中不受支持的角落应保持可见的不确定或被掩膜"
+    },
+    "QC01": {
+      "family": "数据质量、不确定性与稳健性",
+      "name": "缺失与采样平衡矩阵",
+      "question": "哪些测量与设计组合缺失？",
+      "minimum_data": "样本×变量可用性与设计元数据",
+      "design_tip": "使用小型分类图例，并保留设计顺序",
+      "interpretation_limit": "缺失、低于检测限、不合格与零必须是分开的状态"
+    },
+    "QC02": {
+      "family": "数据质量、不确定性与稳健性",
+      "name": "基因组质量权衡散点图",
+      "question": "哪些组装兼具完整性与低污染？",
+      "minimum_data": "基因组质量估计、大小与分类元数据",
+      "design_tip": "显示有信息量的判定边界，并使观测可读",
+      "interpretation_limit": "完整性与污染估计依赖于方法"
+    },
+    "QC03": {
+      "family": "数据质量、不确定性与稳健性",
+      "name": "多宇宙或敏感性图",
+      "question": "结论是否在有依据的分析选择下仍然成立？",
+      "minimum_data": "跨已记录的预处理或模型备选方案的估计",
+      "design_tip": "清晰地分组选择，并保留不利结果",
+      "interpretation_limit": "备选方案必须在科学上可辩护；这不是寻找显著性"
+    },
+    "QC04": {
+      "family": "数据质量、不确定性与稳健性",
+      "name": "零模型或置换参考分布",
+      "question": "在所述零模型下，观测统计量有多异常？",
+      "minimum_data": "零模型抽取、观测值与置换方案",
+      "design_tip": "标记观测统计量，并定义所检验的尾部",
+      "interpretation_limit": "交换必须尊重样点、时间与重复测量结构"
+    },
+    "QC05": {
+      "family": "数据质量、不确定性与稳健性",
+      "name": "测序或测量对照散点图",
+      "question": "技术对照是否按预期表现？",
+      "minimum_data": "掺入对照、模拟群落、空白或物种混合结果",
+      "design_tip": "显示对照身份与有意义的期望线",
+      "interpretation_limit": "良好的技术一致性并不能确立生态代表性"
+    }
+  }
+}

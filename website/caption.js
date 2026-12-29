@@ -1,8 +1,9 @@
 // The editor is local to this page. No caption text enters URLs or browser storage.
 import {escapeText as esc} from './previews.js';
+import {t} from './i18n.js';
 
 export function captionPrompts(format) {
-  return ['What the figure shows', ...format.caption];
+  return [t('caption_shows'), ...format.caption];
 }
 
 export function captionText(format, answers) {
@@ -19,16 +20,16 @@ const drafts = new Map();
 export function mountCaption(root, format, {download, toast}) {
   const prompts = captionPrompts(format);
   const answers = drafts.get(format.id) || prompts.map(() => '');
-  root.innerHTML = `<summary>Draft a caption</summary>
+  root.innerHTML = `<summary>${t('draft_caption')}</summary>
     <div class="caption-body">
-      <p>Write a sentence for each prompt. Blank answers stay in brackets. Download your draft before you leave or reload the page.</p>
+      <p>${t('caption_intro')}</p>
       ${prompts.map((prompt, i) =>
         `<label>${esc(prompt)}<textarea rows="2" data-answer="${i}" autocomplete="off"></textarea></label>`).join('')}
-      <div class="caption-heading"><strong>Caption preview</strong><span role="status"></span></div>
+      <div class="caption-heading"><strong>${t('caption_preview')}</strong><span role="status"></span></div>
       <p class="caption-preview" tabindex="0"></p>
       <div class="caption-actions">
-        <button type="button" class="button button-primary" data-copy-caption>Copy caption</button>
-        <button type="button" class="text-button" data-export-caption>Download .txt</button>
+        <button type="button" class="button button-primary" data-copy-caption>${t('caption_copy')}</button>
+        <button type="button" class="text-button" data-export-caption>${t('caption_download')}</button>
       </div>
     </div>`;
   const preview = root.querySelector('.caption-preview');
@@ -36,7 +37,7 @@ export function mountCaption(root, format, {download, toast}) {
   function refresh() {
     preview.textContent = captionText(format, answers);
     const completed = answers.filter(answer => answer.trim()).length;
-    const label = `${completed} of ${prompts.length} prompts filled`;
+    const label = t('caption_filled', {done: completed, total: prompts.length});
     if (status.textContent !== label) status.textContent = label;
   }
   root.querySelectorAll('textarea').forEach((field, i) => {
@@ -52,12 +53,12 @@ export function mountCaption(root, format, {download, toast}) {
   root.querySelector('[data-copy-caption]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(preview.textContent);
-      toast(answers.every(answer => answer.trim()) ? 'Caption copied.' : 'Draft copied with prompts in brackets.');
+      toast(answers.every(answer => answer.trim()) ? t('caption_copied') : t('caption_draft_copied'));
     } catch {
       preview.focus();
       const selection = window.getSelection();
       selection?.selectAllChildren(preview);
-      toast('Copy the selected caption text.');
+      toast(t('caption_select'));
     }
   });
   refresh();

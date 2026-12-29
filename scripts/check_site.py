@@ -54,7 +54,7 @@ def check():
         name = path.relative_to(DIST)
         assert len(set(doc.ids)) == len(doc.ids), f'{name}: duplicate HTML ids'
         assert doc.headings.count('h1') == 1, f'{name}: expected one h1'
-        assert 'lang="en"' in html, f'{name}: missing lang'
+        assert 'lang="en"' in html or 'data-language=' in html, f'{name}: missing lang'
         assert not re.search(r'\{\{\w+\}\}|<!--#(header|footer)-->', html), f'{name}: unfilled template placeholder'
         for link in doc.links:
             parsed = urlsplit(link)
@@ -80,6 +80,9 @@ def check():
     references = json.loads((DIST / 'data/references.json').read_text(encoding='utf-8'))
     library = json.loads((DIST / 'data/formats.json').read_text(encoding='utf-8'))
     site = json.loads((DIST / 'data/site.json').read_text(encoding='utf-8'))
+    i18n = json.loads((DIST / 'data/i18n.zh-CN.json').read_text(encoding='utf-8'))
+    assert i18n.get('ui', {}).get('nav_library') == '图库', 'Chinese UI pack is missing navigation'
+    assert (DIST / 'i18n.js').is_file(), 'missing i18n.js'
     refs = {r['id'] for r in references}
     format_ids = {f['id'] for f in library['formats']}
     assert len(entries) == len({e['id'] for e in entries})
